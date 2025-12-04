@@ -20,5 +20,17 @@ export const routes: Routes = [
   {
     path: 'cart',
     component: CartPage
+  },
+  {
+    path: 'scan',
+    loadComponent: () => import('./pages/scan/scan.page').then( m => m.ScanPage)
+  },
+  {
+    path: 'checkout',
+    loadComponent: () => import('./pages/checkout/checkout.page').then( m => m.CheckoutPage)
+  },
+  {
+    path: 'ticket',
+    loadComponent: () => import('./pages/ticket/ticket.page').then( m => m.TicketPage)
   }
 ];
