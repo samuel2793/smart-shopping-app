@@ -5,10 +5,32 @@
 </ion-header>
 
 <ion-content class="ion-padding">
-  <p>Nombre del producto</p>
-  <p>Precio: -- €</p>
+  <div *ngIf="!product">
+    <p>No se ha encontrado el producto.</p>
+    <ion-button routerLink="/scan">Volver a escanear</ion-button>
+  </div>
 
-  <ion-button expand="block" color="primary" routerLink="/cart">
-    Añadir a la cesta
-  </ion-button>
+  <ion-card *ngIf="product">
+    <img
+      [src]="product.image"
+      alt="Producto"
+      style="width: 100px; margin: 0 auto; display: block"
+    />
+
+    <ion-card-header>
+      <ion-card-title>{{ product.name }}</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p><strong>Precio:</strong> {{ product.price }} €</p>
+    </ion-card-content>
+
+    <ion-button expand="block" color="primary" routerLink="/cart">
+      Añadir a la cesta
+    </ion-button>
+
+    <ion-button expand="block" fill="outline" routerLink="/home">
+      Volver al inicio
+    </ion-button>
+  </ion-card>
 </ion-content>
