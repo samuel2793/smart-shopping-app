@@ -1,13 +1,17 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title>Escanear</ion-title>
+    <ion-title>Escanear producto</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
-  <p>Aquí irá el escáner.</p>
+  <p>Pulsa el botón para simular un escaneo de producto.</p>
 
-  <ion-button expand="block" routerLink="/product">
-    Ir a producto (prueba)
+  <ion-button expand="block" color="primary" (click)="fakeScan()">
+    Simular escaneo
+  </ion-button>
+
+  <ion-button expand="block" fill="outline" color="medium" routerLink="/home">
+    Volver
   </ion-button>
 </ion-content>
