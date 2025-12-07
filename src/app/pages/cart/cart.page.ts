@@ -12,6 +12,7 @@ import {
   IonButton,
   IonIcon,
 } from '@ionic/angular/standalone';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-cart',
@@ -30,6 +31,7 @@ import {
     IonToolbar,
     CommonModule,
     FormsModule,
+    RouterLink,
   ],
 })
 export class CartPage implements OnInit {

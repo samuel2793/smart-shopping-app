@@ -8,6 +8,7 @@ import {
   IonToolbar,
   IonButton,
 } from '@ionic/angular/standalone';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-product',
@@ -22,6 +23,7 @@ import {
     IonToolbar,
     CommonModule,
     FormsModule,
+    RouterLink,
   ],
 })
 export class ProductPage implements OnInit {
