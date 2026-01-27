@@ -1,24 +1,65 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonButton } from '@ionic/angular/standalone';
+import {
+  IonContent,
+  IonHeader,
+  IonTitle,
+  IonToolbar,
+  IonButton,
+} from '@ionic/angular/standalone';
 import { Router, RouterLink } from '@angular/router';
+
+import {
+  CapacitorBarcodeScanner,
+  CapacitorBarcodeScannerTypeHint,
+  CapacitorBarcodeScannerCameraDirection,
+  CapacitorBarcodeScannerAndroidScanningLibrary,
+} from '@capacitor/barcode-scanner';
 
 @Component({
   selector: 'app-scan',
+  standalone: true,
   templateUrl: './scan.page.html',
   styleUrls: ['./scan.page.scss'],
-  standalone: true,
-  imports: [IonButton, IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, RouterLink]
+  imports: [
+    CommonModule,
+    IonContent,
+    IonHeader,
+    IonTitle,
+    IonToolbar,
+    IonButton,
+    RouterLink,
+  ],
 })
 export class ScanPage {
-
-  // temporalmente, simulación de código escaneado
   constructor(private router: Router) {}
 
-  async fakeScan() {
-    const fakeBarcode = '8423456789123'; // Simulación un EAN13 correcto
-    this.router.navigate(['/product'], { queryParams: { code: fakeBarcode } });
+  async startScan() {
+    try {
+      const result = await CapacitorBarcodeScanner.scanBarcode({
+        // Para evitar problemas de compatibilidad, usa ALL de momento.
+        // Luego afinamos a EAN_13 cuando confirmemos enums disponibles en tu versión.
+        hint: CapacitorBarcodeScannerTypeHint.ALL,
+        scanInstructions: 'Enfoca el código de barras',
+        cameraDirection: CapacitorBarcodeScannerCameraDirection.BACK,
+        android: {
+          scanningLibrary: CapacitorBarcodeScannerAndroidScanningLibrary.ZXING,
+        },
+      });
+
+      const code = (result?.ScanResult || '').trim();
+      if (!code) return;
+
+      this.router.navigate(['/product'], { queryParams: { code } });
+    } catch (e) {
+      console.error(e);
+    }
   }
 
+  // Para navegador (demo)
+  fakeScan() {
+    this.router.navigate(['/product'], {
+      queryParams: { code: '8423456789123' },
+    });
+  }
 }
