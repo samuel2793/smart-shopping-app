@@ -1,63 +1,55 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
-import { Product } from './product.service';
+import type { Product } from './product.service';
 
 export interface CartItem {
-  product: Product;
+  barcode: string;
+  name: string;
+  price: number;
   quantity: number;
 }
 
-@Injectable({ providedIn: 'root' })
+@Injectable({
+  providedIn: 'root',
+})
 export class CartService {
-  private readonly storageKey = 'cart_items';
-  private itemsSubject = new BehaviorSubject<CartItem[]>(this.load());
-  items$ = this.itemsSubject.asObservable();
+  private items: CartItem[] = [];
 
-  get items(): CartItem[] {
-    return this.itemsSubject.value;
-  }
+  /** Añade un producto (si ya existe, incrementa cantidad) */
+  add(product: Product, quantity: number = 1): void {
+    const q = Math.max(1, quantity);
 
-  add(product: Product, quantity = 1) {
-    const items = [...this.items];
-    const idx = items.findIndex((i) => i.product.barcode === product.barcode);
-
-    if (idx >= 0)
-      items[idx] = { ...items[idx], quantity: items[idx].quantity + quantity };
-    else items.push({ product, quantity });
-
-    this.save(items);
-  }
-
-  remove(barcode: string) {
-    const items = this.items.filter((i) => i.product.barcode !== barcode);
-    this.save(items);
-  }
-
-  changeQuantity(barcode: string, quantity: number) {
-    const items = this.items.map((i) =>
-      i.product.barcode === barcode ? { ...i, quantity } : i,
-    );
-    this.save(items);
-  }
-
-  clear() {
-    this.save([]);
-  }
-
-  total(): number {
-    return this.items.reduce((acc, i) => acc + i.product.price * i.quantity, 0);
-  }
-
-  private save(items: CartItem[]) {
-    localStorage.setItem(this.storageKey, JSON.stringify(items));
-    this.itemsSubject.next(items);
-  }
-
-  private load(): CartItem[] {
-    try {
-      return JSON.parse(localStorage.getItem(this.storageKey) || '[]');
-    } catch {
-      return [];
+    const existing = this.items.find((i) => i.barcode === product.barcode);
+    if (existing) {
+      existing.quantity += q;
+      return;
     }
+
+    this.items.push({
+      barcode: product.barcode,
+      name: product.name,
+      price: product.price,
+      quantity: q,
+    });
+  }
+
+  /** Devuelve copia para evitar mutaciones externas */
+  getItems(): CartItem[] {
+    return [...this.items];
+  }
+
+  /** Total redondeado a 2 decimales */
+  getTotal(): number {
+    const total = this.items.reduce((acc, i) => acc + i.price * i.quantity, 0);
+    return Math.round(total * 100) / 100;
+  }
+
+  /** Elimina un ítem por código de barras */
+  removeItem(barcode: string): void {
+    this.items = this.items.filter((i) => i.barcode !== barcode);
+  }
+
+  /** Vacía la cesta */
+  clearCart(): void {
+    this.items = [];
   }
 }

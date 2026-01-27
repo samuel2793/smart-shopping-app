@@ -12,7 +12,7 @@ import {
 } from '@ionic/angular/standalone';
 import { Router, RouterLink } from '@angular/router';
 
-import { CartService } from '../../services/cart.service';
+import { CartService, CartItem } from '../../services/cart.service';
 import { TicketService, Ticket } from '../../services/ticket.service';
 
 @Component({
@@ -41,7 +41,7 @@ export class CheckoutPage {
   ) {}
 
   confirmarCompra() {
-    const items = this.cart.getItems();
+    const items: CartItem[] = this.cart.getItems();
     if (!items || items.length === 0) return;
 
     const total = this.cart.getTotal();
@@ -53,7 +53,10 @@ export class CheckoutPage {
       ticketId: id,
       createdAt,
       total,
-      items: items.map((i) => ({ barcode: i.barcode, q: i.quantity })),
+      items: items.map((i: CartItem) => ({
+        barcode: i.barcode,
+        q: i.quantity,
+      })),
     };
     const qrPayload = JSON.stringify(qrPayloadObj);
 
