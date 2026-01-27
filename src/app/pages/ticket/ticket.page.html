@@ -1,9 +1,36 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title>Ticket QR</ion-title>
+    <ion-title>Ticket</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
-  <p>Aquí aparecerá el QR final.</p>
+  <div *ngIf="!ticket">
+    <p>No existe un ticket generado.</p>
+    <ion-button routerLink="/home">Volver al inicio</ion-button>
+  </div>
+
+  <div *ngIf="ticket">
+    <p><strong>ID:</strong> {{ ticket.id }}</p>
+    <p><strong>Fecha:</strong> {{ ticket.createdAt }}</p>
+    <p><strong>Total:</strong> {{ ticket.total }} €</p>
+
+    <div *ngIf="qrDataUrl" style="text-align: center; margin: 16px 0">
+      <img [src]="qrDataUrl" alt="QR Ticket" />
+      <p style="margin-top: 8px">Mostrar este QR en la salida</p>
+    </div>
+
+    <ion-list>
+      <ion-item *ngFor="let item of ticket.items">
+        <ion-label>
+          <h2>{{ item.name }}</h2>
+          <p>{{ item.quantity }} × {{ item.price }} €</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+
+    <ion-button expand="block" routerLink="/home">
+      Volver al inicio
+    </ion-button>
+  </div>
 </ion-content>

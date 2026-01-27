@@ -5,9 +5,29 @@
 </ion-header>
 
 <ion-content class="ion-padding">
-  <p>Resumen del pedido</p>
+  <div *ngIf="cart.getItems().length === 0">
+    <p>No hay productos en la cesta.</p>
+    <ion-button routerLink="/home">Volver al inicio</ion-button>
+  </div>
 
-  <ion-button expand="block" color="primary" routerLink="/ticket">
-    Generar QR
-  </ion-button>
+  <div *ngIf="cart.getItems().length > 0">
+    <ion-list>
+      <ion-item *ngFor="let item of cart.getItems()">
+        <ion-label>
+          <h2>{{ item.name }}</h2>
+          <p>{{ item.quantity }} × {{ item.price }} €</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+
+    <h2>Total: {{ cart.getTotal() }} €</h2>
+
+    <ion-button expand="block" color="success" (click)="confirmarCompra()">
+      Confirmar compra y generar ticket
+    </ion-button>
+
+    <ion-button expand="block" fill="outline" routerLink="/cart">
+      Volver a la cesta
+    </ion-button>
+  </div>
 </ion-content>

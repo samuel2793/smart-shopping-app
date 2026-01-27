@@ -1,21 +1,52 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular/standalone';
+import {
+  IonContent,
+  IonHeader,
+  IonTitle,
+  IonToolbar,
+  IonButton,
+  IonList,
+  IonItem,
+  IonLabel,
+} from '@ionic/angular/standalone';
 import { RouterLink } from '@angular/router';
+
+import { TicketService, Ticket } from '../../services/ticket.service';
+// @ts-ignore: no type declarations for 'qrcode'
+import QRCode from 'qrcode';
 
 @Component({
   selector: 'app-ticket',
+  standalone: true,
   templateUrl: './ticket.page.html',
   styleUrls: ['./ticket.page.scss'],
-  standalone: true,
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, RouterLink]
+  imports: [
+    CommonModule,
+    IonContent,
+    IonHeader,
+    IonTitle,
+    IonToolbar,
+    IonButton,
+    IonList,
+    IonItem,
+    IonLabel,
+    RouterLink,
+  ],
 })
-export class TicketPage implements OnInit {
+export class TicketPage {
+  ticket: Ticket | null = null;
+  qrDataUrl: string | null = null;
 
-  constructor() { }
+  constructor(private ticketService: TicketService) {}
 
-  ngOnInit() {
+  async ngOnInit() {
+    this.ticket = this.ticketService.getLastTicket();
+    if (!this.ticket) return;
+
+    this.qrDataUrl = await QRCode.toDataURL(this.ticket.qrPayload, {
+      margin: 1,
+      width: 260,
+    });
   }
-
 }
