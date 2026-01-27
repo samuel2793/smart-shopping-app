@@ -5,13 +5,13 @@
 </ion-header>
 
 <ion-content class="ion-padding">
-  <p>Pulsa el botón para simular un escaneo de producto.</p>
+  <ion-button expand="block" (click)="startScan()"> Escanear ahora </ion-button>
 
-  <ion-button expand="block" color="primary" (click)="fakeScan()">
-    Simular escaneo
+  <ion-button expand="block" fill="outline" (click)="fakeScan()">
+    Simular escaneo (demo)
   </ion-button>
 
-  <ion-button expand="block" fill="outline" color="medium" routerLink="/home">
+  <ion-button expand="block" fill="clear" routerLink="/home">
     Volver
   </ion-button>
 </ion-content>
