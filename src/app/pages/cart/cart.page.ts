@@ -13,6 +13,7 @@ import {
   IonIcon,
 } from '@ionic/angular/standalone';
 import { RouterLink } from '@angular/router';
+import { CartService } from '../../services/cart.service';
 
 @Component({
   selector: 'app-cart',
@@ -34,14 +35,11 @@ import { RouterLink } from '@angular/router';
     RouterLink,
   ],
 })
-export class CartPage implements OnInit {
-  constructor() {}
+export class CartPage {
 
-  ngOnInit() {}
+  constructor(public cart: CartService) {}
 
-  items = [
-    // Temporal — datos falsos
-    { name: 'Leche 1L', price: 0.85, qty: 1 },
-    { name: 'Pan de molde', price: 1.2, qty: 2 },
-  ];
+  remove(barcode: string) {
+    this.cart.removeItem(barcode);
+  }
 }

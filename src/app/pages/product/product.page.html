@@ -25,7 +25,12 @@
       <p><strong>Precio:</strong> {{ product.price }} €</p>
     </ion-card-content>
 
-    <ion-button expand="block" color="primary" routerLink="/cart">
+    <ion-button
+      expand="block"
+      color="primary"
+      (click)="addToCart()"
+      routerLink="/cart"
+    >
       Añadir a la cesta
     </ion-button>
 

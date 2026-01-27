@@ -5,9 +5,32 @@
 </ion-header>
 
 <ion-content class="ion-padding">
-  <p>Tu cesta está vacía (por ahora).</p>
+  <div *ngIf="cart.getItems().length === 0">
+    <p>La cesta está vacía.</p>
+    <ion-button routerLink="/home">Volver al inicio</ion-button>
+  </div>
 
-  <ion-button expand="block" color="success" routerLink="/checkout">
+  <ion-list *ngIf="cart.getItems().length > 0">
+    <ion-item *ngFor="let item of cart.getItems()">
+      <ion-label>
+        <h2>{{ item.name }}</h2>
+        <p>{{ item.quantity }} × {{ item.price }} €</p>
+      </ion-label>
+
+      <ion-button color="danger" (click)="remove(item.barcode)">
+        Eliminar
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+  <h2 *ngIf="cart.getItems().length > 0">Total: {{ cart.getTotal() }} €</h2>
+
+  <ion-button
+    expand="block"
+    color="success"
+    routerLink="/checkout"
+    *ngIf="cart.getItems().length > 0"
+  >
     Finalizar compra
   </ion-button>
 </ion-content>
