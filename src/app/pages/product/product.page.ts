@@ -1,74 +1,51 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import {
   IonContent,
   IonHeader,
   IonTitle,
   IonToolbar,
-  IonButton,
-  IonCard,
-  IonCardHeader,
-  IonCardTitle,
-  IonCardContent,
-} from '@ionic/angular/standalone';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+  IonButton, IonCard } from '@ionic/angular/standalone';
+import { Product, ProductService } from '../../services/product.service';
 import { CartService } from '../../services/cart.service';
 
 @Component({
+  standalone: true,
   selector: 'app-product',
   templateUrl: './product.page.html',
   styleUrls: ['./product.page.scss'],
-  standalone: true,
-  imports: [
-    IonCardContent,
-    IonCardTitle,
-    IonCardHeader,
-    IonCard,
-    IonButton,
+  imports: [IonCard,
+    CommonModule,
+    RouterLink,
     IonContent,
     IonHeader,
     IonTitle,
     IonToolbar,
-    CommonModule,
-    FormsModule,
-    RouterLink,
+    IonButton,
   ],
 })
 export class ProductPage {
-  product: any = null;
-
-  // Base de datos local simulada
-  mockProducts = [
-    {
-      barcode: '8423456789123',
-      name: 'Leche Semidesnatada 1L',
-      price: 0.85,
-      image: 'https://cdn-icons-png.flaticon.com/512/2376/2376351.png',
-    },
-    {
-      barcode: '1234567890123',
-      name: 'Pan de molde 500g',
-      price: 1.25,
-      image: 'https://cdn-icons-png.flaticon.com/512/7093/7093198.png',
-    },
-  ];
+  product: Product | null = null;
+  notFound = false;
 
   constructor(
     private route: ActivatedRoute,
-    private cartService: CartService
-  ) {}
+    private productService: ProductService,
+    private cart: CartService,
+  ) {
+    this.route.queryParams.subscribe(async (p) => {
+      const code = String(p['code'] || '').trim();
+      if (!code) return;
 
-  ngOnInit() {
-    const code = this.route.snapshot.queryParamMap.get('code');
-    if (code) {
-      this.product = this.mockProducts.find((p) => p.barcode === code);
-    }
+      const prod = await this.productService.getByBarcode(code);
+      this.product = prod;
+      this.notFound = !prod;
+    });
   }
 
   addToCart() {
-    if (this.product) {
-      this.cartService.addItem(this.product);
-    }
+    if (!this.product) return;
+    this.cart.add(this.product, 1);
   }
 }
