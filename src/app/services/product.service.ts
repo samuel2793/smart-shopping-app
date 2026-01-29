@@ -4,7 +4,6 @@ import {
   collection,
   query,
   where,
-  limit,
   getDocs,
 } from '@angular/fire/firestore';
 
@@ -14,6 +13,7 @@ export interface Product {
   price: number;
   barcode: string;
   imageUrl?: string;
+  category?: string;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -21,13 +21,13 @@ export class ProductService {
   constructor(private firestore: Firestore) {}
 
   async getByBarcode(barcode: string): Promise<Product | null> {
-    const col = collection(this.firestore, 'products');
-    const q = query(col, where('barcode', '==', barcode), limit(1));
+    const ref = collection(this.firestore, 'products');
+    const q = query(ref, where('barcode', '==', barcode));
     const snap = await getDocs(q);
 
     if (snap.empty) return null;
 
-    const doc = snap.docs[0];
-    return { id: doc.id, ...(doc.data() as Omit<Product, 'id'>) };
+    const d = snap.docs[0];
+    return { id: d.id, ...(d.data() as Omit<Product, 'id'>) };
   }
 }
