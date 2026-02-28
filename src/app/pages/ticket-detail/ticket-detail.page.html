@@ -1,0 +1,39 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Detalle del ticket</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <p *ngIf="loading">Cargando…</p>
+  <p *ngIf="error" style="color: var(--ion-color-danger)">{{ error }}</p>
+
+  <ng-container *ngIf="!loading && ticket">
+    <p><strong>ID:</strong> {{ ticket.id }}</p>
+    <p><strong>Fecha:</strong> {{ ticket.createdAt }}</p>
+    <p><strong>Total:</strong> {{ ticket.total }} €</p>
+
+    <div *ngIf="qrDataUrl" style="text-align:center; margin: 16px 0;">
+      <img [src]="qrDataUrl" alt="QR Ticket" />
+    </div>
+
+    <ion-list>
+      <ion-item *ngFor="let item of ticket.items">
+        <ion-label>
+          <h2>{{ item.name }}</h2>
+          <p>{{ item.quantity }} × {{ item.price }} €</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+
+    <ion-button expand="block" fill="outline" routerLink="/history">
+      Volver al historial
+    </ion-button>
+  </ng-container>
+
+  <ion-button *ngIf="!loading && !ticket" expand="block" routerLink="/history">
+    Volver al historial
+  </ion-button>
+
+</ion-content>
