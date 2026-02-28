@@ -7,12 +7,13 @@ import {
   limit,
   getDocs,
 } from '@angular/fire/firestore';
+import { doc, getDoc } from '@angular/fire/firestore';
 
 export interface Product {
   id?: string;
+  barcode: string;
   name: string;
   price: number;
-  barcode: string;
   imageUrl?: string;
 }
 
@@ -21,13 +22,9 @@ export class ProductService {
   constructor(private firestore: Firestore) {}
 
   async getByBarcode(barcode: string): Promise<Product | null> {
-    const ref = collection(this.firestore, 'products');
-    const q = query(ref, where('barcode', '==', barcode), limit(1));
-    const snap = await getDocs(q);
-
-    if (snap.empty) return null;
-
-    const d = snap.docs[0];
-    return { id: d.id, ...(d.data() as Omit<Product, 'id'>) };
+    const ref = doc(this.firestore, `products/${barcode}`);
+    const snap = await getDoc(ref);
+    if (!snap.exists()) return null;
+    return { id: snap.id, ...(snap.data() as Omit<Product, 'id'>) };
   }
 }
