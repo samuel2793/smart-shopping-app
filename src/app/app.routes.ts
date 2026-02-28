@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { adminGuard } from './guards/admin.guard';
 
 export const routes: Routes = [
   {
@@ -70,5 +71,6 @@ export const routes: Routes = [
       import('./pages/admin-products/admin-products.page').then(
         (m) => m.AdminProductsPage,
       ),
+    canActivate: [adminGuard],
   },
 ];
