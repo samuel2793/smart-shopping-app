@@ -13,6 +13,24 @@ export interface CartItem {
 })
 export class CartService {
   private items: CartItem[] = [];
+  private readonly key = 'tfg_cart_v1';
+
+  constructor() {
+    this.load();
+  }
+
+  private save(): void {
+    localStorage.setItem(this.key, JSON.stringify(this.items));
+  }
+
+  private load(): void {
+    try {
+      const raw = localStorage.getItem(this.key);
+      this.items = raw ? JSON.parse(raw) : [];
+    } catch {
+      this.items = [];
+    }
+  }
 
   /** Añade un producto (si ya existe, incrementa cantidad) */
   add(product: Product, quantity: number = 1): void {
@@ -30,6 +48,7 @@ export class CartService {
       price: product.price,
       quantity: q,
     });
+    this.save();
   }
 
   /** Devuelve copia para evitar mutaciones externas */
@@ -46,10 +65,12 @@ export class CartService {
   /** Elimina un ítem por código de barras */
   removeItem(barcode: string): void {
     this.items = this.items.filter((i) => i.barcode !== barcode);
+    this.save();
   }
 
   /** Vacía la cesta */
   clearCart(): void {
     this.items = [];
+    this.save();
   }
 }
