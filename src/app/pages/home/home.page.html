@@ -12,4 +12,23 @@
   <ion-button expand="block" color="medium" routerLink="/cart">
     Ver cesta
   </ion-button>
+
+  <ion-button
+    expand="block"
+    fill="outline"
+    routerLink="/login"
+    *ngIf="(auth.user$ | async) === null"
+  >
+    Iniciar sesión
+  </ion-button>
+
+  <ion-button
+    expand="block"
+    fill="outline"
+    color="danger"
+    (click)="auth.logout()"
+    *ngIf="(auth.user$ | async) !== null"
+  >
+    Cerrar sesión
+  </ion-button>
 </ion-content>
