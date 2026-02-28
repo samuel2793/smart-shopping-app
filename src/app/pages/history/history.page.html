@@ -5,7 +5,6 @@
 </ion-header>
 
 <ion-content class="ion-padding">
-
   <p *ngIf="loading">Cargando…</p>
   <p *ngIf="error" style="color: var(--ion-color-danger)">{{ error }}</p>
 
@@ -15,7 +14,7 @@
   </div>
 
   <ion-list *ngIf="!loading && !error && tickets.length > 0">
-    <ion-item *ngFor="let t of tickets">
+    <ion-item *ngFor="let t of tickets" [routerLink]="['/ticket', t.id]">
       <ion-label>
         <h2>{{ t.createdAt }}</h2>
         <p>Total: {{ t.total }} € · ID: {{ t.id }}</p>
@@ -26,5 +25,4 @@
   <ion-button expand="block" fill="outline" routerLink="/home">
     Volver al inicio
   </ion-button>
-
 </ion-content>

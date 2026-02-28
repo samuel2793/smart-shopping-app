@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { Firestore, collection, doc, setDoc } from '@angular/fire/firestore';
 import { Ticket } from './ticket.service';
 import { query, where, orderBy, limit, getDocs } from '@angular/fire/firestore';
+import { getDoc } from '@angular/fire/firestore';
 
 @Injectable({ providedIn: 'root' })
 export class TicketRepository {
@@ -25,5 +26,12 @@ export class TicketRepository {
 
     const snap = await getDocs(q);
     return snap.docs.map((d) => d.data() as Ticket);
+  }
+
+  async getById(id: string): Promise<Ticket | null> {
+    const ref = doc(this.firestore, `tickets/${id}`);
+    const snap = await getDoc(ref);
+    if (!snap.exists()) return null;
+    return snap.data() as Ticket;
   }
 }
