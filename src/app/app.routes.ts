@@ -64,4 +64,11 @@ export const routes: Routes = [
         (m) => m.TicketDetailPage,
       ),
   },
+  {
+    path: 'admin/products',
+    loadComponent: () =>
+      import('./pages/admin-products/admin-products.page').then(
+        (m) => m.AdminProductsPage,
+      ),
+  },
 ];

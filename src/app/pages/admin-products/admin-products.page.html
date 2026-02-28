@@ -1,0 +1,46 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Admin · Productos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <p *ngIf="loading">Cargando…</p>
+  <p *ngIf="error" style="color: var(--ion-color-danger)">{{ error }}</p>
+
+  <ion-item>
+    <ion-label position="stacked">Barcode</ion-label>
+    <ion-input [(ngModel)]="barcode"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Nombre</ion-label>
+    <ion-input [(ngModel)]="name"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Precio</ion-label>
+    <ion-input type="number" [(ngModel)]="price"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Image URL (opcional)</ion-label>
+    <ion-input [(ngModel)]="imageUrl"></ion-input>
+  </ion-item>
+
+  <ion-button expand="block" (click)="create()">Crear producto</ion-button>
+
+  <ion-list *ngIf="!loading">
+    <ion-item *ngFor="let p of products">
+      <ion-label>
+        <h2>{{ p.name }}</h2>
+        <p>{{ p.barcode }} · {{ p.price }} €</p>
+      </ion-label>
+      <ion-button color="danger" (click)="remove(p.id)">Borrar</ion-button>
+    </ion-item>
+  </ion-list>
+
+  <ion-button expand="block" fill="outline" routerLink="/home"
+    >Volver</ion-button
+  >
+</ion-content>
