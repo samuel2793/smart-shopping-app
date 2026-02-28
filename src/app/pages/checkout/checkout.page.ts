@@ -14,6 +14,7 @@ import { Router, RouterLink } from '@angular/router';
 
 import { CartService, CartItem } from '../../services/cart.service';
 import { TicketService, Ticket } from '../../services/ticket.service';
+import { TicketRepository } from '../../services/ticket.repository';
 
 @Component({
   selector: 'app-checkout',
@@ -37,18 +38,18 @@ export class CheckoutPage {
   constructor(
     public cart: CartService,
     private ticketService: TicketService,
+    private ticketRepo: TicketRepository,
     private router: Router,
   ) {}
 
-  confirmarCompra() {
-    const items: CartItem[] = this.cart.getItems();
+  async confirmarCompra() {
+    const items = this.cart.getItems();
     if (!items || items.length === 0) return;
 
     const total = this.cart.getTotal();
     const id = this.ticketService.generateId();
     const createdAt = new Date().toISOString();
 
-    // Payload QR (simple y verificable en demo)
     const qrPayloadObj = {
       ticketId: id,
       createdAt,
@@ -68,9 +69,14 @@ export class CheckoutPage {
       qrPayload,
     };
 
-    this.ticketService.setLastTicket(ticket);
-    this.cart.clearCart();
+    // Guardar en Firestore
+    await this.ticketRepo.save(ticket);
 
+    // Guardar en memoria para mostrarlo en TicketPage
+    this.ticketService.setLastTicket(ticket);
+
+    // Vaciar cesta y navegar
+    this.cart.clearCart();
     this.router.navigate(['/ticket']);
   }
 }
