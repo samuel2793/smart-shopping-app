@@ -15,6 +15,7 @@ import { Router, RouterLink } from '@angular/router';
 import { CartService, CartItem } from '../../services/cart.service';
 import { TicketService, Ticket } from '../../services/ticket.service';
 import { TicketRepository } from '../../services/ticket.repository';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-checkout',
@@ -39,10 +40,17 @@ export class CheckoutPage {
     public cart: CartService,
     private ticketService: TicketService,
     private ticketRepo: TicketRepository,
+    private auth: AuthService,
     private router: Router,
   ) {}
 
   async confirmarCompra() {
+    const uid = this.auth.uid;
+    if (!uid) {
+      this.router.navigate(['/login']);
+      return;
+    }
+
     const items = this.cart.getItems();
     if (!items || items.length === 0) return;
 
@@ -63,6 +71,7 @@ export class CheckoutPage {
 
     const ticket: Ticket = {
       id,
+      userId: uid,
       createdAt,
       total,
       items,

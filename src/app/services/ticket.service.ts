@@ -9,6 +9,7 @@ export interface TicketItem {
 
 export interface Ticket {
   id: string;
+  userId: string;
   createdAt: string; // ISO
   total: number;
   items: TicketItem[];
