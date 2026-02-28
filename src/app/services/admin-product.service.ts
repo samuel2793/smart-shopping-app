@@ -24,8 +24,11 @@ export class AdminProductService {
   }
 
   async create(p: Product): Promise<void> {
+    const data: any = { ...p };
+    if (data.imageUrl === undefined) delete data.imageUrl;
+
     const col = collection(this.firestore, 'products');
-    await addDoc(col, p);
+    await addDoc(col, data);
   }
 
   async update(id: string, p: Partial<Product>): Promise<void> {

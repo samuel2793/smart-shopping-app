@@ -82,6 +82,18 @@ export class AdminProductsPage {
     };
 
     try {
+      const img = this.imageUrl.trim();
+
+      const p: any = {
+        barcode: this.barcode.trim(),
+        name: this.name.trim(),
+        price: Number(this.price),
+      };
+
+      if (img.length > 0) {
+        p.imageUrl = img;
+      }
+
       await this.admin.create(p);
       this.barcode = '';
       this.name = '';
