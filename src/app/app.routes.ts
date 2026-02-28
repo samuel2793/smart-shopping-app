@@ -52,4 +52,9 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/register/register.page').then((m) => m.RegisterPage),
   },
+  {
+    path: 'history',
+    loadComponent: () =>
+      import('./pages/history/history.page').then((m) => m.HistoryPage),
+  },
 ];
