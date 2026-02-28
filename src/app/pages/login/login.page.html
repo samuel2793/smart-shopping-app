@@ -1,0 +1,22 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Iniciar sesión</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-item>
+    <ion-label position="stacked">Email</ion-label>
+    <ion-input [(ngModel)]="email" type="email" autocomplete="email"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Contraseña</ion-label>
+    <ion-input [(ngModel)]="password" type="password" autocomplete="current-password"></ion-input>
+  </ion-item>
+
+  <p *ngIf="error" style="color: var(--ion-color-danger); margin-top: 12px;">{{ error }}</p>
+
+  <ion-button expand="block" (click)="submit()">Entrar</ion-button>
+  <ion-button expand="block" fill="outline" routerLink="/register">Crear cuenta</ion-button>
+</ion-content>
