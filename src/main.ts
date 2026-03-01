@@ -20,13 +20,18 @@ import {
   arrowBackOutline,
   cameraOutline,
   cartOutline,
+  cardOutline,
   flashOutline,
+  helpCircleOutline,
   homeOutline,
+  logOutOutline,
+  notificationsOutline,
   personAddOutline,
   personCircleOutline,
   receiptOutline,
   removeOutline,
   scanOutline,
+  settingsOutline,
   trashOutline,
 } from 'ionicons/icons';
 
@@ -44,6 +49,11 @@ addIcons({
   'flash-outline': flashOutline,
   'remove-outline': removeOutline,
   'add-outline': addOutline,
+  'notifications-outline': notificationsOutline,
+  'card-outline': cardOutline,
+  'help-circle-outline': helpCircleOutline,
+  'log-out-outline': logOutOutline,
+  'settings-outline': settingsOutline,
 });
 
 bootstrapApplication(AppComponent, {

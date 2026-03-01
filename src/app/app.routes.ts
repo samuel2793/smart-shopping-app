@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { adminGuard } from './guards/admin.guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'tabs/home', pathMatch: 'full' },
@@ -28,5 +29,9 @@ export const routes: Routes = [
   { path: 'register', loadComponent: () => import('./pages/register/register.page').then(m => m.RegisterPage) },
 
   // admin (si lo tienes):
-  { path: 'admin/products', loadComponent: () => import('./pages/admin-products/admin-products.page').then(m => m.AdminProductsPage) },
+  {
+    path: 'admin/products',
+    loadComponent: () => import('./pages/admin-products/admin-products.page').then(m => m.AdminProductsPage),
+    canActivate: [adminGuard],
+  },
 ];

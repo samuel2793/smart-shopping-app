@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { EnvironmentInjector, Injectable, inject, runInInjectionContext } from '@angular/core';
 import {
   Auth,
   authState,
@@ -8,10 +8,13 @@ import {
   User,
 } from '@angular/fire/auth';
 import { Observable } from 'rxjs';
+import { Firestore, doc, getDoc } from '@angular/fire/firestore';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private auth = inject(Auth);
+  private firestore = inject(Firestore);
+  private injector = inject(EnvironmentInjector);
   private readonly guestKey = 'tfg_guest_uid_v1';
   private guestUid: string | null = this.readGuestUid();
 
@@ -88,5 +91,17 @@ export class AuthService {
 
   get isGuestSession(): boolean {
     return !this.uid && !!this.guestUid;
+  }
+
+  async isAdmin(): Promise<boolean> {
+    const uid = this.uid;
+    if (!uid) return false;
+    try {
+      const ref = doc(this.firestore, `admins/${uid}`);
+      const snap = await runInInjectionContext(this.injector, () => getDoc(ref));
+      return snap.exists();
+    } catch {
+      return false;
+    }
   }
 }

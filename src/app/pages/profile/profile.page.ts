@@ -39,6 +39,7 @@ import { CartService } from '../../services/cart.service';
 export class ProfilePage {
   user: User | null = null;
   authReady = false;
+  isAdmin = false;
   private destroyRef = inject(DestroyRef);
 
   constructor(
@@ -48,9 +49,10 @@ export class ProfilePage {
   ) {
     this.auth.user$
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(user => {
+      .subscribe(async user => {
         this.user = user;
         this.authReady = true;
+        this.isAdmin = await this.auth.isAdmin();
       });
   }
 
