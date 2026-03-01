@@ -28,6 +28,7 @@ ion-content {
 ion-content {
   --background: radial-gradient(circle at top right, #e2f1ff 0%, #f6f9ff 42%, #f5f7fb 100%);
   --color: var(--ion-text-color);
+  --padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
 }
 
 ion-header ion-toolbar.app-toolbar {

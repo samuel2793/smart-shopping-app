@@ -11,6 +11,7 @@ export const routes: Routes = [
       { path: 'scan', loadComponent: () => import('./pages/scan/scan.page').then(m => m.ScanPage) },
       { path: 'cart', loadComponent: () => import('./pages/cart/cart.page').then(m => m.CartPage) },
       { path: 'history', loadComponent: () => import('./pages/history/history.page').then(m => m.HistoryPage) },
+      { path: 'profile', loadComponent: () => import('./pages/profile/profile.page').then(m => m.ProfilePage) },
 
       // Detalles fuera del tabbar, pero accesibles:
       { path: 'product', loadComponent: () => import('./pages/product/product.page').then(m => m.ProductPage) },
