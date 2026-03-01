@@ -45,7 +45,7 @@
       </div>
     </section>
 
-    <section class="glass-panel" *ngIf="!hasSession">
+    <section class="glass-panel" *ngIf="authReady && !hasSession">
       <h2 class="section-title">Sesion</h2>
       <p class="section-subtitle">Puedes iniciar sesion o continuar como invitado.</p>
       <div class="cta-stack">
@@ -54,7 +54,7 @@
       </div>
     </section>
 
-    <section class="glass-panel" *ngIf="auth.isGuestSession">
+    <section class="glass-panel" *ngIf="authReady && auth.isGuestSession">
       <h2 class="section-title">Modo invitado activo</h2>
       <p class="section-subtitle">Podras comprar y generar QR. El historial se guarda solo en este dispositivo.</p>
       <div class="cta-stack">
@@ -62,7 +62,7 @@
       </div>
     </section>
 
-    <section class="glass-panel" *ngIf="auth.uid">
+    <section class="glass-panel" *ngIf="authReady && user?.uid">
       <h2 class="section-title">Sesion iniciada</h2>
       <p class="section-subtitle">Tus tickets quedan guardados en tu cuenta.</p>
       <div class="cta-stack">
