@@ -10,12 +10,15 @@ import {
   IonLabel,
   IonInput,
   IonButton,
+  IonIcon,
 } from '@ionic/angular/standalone';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
 import { AdminProductService } from '../../services/admin-product.service';
 import { Product } from '../../services/product.service';
+import { AuthService } from '../../services/auth.service';
+import { CartService } from '../../services/cart.service';
 
 @Component({
   selector: 'app-admin-products',
@@ -34,6 +37,7 @@ import { Product } from '../../services/product.service';
     IonLabel,
     IonInput,
     IonButton,
+    IonIcon,
     RouterLink,
   ],
 })
@@ -43,13 +47,17 @@ export class AdminProductsPage {
 
   products: (Product & { id: string })[] = [];
 
-  // Formulario simple
   barcode = '';
   name = '';
   price: number | null = null;
+  category = '';
   imageUrl = '';
 
-  constructor(private admin: AdminProductService) {}
+  constructor(
+    private admin: AdminProductService,
+    public auth: AuthService,
+    public cart: CartService,
+  ) {}
 
   async ionViewWillEnter() {
     await this.reload();
@@ -58,6 +66,7 @@ export class AdminProductsPage {
   async reload() {
     this.loading = true;
     this.error = '';
+
     try {
       this.products = await this.admin.list();
     } catch (e: any) {
@@ -74,30 +83,20 @@ export class AdminProductsPage {
       return;
     }
 
-    const p: Product = {
+    const product: Product = {
       barcode: this.barcode.trim(),
       name: this.name.trim(),
       price: Number(this.price),
+      category: this.category.trim() || undefined,
       imageUrl: this.imageUrl.trim() || undefined,
     };
 
     try {
-      const img = this.imageUrl.trim();
-
-      const p: any = {
-        barcode: this.barcode.trim(),
-        name: this.name.trim(),
-        price: Number(this.price),
-      };
-
-      if (img.length > 0) {
-        p.imageUrl = img;
-      }
-
-      await this.admin.create(p);
+      await this.admin.create(product);
       this.barcode = '';
       this.name = '';
       this.price = null;
+      this.category = '';
       this.imageUrl = '';
       await this.reload();
     } catch (e: any) {

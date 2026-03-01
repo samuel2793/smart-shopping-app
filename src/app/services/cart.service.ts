@@ -6,6 +6,8 @@ export interface CartItem {
   name: string;
   price: number;
   quantity: number;
+  imageUrl?: string;
+  category?: string;
 }
 
 @Injectable({
@@ -32,13 +34,13 @@ export class CartService {
     }
   }
 
-  /** Añade un producto (si ya existe, incrementa cantidad) */
   add(product: Product, quantity: number = 1): void {
-    const q = Math.max(1, quantity);
-
+    const q = Math.max(1, Math.floor(quantity));
     const existing = this.items.find((i) => i.barcode === product.barcode);
+
     if (existing) {
       existing.quantity += q;
+      this.save();
       return;
     }
 
@@ -47,28 +49,69 @@ export class CartService {
       name: product.name,
       price: product.price,
       quantity: q,
+      imageUrl: product.imageUrl,
+      category: product.category,
     });
     this.save();
   }
 
-  /** Devuelve copia para evitar mutaciones externas */
   getItems(): CartItem[] {
-    return [...this.items];
+    return this.items.map((item) => ({ ...item }));
   }
 
-  /** Total redondeado a 2 decimales */
   getTotal(): number {
     const total = this.items.reduce((acc, i) => acc + i.price * i.quantity, 0);
     return Math.round(total * 100) / 100;
   }
 
-  /** Elimina un ítem por código de barras */
+  getUnitsCount(): number {
+    return this.items.reduce((acc, i) => acc + i.quantity, 0);
+  }
+
+  setQuantity(barcode: string, quantity: number): void {
+    const item = this.items.find((i) => i.barcode === barcode);
+    if (!item) return;
+
+    const q = Math.floor(quantity);
+    if (q <= 0) {
+      this.removeItem(barcode);
+      return;
+    }
+
+    item.quantity = q;
+    this.save();
+  }
+
+  increment(barcode: string): void {
+    const item = this.items.find((i) => i.barcode === barcode);
+    if (!item) return;
+    item.quantity += 1;
+    this.save();
+  }
+
+  decrement(barcode: string): void {
+    const item = this.items.find((i) => i.barcode === barcode);
+    if (!item) return;
+    if (item.quantity <= 1) {
+      this.removeItem(barcode);
+      return;
+    }
+    item.quantity -= 1;
+    this.save();
+  }
+
   removeItem(barcode: string): void {
     this.items = this.items.filter((i) => i.barcode !== barcode);
     this.save();
   }
 
-  /** Vacía la cesta */
+  updateItemMeta(barcode: string, meta: Partial<CartItem>): void {
+    const item = this.items.find((i) => i.barcode === barcode);
+    if (!item) return;
+    Object.assign(item, meta);
+    this.save();
+  }
+
   clearCart(): void {
     this.items = [];
     this.save();

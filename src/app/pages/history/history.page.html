@@ -1,28 +1,55 @@
-<ion-header>
-  <ion-toolbar>
+<ion-header translucent="true">
+  <ion-toolbar class="app-toolbar">
     <ion-title>Mis compras</ion-title>
+    <ion-button class="cart-button" slot="end" fill="clear" routerLink="/tabs/cart" aria-label="Cesta">
+      <ion-icon slot="icon-only" name="cart-outline"></ion-icon>
+      <span class="cart-badge" *ngIf="cart.getUnitsCount() > 0">{{ cart.getUnitsCount() }}</span>
+    </ion-button>
+    <ion-button
+      slot="end"
+      fill="clear"
+      [routerLink]="auth.uid || auth.isGuestSession ? '/tabs/history' : '/login'"
+      aria-label="Usuario"
+    >
+      <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
+    </ion-button>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <p *ngIf="loading">Cargando…</p>
-  <p *ngIf="error" style="color: var(--ion-color-danger)">{{ error }}</p>
+<ion-content>
+  <div class="page-shell">
+    <section class="hero-card">
+      <p class="badge-soft">Historial</p>
+      <h1 class="hero-title">Tickets de tus compras</h1>
+      <p class="hero-subtitle">Origen: {{ sourceLabel }}</p>
+    </section>
 
-  <div *ngIf="!loading && !error && tickets.length === 0">
-    <p>No hay tickets todavía.</p>
-    <ion-button routerLink="/home">Volver</ion-button>
+    <section class="panel feedback" *ngIf="loading">
+      <p class="section-subtitle">Cargando tickets...</p>
+    </section>
+
+    <section class="panel feedback" *ngIf="error">
+      <p class="error-text">{{ error }}</p>
+      <ion-button expand="block" fill="outline" routerLink="/tabs/home">Volver a inicio</ion-button>
+    </section>
+
+    <section class="panel empty-state" *ngIf="!loading && !error && tickets.length === 0">
+      <h2 class="section-title">Aun no hay compras</h2>
+      <p class="section-subtitle">Completa una compra para ver el historial aqui.</p>
+      <ion-button expand="block" routerLink="/tabs/scan">Ir a escanear</ion-button>
+      <ion-button *ngIf="!auth.uid" expand="block" fill="outline" routerLink="/login">Iniciar sesion</ion-button>
+    </section>
+
+    <section *ngIf="!loading && !error && tickets.length > 0">
+      <ion-list lines="none" class="app-list">
+        <ion-item *ngFor="let t of tickets" [routerLink]="['/tabs/ticket', t.id]">
+          <ion-label>
+            <h2>{{ formatDate(t.createdAt) }}</h2>
+            <p class="muted">Total: {{ t.total }} €</p>
+            <p class="muted">ID: {{ t.id }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </section>
   </div>
-
-  <ion-list *ngIf="!loading && !error && tickets.length > 0">
-    <ion-item *ngFor="let t of tickets" [routerLink]="['/ticket', t.id]">
-      <ion-label>
-        <h2>{{ t.createdAt }}</h2>
-        <p>Total: {{ t.total }} € · ID: {{ t.id }}</p>
-      </ion-label>
-    </ion-item>
-  </ion-list>
-
-  <ion-button expand="block" fill="outline" routerLink="/home">
-    Volver al inicio
-  </ion-button>
 </ion-content>

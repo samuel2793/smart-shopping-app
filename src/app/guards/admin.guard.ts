@@ -18,7 +18,7 @@ export const adminGuard: CanActivateFn = async () => {
   const snap = await getDoc(ref);
 
   if (!snap.exists()) {
-    router.navigate(['/home']);
+    router.navigate(['/tabs/home']);
     return false;
   }
 

@@ -1,22 +1,51 @@
-<ion-header>
-  <ion-toolbar>
+<ion-header translucent="true">
+  <ion-toolbar class="app-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login"></ion-back-button>
+    </ion-buttons>
     <ion-title>Registro</ion-title>
+    <ion-button class="cart-button" slot="end" fill="clear" routerLink="/tabs/cart" aria-label="Cesta">
+      <ion-icon slot="icon-only" name="cart-outline"></ion-icon>
+      <span class="cart-badge" *ngIf="cart.getUnitsCount() > 0">{{ cart.getUnitsCount() }}</span>
+    </ion-button>
+    <ion-button slot="end" fill="clear" routerLink="/login" aria-label="Usuario">
+      <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
+    </ion-button>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <ion-item>
-    <ion-label position="stacked">Email</ion-label>
-    <ion-input [(ngModel)]="email" type="email" autocomplete="email"></ion-input>
-  </ion-item>
+<ion-content>
+  <div class="page-shell">
+    <section class="hero-card">
+      <p class="badge-soft">Nueva cuenta</p>
+      <h1 class="hero-title">Empieza a comprar más rápido</h1>
+      <p class="hero-subtitle">Crea tu cuenta para guardar y consultar tus compras.</p>
+    </section>
 
-  <ion-item>
-    <ion-label position="stacked">Contraseña</ion-label>
-    <ion-input [(ngModel)]="password" type="password" autocomplete="new-password"></ion-input>
-  </ion-item>
+    <section class="panel">
+      <form class="form-stack" (ngSubmit)="submit()">
+        <ion-item>
+          <ion-label position="stacked">Email</ion-label>
+          <ion-input [(ngModel)]="email" name="email" type="email" autocomplete="email"></ion-input>
+        </ion-item>
 
-  <p *ngIf="error" style="color: var(--ion-color-danger); margin-top: 12px;">{{ error }}</p>
+        <ion-item>
+          <ion-label position="stacked">Contraseña</ion-label>
+          <ion-input
+            [(ngModel)]="password"
+            name="password"
+            type="password"
+            autocomplete="new-password"
+          ></ion-input>
+        </ion-item>
 
-  <ion-button expand="block" (click)="submit()">Crear cuenta</ion-button>
-  <ion-button expand="block" fill="outline" routerLink="/login">Ya tengo cuenta</ion-button>
+        <p *ngIf="error" class="error-text" style="margin-top: 10px">{{ error }}</p>
+
+        <div class="cta-stack">
+          <ion-button expand="block" type="submit">Crear cuenta</ion-button>
+          <ion-button expand="block" fill="outline" routerLink="/login">Ya tengo cuenta</ion-button>
+        </div>
+      </form>
+    </section>
+  </div>
 </ion-content>

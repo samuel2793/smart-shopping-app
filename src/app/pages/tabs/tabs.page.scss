@@ -1,0 +1,21 @@
+.mobile-tabbar {
+  --background: rgba(248, 250, 255, 0.92);
+  --border: 0;
+  border: 1px solid rgba(212, 223, 242, 0.9);
+  margin: 0 10px 10px;
+  border-radius: 18px;
+  padding: 4px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+}
+
+.mobile-tabbar ion-tab-button {
+  --color-selected: var(--ion-color-primary);
+  --color: #607094;
+  border-radius: 14px;
+  min-height: 56px;
+}
+
+.mobile-tabbar ion-tab-button.tab-selected {
+  background: #eaf1ff;
+  font-weight: 700;
+}

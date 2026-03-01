@@ -1,42 +1,73 @@
-<ion-header>
-  <ion-toolbar>
-    <ion-title>Compra Inteligente</ion-title>
+<ion-header translucent="true">
+  <ion-toolbar class="app-toolbar">
+    <ion-title>Compra inteligente</ion-title>
+    <ion-button class="cart-button" slot="end" fill="clear" routerLink="/tabs/cart" aria-label="Cesta">
+      <ion-icon slot="icon-only" name="cart-outline"></ion-icon>
+      <span class="cart-badge" *ngIf="cart.getUnitsCount() > 0">{{ cart.getUnitsCount() }}</span>
+    </ion-button>
+    <ion-button
+      slot="end"
+      fill="clear"
+      [routerLink]="auth.uid || auth.isGuestSession ? '/tabs/history' : '/login'"
+      aria-label="Usuario"
+    >
+      <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
+    </ion-button>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <ion-button expand="block" color="primary" routerLink="/scan">
-    Escanear producto
-  </ion-button>
+<ion-content>
+  <div class="page-shell">
+    <section class="hero-card">
+      <p class="badge-soft">Pantalla principal</p>
+      <h1 class="hero-title">Escanea y compra en minutos</h1>
+      <p class="hero-subtitle">Usa el boton principal para escanear y revisa tu cesta en tiempo real.</p>
+    </section>
 
-  <ion-button expand="block" color="medium" routerLink="/cart">
-    Ver cesta
-  </ion-button>
+    <section class="panel home-scan-panel">
+      <ion-button class="scan-main-button" expand="block" routerLink="/tabs/scan">
+        <ion-icon name="scan-outline" slot="start"></ion-icon>
+        Escanear producto
+      </ion-button>
 
-  <ion-button
-    expand="block"
-    fill="outline"
-    routerLink="/login"
-    *ngIf="(auth.user$ | async) === null"
-  >
-    Iniciar sesión
-  </ion-button>
+      <div class="metric-row" *ngIf="cart.getItems().length > 0">
+        <p class="section-subtitle">Total acumulado</p>
+        <p class="price-big">{{ cart.getTotal() }} €</p>
+      </div>
 
-  <ion-button
-    expand="block"
-    fill="outline"
-    color="danger"
-    (click)="auth.logout()"
-    *ngIf="(auth.user$ | async) !== null"
-  >
-    Cerrar sesión
-  </ion-button>
+      <div class="metric-row" *ngIf="cart.getItems().length > 0">
+        <p class="section-subtitle">Unidades</p>
+        <p class="section-subtitle strong">{{ cart.getUnitsCount() }}</p>
+      </div>
 
-  <ion-button expand="block" fill="outline" routerLink="/history">
-    Mis compras
-  </ion-button>
+      <div class="cta-stack" *ngIf="cart.getItems().length > 0">
+        <ion-button expand="block" fill="outline" routerLink="/tabs/cart">Ver cesta</ion-button>
+      </div>
+    </section>
 
-  <ion-button expand="block" fill="outline" routerLink="/admin/products">
-    Admin: productos
-  </ion-button>
+    <section class="glass-panel" *ngIf="!hasSession">
+      <h2 class="section-title">Sesion</h2>
+      <p class="section-subtitle">Puedes iniciar sesion o continuar como invitado.</p>
+      <div class="cta-stack">
+        <ion-button expand="block" routerLink="/login">Iniciar sesion</ion-button>
+        <ion-button expand="block" fill="outline" (click)="continueAsGuest()">Continuar como invitado</ion-button>
+      </div>
+    </section>
+
+    <section class="glass-panel" *ngIf="auth.isGuestSession">
+      <h2 class="section-title">Modo invitado activo</h2>
+      <p class="section-subtitle">Podras comprar y generar QR. El historial se guarda solo en este dispositivo.</p>
+      <div class="cta-stack">
+        <ion-button expand="block" fill="outline" routerLink="/login">Iniciar sesion para sincronizar</ion-button>
+      </div>
+    </section>
+
+    <section class="glass-panel" *ngIf="auth.uid">
+      <h2 class="section-title">Sesion iniciada</h2>
+      <p class="section-subtitle">Tus tickets quedan guardados en tu cuenta.</p>
+      <div class="cta-stack">
+        <ion-button expand="block" fill="outline" (click)="logout()">Cerrar sesion</ion-button>
+      </div>
+    </section>
+  </div>
 </ion-content>

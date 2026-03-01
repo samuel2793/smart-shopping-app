@@ -1,8 +1,18 @@
-.home-container {
-  text-align: center;
-  margin-top: 40px;
+:host {
+  display: block;
 }
 
-ion-button {
-  margin-top: 40px;
+.home-scan-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.scan-main-button {
+  min-height: 64px;
+  font-size: 1.07rem;
+}
+
+.strong {
+  font-weight: 700;
+  color: #0f1f3e;
 }

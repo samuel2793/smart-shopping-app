@@ -6,16 +6,20 @@ import {
   IonHeader,
   IonTitle,
   IonToolbar,
-  IonButton, IonCard } from '@ionic/angular/standalone';
+  IonButton,
+  IonIcon,
+} from '@ionic/angular/standalone';
 import { Product, ProductService } from '../../services/product.service';
 import { CartService } from '../../services/cart.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   standalone: true,
   selector: 'app-product',
   templateUrl: './product.page.html',
   styleUrls: ['./product.page.scss'],
-  imports: [IonCard,
+  imports: [
+    IonIcon,
     CommonModule,
     RouterLink,
     IonContent,
@@ -27,25 +31,45 @@ import { CartService } from '../../services/cart.service';
 })
 export class ProductPage {
   product: Product | null = null;
+  loading = false;
   notFound = false;
+  added = false;
 
   constructor(
     private route: ActivatedRoute,
     private productService: ProductService,
-    private cart: CartService,
+    public cart: CartService,
+    public auth: AuthService,
   ) {
-    this.route.queryParams.subscribe(async (p) => {
-      const code = String(p['code'] || '').trim();
-      if (!code) return;
-
-      const prod = await this.productService.getByBarcode(code);
-      this.product = prod;
-      this.notFound = !prod;
+    this.route.queryParams.subscribe((params) => {
+      const code = String(params['code'] || '').trim();
+      this.loadProduct(code);
     });
   }
 
-  addToCart() {
+  async loadProduct(code: string): Promise<void> {
+    this.product = null;
+    this.notFound = false;
+    this.added = false;
+
+    if (!code) {
+      this.notFound = true;
+      return;
+    }
+
+    this.loading = true;
+    try {
+      const found = await this.productService.getByBarcode(code);
+      this.product = found;
+      this.notFound = !found;
+    } finally {
+      this.loading = false;
+    }
+  }
+
+  addToCart(): void {
     if (!this.product) return;
     this.cart.add(this.product, 1);
+    this.added = true;
   }
 }

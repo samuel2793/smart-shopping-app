@@ -1,36 +1,92 @@
-<ion-header>
-  <ion-toolbar>
+<ion-header translucent="true">
+  <ion-toolbar class="app-toolbar">
     <ion-title>Cesta</ion-title>
+    <ion-button
+      class="cart-button cart-active"
+      slot="end"
+      fill="clear"
+      routerLink="/tabs/cart"
+      aria-label="Cesta"
+    >
+      <ion-icon slot="icon-only" name="cart-outline"></ion-icon>
+      <span class="cart-badge" *ngIf="cart.getUnitsCount() > 0">{{ cart.getUnitsCount() }}</span>
+    </ion-button>
+    <ion-button
+      slot="end"
+      fill="clear"
+      [routerLink]="auth.uid || auth.isGuestSession ? '/tabs/history' : '/login'"
+      aria-label="Usuario"
+    >
+      <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
+    </ion-button>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <div *ngIf="cart.getItems().length === 0">
-    <p>La cesta está vacía.</p>
-    <ion-button routerLink="/home">Volver al inicio</ion-button>
+<ion-content>
+  <div class="page-shell">
+    <section class="hero-card" *ngIf="items.length > 0">
+      <p class="badge-soft">Resumen</p>
+      <h1 class="hero-title">{{ items.length }} producto(s)</h1>
+      <p class="hero-subtitle">Total actualizado en tiempo real.</p>
+    </section>
+
+    <section class="panel empty-state" *ngIf="items.length === 0">
+      <h2 class="section-title">Tu cesta esta vacia</h2>
+      <p class="section-subtitle">Escanea productos para empezar tu compra.</p>
+      <ion-button expand="block" routerLink="/tabs/scan">Escanear producto</ion-button>
+    </section>
+
+    <section *ngIf="items.length > 0">
+      <ion-list lines="none" class="app-list">
+        <ion-item *ngFor="let item of items; trackBy: trackByBarcode">
+          <div class="cart-row">
+            <img
+              class="cart-thumb"
+              [src]="item.imageUrl || 'assets/icon/favicon.png'"
+              alt="Imagen del producto"
+              (error)="onImgError($event)"
+            />
+            <div class="cart-main">
+              <h2 class="cart-name">{{ item.name }}</h2>
+              <p class="cart-category">{{ item.category || 'Sin categoria' }}</p>
+              <p class="cart-unit">{{ item.price }} € / ud</p>
+            </div>
+            <div class="cart-actions">
+              <div class="qty-row">
+                <ion-button fill="outline" size="small" (click)="decrement(item.barcode)">
+                  <ion-icon slot="icon-only" name="remove-outline"></ion-icon>
+                </ion-button>
+                <span class="qty-value">{{ item.quantity }}</span>
+                <ion-button fill="outline" size="small" (click)="increment(item.barcode)">
+                  <ion-icon slot="icon-only" name="add-outline"></ion-icon>
+                </ion-button>
+              </div>
+              <div class="cart-price">{{ item.price * item.quantity }} €</div>
+            </div>
+            <ion-button class="remove-btn" fill="clear" color="danger" (click)="remove(item.barcode)">
+              <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+            </ion-button>
+          </div>
+        </ion-item>
+      </ion-list>
+    </section>
   </div>
-
-  <ion-list *ngIf="cart.getItems().length > 0">
-    <ion-item *ngFor="let item of cart.getItems()">
-      <ion-label>
-        <h2>{{ item.name }}</h2>
-        <p>{{ item.quantity }} × {{ item.price }} €</p>
-      </ion-label>
-
-      <ion-button color="danger" (click)="remove(item.barcode)">
-        Eliminar
-      </ion-button>
-    </ion-item>
-  </ion-list>
-
-  <h2 *ngIf="cart.getItems().length > 0">Total: {{ cart.getTotal() }} €</h2>
-
-  <ion-button
-    expand="block"
-    color="success"
-    routerLink="/checkout"
-    *ngIf="cart.getItems().length > 0"
-  >
-    Finalizar compra
-  </ion-button>
 </ion-content>
+
+<ion-alert
+  [isOpen]="confirmVisible"
+  header="Confirmar"
+  [message]="confirmMessage"
+  [buttons]="confirmButtons"
+  (didDismiss)="cancelConfirm()"
+></ion-alert>
+
+<ion-footer class="sticky-summary" *ngIf="items.length > 0">
+  <ion-toolbar>
+    <ion-title>Total: {{ total }} €</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" color="danger" (click)="clear()">Vaciar</ion-button>
+      <ion-button color="primary" routerLink="/tabs/checkout">Finalizar compra</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-footer>

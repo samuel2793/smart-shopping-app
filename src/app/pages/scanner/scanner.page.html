@@ -1,9 +1,22 @@
-<ion-header>
-  <ion-toolbar>
-    <ion-title>Escanear producto</ion-title>
+<ion-header translucent="true">
+  <ion-toolbar class="app-toolbar">
+    <ion-title>Escáner</ion-title>
+    <ion-button class="cart-button" slot="end" fill="clear" routerLink="/tabs/cart" aria-label="Cesta">
+      <ion-icon slot="icon-only" name="cart-outline"></ion-icon>
+      <span class="cart-badge" *ngIf="cart.getUnitsCount() > 0">{{ cart.getUnitsCount() }}</span>
+    </ion-button>
+    <ion-button slot="end" fill="clear" routerLink="/login" aria-label="Usuario">
+      <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
+    </ion-button>
   </ion-toolbar>
 </ion-header>
 
 <ion-content>
-  <p class="ion-padding">Aquí irá el escáner.</p>
+  <div class="page-shell">
+    <section class="panel empty-state">
+      <h2 class="section-title">Módulo en preparación</h2>
+      <p class="section-subtitle">Esta pantalla quedará sustituida por el flujo principal de escaneo.</p>
+      <ion-button expand="block" routerLink="/tabs/scan">Ir al escáner principal</ion-button>
+    </section>
+  </div>
 </ion-content>

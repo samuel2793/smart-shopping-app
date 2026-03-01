@@ -1,33 +1,83 @@
-<ion-header>
-  <ion-toolbar>
+<ion-header translucent="true">
+  <ion-toolbar class="app-toolbar">
     <ion-title>Finalizar compra</ion-title>
+    <ion-button class="cart-button" slot="end" fill="clear" routerLink="/tabs/cart" aria-label="Cesta">
+      <ion-icon slot="icon-only" name="cart-outline"></ion-icon>
+      <span class="cart-badge" *ngIf="cart.getUnitsCount() > 0">{{ cart.getUnitsCount() }}</span>
+    </ion-button>
+    <ion-button
+      slot="end"
+      fill="clear"
+      [routerLink]="auth.uid || auth.isGuestSession ? '/tabs/history' : '/login'"
+      aria-label="Usuario"
+    >
+      <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
+    </ion-button>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <div *ngIf="cart.getItems().length === 0">
-    <p>No hay productos en la cesta.</p>
-    <ion-button routerLink="/home">Volver al inicio</ion-button>
-  </div>
+<ion-content>
+  <div class="page-shell">
+    <section class="hero-card" *ngIf="cart.getItems().length > 0">
+      <p class="badge-soft">Paso final</p>
+      <h1 class="hero-title">Resumen y pago</h1>
+      <p class="hero-subtitle">Pago simulado para el alcance del TFG.</p>
+    </section>
 
-  <div *ngIf="cart.getItems().length > 0">
-    <ion-list>
-      <ion-item *ngFor="let item of cart.getItems()">
-        <ion-label>
-          <h2>{{ item.name }}</h2>
-          <p>{{ item.quantity }} × {{ item.price }} €</p>
-        </ion-label>
-      </ion-item>
-    </ion-list>
+    <section class="panel empty-state" *ngIf="cart.getItems().length === 0">
+      <h2 class="section-title">No hay productos en la cesta</h2>
+      <p class="section-subtitle">Anade productos para poder pagar.</p>
+      <ion-button expand="block" routerLink="/tabs/scan">Ir a escanear</ion-button>
+    </section>
 
-    <h2>Total: {{ cart.getTotal() }} €</h2>
+    <section class="panel" *ngIf="cart.getItems().length > 0">
+      <h2 class="section-title">Resumen del ticket</h2>
+      <ion-list lines="none" class="app-list">
+        <ion-item *ngFor="let item of cart.getItems()">
+          <ion-label>
+            <h2>{{ item.name }}</h2>
+            <p class="muted">{{ item.quantity }} x {{ item.price }} €</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
 
-    <ion-button expand="block" color="success" (click)="confirmarCompra()">
-      Confirmar compra y generar ticket
-    </ion-button>
+      <div class="metric-row" style="margin-top: 12px">
+        <p class="section-subtitle">Total</p>
+        <p class="price-big">{{ cart.getTotal() }} €</p>
+      </div>
+    </section>
 
-    <ion-button expand="block" fill="outline" routerLink="/cart">
-      Volver a la cesta
-    </ion-button>
+    <section class="panel" *ngIf="cart.getItems().length > 0">
+      <h2 class="section-title">Metodo de pago</h2>
+      <p class="section-subtitle">Selecciona una opcion para simular el cobro.</p>
+      <div class="payment-grid">
+        <ion-button
+          expand="block"
+          [fill]="selectedPayment === 'tarjeta' ? 'solid' : 'outline'"
+          (click)="selectPayment('tarjeta')"
+          >Tarjeta</ion-button
+        >
+        <ion-button
+          expand="block"
+          [fill]="selectedPayment === 'bizum' ? 'solid' : 'outline'"
+          (click)="selectPayment('bizum')"
+          >Bizum</ion-button
+        >
+        <ion-button
+          expand="block"
+          [fill]="selectedPayment === 'wallet' ? 'solid' : 'outline'"
+          (click)="selectPayment('wallet')"
+          >Wallet</ion-button
+        >
+      </div>
+      <p class="helper" *ngIf="auth.isGuestSession">Compra en modo invitado: el ticket se guarda localmente.</p>
+      <p class="error-text" *ngIf="error">{{ error }}</p>
+      <div class="cta-stack">
+        <ion-button expand="block" color="success" (click)="confirmarCompra()" [disabled]="processing">
+          {{ processing ? 'Procesando pago...' : 'Pagar y generar QR' }}
+        </ion-button>
+        <ion-button expand="block" fill="outline" routerLink="/tabs/cart">Volver a cesta</ion-button>
+      </div>
+    </section>
   </div>
 </ion-content>

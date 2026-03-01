@@ -1,0 +1,47 @@
+:host {
+  display: block;
+}
+
+.scanner-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.camera-frame {
+  position: relative;
+  height: 250px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid #d7e5ff;
+  background: radial-gradient(circle at 10% 10%, #152845 0%, #0b1424 100%);
+  display: grid;
+  place-items: center;
+}
+
+.camera-text {
+  margin: 0;
+  color: #9fb8df;
+  font-weight: 700;
+}
+
+.scan-line {
+  position: absolute;
+  left: 15%;
+  width: 70%;
+  height: 2px;
+  background: #2cc36b;
+  box-shadow: 0 0 12px rgba(44, 195, 107, 0.9);
+  animation: scan-move 2.1s ease-in-out infinite;
+}
+
+@keyframes scan-move {
+  0% {
+    top: 18%;
+  }
+  50% {
+    top: 78%;
+  }
+  100% {
+    top: 18%;
+  }
+}

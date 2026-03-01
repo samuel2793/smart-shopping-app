@@ -1,16 +1,24 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
-  IonContent, IonHeader, IonTitle, IonToolbar,
-  IonList, IonItem, IonLabel, IonButton
+  IonContent,
+  IonHeader,
+  IonTitle,
+  IonToolbar,
+  IonList,
+  IonItem,
+  IonLabel,
+  IonButton,
+  IonIcon,
 } from '@ionic/angular/standalone';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 // @ts-ignore: no type declarations for 'qrcode'
 import QRCode from 'qrcode';
 
 import { TicketRepository } from '../../services/ticket.repository';
 import { AuthService } from '../../services/auth.service';
-import { Ticket } from '../../services/ticket.service';
+import { Ticket, TicketService } from '../../services/ticket.service';
+import { CartService } from '../../services/cart.service';
 
 @Component({
   selector: 'app-ticket-detail',
@@ -19,9 +27,16 @@ import { Ticket } from '../../services/ticket.service';
   styleUrls: ['./ticket-detail.page.scss'],
   imports: [
     CommonModule,
-    IonContent, IonHeader, IonTitle, IonToolbar,
-    IonList, IonItem, IonLabel, IonButton,
-    RouterLink
+    IonContent,
+    IonHeader,
+    IonTitle,
+    IonToolbar,
+    IonList,
+    IonItem,
+    IonLabel,
+    IonButton,
+    IonIcon,
+    RouterLink,
   ],
 })
 export class TicketDetailPage {
@@ -33,8 +48,9 @@ export class TicketDetailPage {
   constructor(
     private route: ActivatedRoute,
     private repo: TicketRepository,
-    private auth: AuthService,
-    private router: Router
+    public auth: AuthService,
+    private ticketService: TicketService,
+    public cart: CartService,
   ) {}
 
   async ionViewWillEnter() {
@@ -43,31 +59,35 @@ export class TicketDetailPage {
     this.ticket = null;
     this.qrDataUrl = null;
 
-    const uid = this.auth.uid;
-    if (!uid) {
-      this.router.navigate(['/login']);
-      return;
-    }
-
     const id = this.route.snapshot.paramMap.get('id') ?? '';
     if (!id) {
-      this.error = 'Ticket inválido';
+      this.error = 'Ticket invalido';
       this.loading = false;
       return;
     }
 
     try {
-      const t = await this.repo.getById(id);
-      if (!t) {
+      const uid = this.auth.uid;
+      const ticket = uid ? await this.repo.getById(id) : this.ticketService.getGuestTicketById(id);
+
+      if (!ticket) {
         this.error = 'Ticket no encontrado';
+      } else if (uid && ticket.userId !== uid) {
+        this.error = 'No tienes permiso para ver este ticket';
       } else {
-        this.ticket = t;
-        this.qrDataUrl = await QRCode.toDataURL(t.qrPayload, { margin: 1, width: 260 });
+        this.ticket = ticket;
+        this.qrDataUrl = await QRCode.toDataURL(ticket.qrPayload, { margin: 1, width: 260 });
       }
     } catch (e: any) {
       this.error = e?.message ?? 'Error cargando ticket';
     } finally {
       this.loading = false;
     }
+  }
+
+  formatDate(value: string): string {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return value;
+    return date.toLocaleString('es-ES');
   }
 }

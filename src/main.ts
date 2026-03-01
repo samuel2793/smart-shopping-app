@@ -5,10 +5,7 @@ import {
   withPreloading,
   PreloadAllModules,
 } from '@angular/router';
-import {
-  IonicRouteStrategy,
-  provideIonicAngular,
-} from '@ionic/angular/standalone';
+import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular/standalone';
 
 import { routes } from './app/app.routes';
 import { AppComponent } from './app/app.component';
@@ -16,6 +13,38 @@ import { provideFirebaseApp, initializeApp } from '@angular/fire/app';
 import { provideFirestore, getFirestore } from '@angular/fire/firestore';
 import { provideAuth, getAuth } from '@angular/fire/auth';
 import { environment } from './environments/environment';
+import { addIcons } from 'ionicons';
+import {
+  addCircleOutline,
+  addOutline,
+  arrowBackOutline,
+  cameraOutline,
+  cartOutline,
+  flashOutline,
+  homeOutline,
+  personAddOutline,
+  personCircleOutline,
+  receiptOutline,
+  removeOutline,
+  scanOutline,
+  trashOutline,
+} from 'ionicons/icons';
+
+addIcons({
+  'home-outline': homeOutline,
+  'scan-outline': scanOutline,
+  'cart-outline': cartOutline,
+  'receipt-outline': receiptOutline,
+  'camera-outline': cameraOutline,
+  'trash-outline': trashOutline,
+  'add-circle-outline': addCircleOutline,
+  'person-circle-outline': personCircleOutline,
+  'person-add-outline': personAddOutline,
+  'arrow-back-outline': arrowBackOutline,
+  'flash-outline': flashOutline,
+  'remove-outline': removeOutline,
+  'add-outline': addOutline,
+});
 
 bootstrapApplication(AppComponent, {
   providers: [

@@ -20,14 +20,23 @@ export class AdminProductService {
     const col = collection(this.firestore, 'products');
     const q = query(col, orderBy('name'));
     const snap = await getDocs(q);
-    return snap.docs.map(d => ({ id: d.id, ...(d.data() as Product) }));
+    return snap.docs.map((d) => ({ id: d.id, ...(d.data() as Product) }));
   }
 
   async create(p: Product): Promise<void> {
-    const data: any = { ...p };
+    const data: Record<string, unknown> = {
+      barcode: p.barcode.trim(),
+      name: p.name.trim(),
+      price: Number(p.price),
+    };
 
-    // Evitar undefined
-    if (data.imageUrl === undefined) delete data.imageUrl;
+    if (p.imageUrl && p.imageUrl.trim().length > 0) {
+      data['imageUrl'] = p.imageUrl.trim();
+    }
+
+    if (p.category && p.category.trim().length > 0) {
+      data['category'] = p.category.trim();
+    }
 
     const id = p.barcode.trim();
     const ref = doc(this.firestore, `products/${id}`);
@@ -35,8 +44,9 @@ export class AdminProductService {
   }
 
   async update(id: string, p: Partial<Product>): Promise<void> {
-    const data: any = { ...p };
-    if (data.imageUrl === undefined) delete data.imageUrl;
+    const data: Record<string, unknown> = { ...p };
+    if (data['imageUrl'] === undefined) delete data['imageUrl'];
+    if (data['category'] === undefined) delete data['category'];
 
     const ref = doc(this.firestore, `products/${id}`);
     await updateDoc(ref, data);

@@ -1,0 +1,12 @@
+:host {
+  display: block;
+}
+
+.validation-panel {
+  display: grid;
+  gap: 10px;
+}
+
+.exit-qr img {
+  width: min(100%, 320px);
+}

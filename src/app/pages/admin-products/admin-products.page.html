@@ -1,46 +1,82 @@
-<ion-header>
-  <ion-toolbar>
+<ion-header translucent="true">
+  <ion-toolbar class="app-toolbar">
     <ion-title>Admin · Productos</ion-title>
+    <ion-button class="cart-button" slot="end" fill="clear" routerLink="/tabs/cart" aria-label="Cesta">
+      <ion-icon slot="icon-only" name="cart-outline"></ion-icon>
+      <span class="cart-badge" *ngIf="cart.getUnitsCount() > 0">{{ cart.getUnitsCount() }}</span>
+    </ion-button>
+    <ion-button
+      slot="end"
+      fill="clear"
+      [routerLink]="auth.uid || auth.isGuestSession ? '/tabs/history' : '/login'"
+      aria-label="Usuario"
+    >
+      <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
+    </ion-button>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <p *ngIf="loading">Cargando…</p>
-  <p *ngIf="error" style="color: var(--ion-color-danger)">{{ error }}</p>
+<ion-content>
+  <div class="page-shell">
+    <section class="hero-card">
+      <p class="badge-soft">Panel admin</p>
+      <h1 class="hero-title">Catalogo centralizado</h1>
+      <p class="hero-subtitle">Gestiona productos para el escaneo en tienda.</p>
+    </section>
 
-  <ion-item>
-    <ion-label position="stacked">Barcode</ion-label>
-    <ion-input [(ngModel)]="barcode"></ion-input>
-  </ion-item>
+    <section class="panel">
+      <h2 class="section-title">Nuevo producto</h2>
 
-  <ion-item>
-    <ion-label position="stacked">Nombre</ion-label>
-    <ion-input [(ngModel)]="name"></ion-input>
-  </ion-item>
+      <div class="form-stack">
+        <ion-item>
+          <ion-label position="stacked">Barcode</ion-label>
+          <ion-input [(ngModel)]="barcode"></ion-input>
+        </ion-item>
 
-  <ion-item>
-    <ion-label position="stacked">Precio</ion-label>
-    <ion-input type="number" [(ngModel)]="price"></ion-input>
-  </ion-item>
+        <ion-item>
+          <ion-label position="stacked">Nombre</ion-label>
+          <ion-input [(ngModel)]="name"></ion-input>
+        </ion-item>
 
-  <ion-item>
-    <ion-label position="stacked">Image URL (opcional)</ion-label>
-    <ion-input [(ngModel)]="imageUrl"></ion-input>
-  </ion-item>
+        <ion-item>
+          <ion-label position="stacked">Precio</ion-label>
+          <ion-input type="number" [(ngModel)]="price"></ion-input>
+        </ion-item>
 
-  <ion-button expand="block" (click)="create()">Crear producto</ion-button>
+        <ion-item>
+          <ion-label position="stacked">Categoria</ion-label>
+          <ion-input [(ngModel)]="category"></ion-input>
+        </ion-item>
 
-  <ion-list *ngIf="!loading">
-    <ion-item *ngFor="let p of products">
-      <ion-label>
-        <h2>{{ p.name }}</h2>
-        <p>{{ p.barcode }} · {{ p.price }} €</p>
-      </ion-label>
-      <ion-button color="danger" (click)="remove(p.id)">Borrar</ion-button>
-    </ion-item>
-  </ion-list>
+        <ion-item>
+          <ion-label position="stacked">URL imagen (opcional)</ion-label>
+          <ion-input [(ngModel)]="imageUrl"></ion-input>
+        </ion-item>
+      </div>
 
-  <ion-button expand="block" fill="outline" routerLink="/home"
-    >Volver</ion-button
-  >
+      <p *ngIf="error" class="error-text" style="margin-top: 10px">{{ error }}</p>
+
+      <div class="cta-stack">
+        <ion-button expand="block" (click)="create()">Crear producto</ion-button>
+      </div>
+    </section>
+
+    <section class="panel" *ngIf="loading">
+      <p class="section-subtitle">Cargando productos...</p>
+    </section>
+
+    <section *ngIf="!loading">
+      <ion-list lines="none" class="app-list">
+        <ion-item *ngFor="let p of products">
+          <ion-label>
+            <h2>{{ p.name }}</h2>
+            <p class="muted">{{ p.barcode }}</p>
+            <p class="muted">{{ p.category || 'Sin categoria' }}</p>
+            <p class="muted">{{ p.price }} €</p>
+          </ion-label>
+          <ion-button color="danger" fill="outline" (click)="remove(p.id)">Borrar</ion-button>
+        </ion-item>
+      </ion-list>
+    </section>
+  </div>
 </ion-content>

@@ -1,17 +1,62 @@
-<ion-header>
-  <ion-toolbar>
-    <ion-title>Escanear producto</ion-title>
+<ion-header translucent="true">
+  <ion-toolbar class="app-toolbar">
+    <ion-title>Escaneo</ion-title>
+    <ion-button class="cart-button" slot="end" fill="clear" routerLink="/tabs/cart" aria-label="Cesta">
+      <ion-icon slot="icon-only" name="cart-outline"></ion-icon>
+      <span class="cart-badge" *ngIf="cart.getUnitsCount() > 0">{{ cart.getUnitsCount() }}</span>
+    </ion-button>
+    <ion-button
+      slot="end"
+      fill="clear"
+      [routerLink]="auth.uid || auth.isGuestSession ? '/tabs/history' : '/login'"
+      aria-label="Usuario"
+    >
+      <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
+    </ion-button>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <ion-button expand="block" (click)="startScan()"> Escanear ahora </ion-button>
+<ion-content>
+  <div class="page-shell">
+    <section class="hero-card">
+      <p class="badge-soft">Escaner</p>
+      <h1 class="hero-title">Escanea QR o EAN-13</h1>
+      <p class="hero-subtitle">Al detectar el codigo se abre la ficha del producto automaticamente.</p>
+    </section>
 
-  <ion-button expand="block" fill="outline" (click)="fakeScan()">
-    Simular escaneo (demo)
-  </ion-button>
+    <section class="panel scanner-panel">
+      <div class="camera-frame">
+        <div class="scan-line"></div>
+        <p class="camera-text">Vista de camara</p>
+      </div>
 
-  <ion-button expand="block" fill="clear" routerLink="/home">
-    Volver
-  </ion-button>
+      <p class="helper"><strong>Estado:</strong> {{ status }}</p>
+      <p class="helper" *ngIf="lastDetectedCode"><strong>Codigo detectado:</strong> {{ lastDetectedCode }}</p>
+      <p class="error-text" *ngIf="error">{{ error }}</p>
+
+      <div class="cta-stack">
+        <ion-button expand="block" (click)="startScan()" [disabled]="isScanning">
+          <ion-icon name="camera-outline" slot="start"></ion-icon>
+          {{ isScanning ? 'Escaneando...' : 'Activar camara' }}
+        </ion-button>
+
+        <ion-button expand="block" fill="outline" (click)="toggleFlash()">
+          <ion-icon name="flash-outline" slot="start"></ion-icon>
+          {{ flashRequested ? 'Desactivar flash' : 'Activar flash' }}
+        </ion-button>
+
+        <ion-button expand="block" fill="clear" (click)="fakeScan()">Simular escaneo</ion-button>
+      </div>
+    </section>
+
+    <section class="glass-panel" *ngIf="cart.getItems().length > 0">
+      <h2 class="section-title">Cesta en curso</h2>
+      <p class="section-subtitle">
+        {{ cart.getUnitsCount() }} unidad(es) · {{ cart.getTotal() }} €
+      </p>
+      <div class="cta-stack">
+        <ion-button expand="block" color="success" routerLink="/tabs/cart">Ir a cesta</ion-button>
+      </div>
+    </section>
+  </div>
 </ion-content>

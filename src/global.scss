@@ -1,14 +1,3 @@
-/*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
- */
-
 /* Core CSS required for Ionic components to work properly */
 @import "@ionic/angular/css/core.css";
 
@@ -25,13 +14,277 @@
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+* {
+  box-sizing: border-box;
+}
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+html,
+body,
+ion-app,
+ion-content {
+  font-family: 'Avenir Next', 'Montserrat', 'Trebuchet MS', sans-serif;
+}
+
+ion-content {
+  --background: radial-gradient(circle at top right, #e2f1ff 0%, #f6f9ff 42%, #f5f7fb 100%);
+  --color: var(--ion-text-color);
+}
+
+ion-header ion-toolbar.app-toolbar {
+  --background: rgba(247, 250, 255, 0.78);
+  --border-width: 0;
+  backdrop-filter: blur(10px);
+}
+
+ion-header ion-toolbar.app-toolbar > ion-button[slot='end'] {
+  --padding-start: 6px;
+  --padding-end: 6px;
+  --color: #1e3f78;
+}
+
+ion-button.cart-button {
+  position: relative;
+}
+
+ion-button.cart-button.cart-active {
+  --background: rgba(31, 103, 233, 0.08);
+  --color: var(--ion-color-primary);
+  border-radius: 14px;
+}
+
+ion-button.cart-button .cart-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #dc3f4b;
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(220, 63, 75, 0.25);
+  border: 2px solid rgba(247, 250, 255, 0.9);
+}
+
+ion-header ion-title {
+  font-family: 'Avenir Next', 'Montserrat', 'Trebuchet MS', sans-serif;
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: 0.01em;
+}
+
+.page-shell {
+  padding: 14px;
+  padding-bottom: 26px;
+  display: grid;
+  gap: 12px;
+}
+
+.page-shell > * {
+  animation: card-enter 280ms ease both;
+}
+
+.page-shell > *:nth-child(2) {
+  animation-delay: 40ms;
+}
+
+.page-shell > *:nth-child(3) {
+  animation-delay: 80ms;
+}
+
+.hero-card,
+.panel,
+.glass-panel {
+  border-radius: 20px;
+  padding: 16px;
+}
+
+.hero-card {
+  background: linear-gradient(140deg, #0f4c8f 0%, #2563eb 48%, #22a3ff 100%);
+  color: #fff;
+  box-shadow: 0 18px 30px rgba(17, 65, 124, 0.24);
+}
+
+.hero-card h1,
+.hero-card h2,
+.hero-card h3,
+.hero-card p {
+  margin: 0;
+}
+
+.hero-title {
+  font-family: 'Avenir Next', 'Montserrat', 'Trebuchet MS', sans-serif;
+  font-size: 1.28rem;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.hero-subtitle {
+  opacity: 0.9;
+  font-size: 0.94rem;
+}
+
+.panel,
+.glass-panel {
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+}
+
+.section-title {
+  margin: 0 0 10px;
+  font-family: 'Avenir Next', 'Montserrat', 'Trebuchet MS', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f1f3e;
+}
+
+.section-subtitle,
+.muted,
+.helper {
+  margin: 0;
+  color: #5f6b84;
+  font-size: 0.9rem;
+}
+
+.metric-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.price-big {
+  font-family: 'Avenir Next', 'Montserrat', 'Trebuchet MS', sans-serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #0d1f3f;
+  margin: 0;
+}
+
+.badge-soft {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #e8f0ff;
+  color: #214282;
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.form-stack {
+  display: grid;
+  gap: 10px;
+}
+
+.form-stack ion-item {
+  --background: #ffffff;
+  --padding-start: 12px;
+  --inner-padding-end: 10px;
+  --border-radius: 14px;
+  --border-color: #e3e9f5;
+  --inner-border-width: 0;
+  --highlight-color-focused: var(--ion-color-primary);
+  border: 1px solid #e3e9f5;
+  border-radius: 14px;
+}
+
+.form-stack ion-label {
+  color: #415072;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.cta-stack {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+ion-button {
+  --border-radius: 14px;
+  min-height: 48px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+ion-button.button-solid {
+  --box-shadow: 0 12px 20px rgba(var(--ion-color-primary-rgb), 0.3);
+}
+
+ion-button.button-outline {
+  --background: rgba(255, 255, 255, 0.68);
+}
+
+.app-list {
+  background: transparent;
+  display: grid;
+  gap: 8px;
+  padding: 0;
+}
+
+.app-list ion-item {
+  --background: rgba(255, 255, 255, 0.88);
+  --border-radius: 16px;
+  --inner-border-width: 0;
+  --padding-start: 12px;
+  --inner-padding-end: 10px;
+  border: 1px solid rgba(220, 229, 244, 0.82);
+  box-shadow: 0 7px 18px rgba(15, 23, 42, 0.06);
+}
+
+.empty-state,
+.feedback {
+  text-align: center;
+  display: grid;
+  gap: 10px;
+}
+
+.error-text {
+  margin: 0;
+  color: #c42439;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.qr-card {
+  background: #fff;
+  border-radius: 18px;
+  border: 1px solid #e4ebf9;
+  padding: 14px;
+  display: grid;
+  place-items: center;
+}
+
+.qr-card img {
+  width: min(100%, 260px);
+  height: auto;
+}
+
+.sticky-summary {
+  background: rgba(247, 250, 255, 0.94);
+  border-top: 1px solid #dbe4f4;
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ion-page-hidden,
+.ion-page-invisible {
+  pointer-events: none !important;
+}

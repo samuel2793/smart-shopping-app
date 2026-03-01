@@ -9,6 +9,7 @@ import {
   IonItem,
   IonLabel,
   IonButton,
+  IonIcon,
 } from '@ionic/angular/standalone';
 import { Router, RouterLink } from '@angular/router';
 
@@ -32,27 +33,30 @@ import { AuthService } from '../../services/auth.service';
     IonItem,
     IonLabel,
     IonButton,
+    IonIcon,
     RouterLink,
   ],
 })
 export class CheckoutPage {
+  selectedPayment = 'tarjeta';
+  processing = false;
+  error = '';
+
   constructor(
     public cart: CartService,
     private ticketService: TicketService,
     private ticketRepo: TicketRepository,
-    private auth: AuthService,
+    public auth: AuthService,
     private router: Router,
   ) {}
 
-  async confirmarCompra() {
-    const uid = this.auth.uid;
-    if (!uid) {
-      this.router.navigate(['/login']);
-      return;
-    }
+  selectPayment(method: string): void {
+    this.selectedPayment = method;
+  }
 
-    const items = this.cart.getItems();
-    if (!items || items.length === 0) return;
+  private async createTicket(items: CartItem[]): Promise<Ticket> {
+    const authenticatedUid = this.auth.uid;
+    const userId = authenticatedUid ?? (await this.auth.continueAsGuest());
 
     const total = this.cart.getTotal();
     const id = this.ticketService.generateId();
@@ -60,32 +64,55 @@ export class CheckoutPage {
 
     const qrPayloadObj = {
       ticketId: id,
+      userId,
+      payment: this.selectedPayment,
       createdAt,
       total,
-      items: items.map((i: CartItem) => ({
+      items: items.map((i) => ({
         barcode: i.barcode,
         q: i.quantity,
       })),
     };
-    const qrPayload = JSON.stringify(qrPayloadObj);
 
-    const ticket: Ticket = {
+    return {
       id,
-      userId: uid,
+      userId,
       createdAt,
       total,
       items,
-      qrPayload,
+      qrPayload: JSON.stringify(qrPayloadObj),
     };
+  }
 
-    // Guardar en Firestore
-    await this.ticketRepo.save(ticket);
+  async confirmarCompra() {
+    if (this.processing) return;
 
-    // Guardar en memoria para mostrarlo en TicketPage
-    this.ticketService.setLastTicket(ticket);
+    this.error = '';
+    const items = this.cart.getItems();
+    if (items.length === 0) return;
 
-    // Vaciar cesta y navegar
-    this.cart.clearCart();
-    this.router.navigate(['/ticket']);
+    this.processing = true;
+
+    try {
+      // Pago simulado.
+      await new Promise((resolve) => setTimeout(resolve, 900));
+
+      const ticket = await this.createTicket(items);
+      const isGuestFlow = !this.auth.uid;
+
+      if (isGuestFlow) {
+        this.ticketService.addGuestTicket(ticket);
+      } else {
+        await this.ticketRepo.save(ticket);
+      }
+
+      this.ticketService.setLastTicket(ticket);
+      this.cart.clearCart();
+      this.router.navigate(['/tabs/ticket']);
+    } catch (e: any) {
+      this.error = e?.message ?? 'No se pudo finalizar la compra';
+    } finally {
+      this.processing = false;
+    }
   }
 }
