@@ -41,6 +41,8 @@ export class CheckoutPage {
   selectedPayment = 'tarjeta';
   processing = false;
   error = '';
+  items: CartItem[] = [];
+  total = 0;
 
   constructor(
     public cart: CartService,
@@ -49,6 +51,12 @@ export class CheckoutPage {
     public auth: AuthService,
     private router: Router,
   ) {}
+
+  ionViewWillEnter(): void {
+    this.items = this.cart.getItems();
+    this.total = this.cart.getTotal();
+  }
+
 
   selectPayment(method: string): void {
     this.selectedPayment = method;

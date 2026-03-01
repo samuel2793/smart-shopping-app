@@ -18,22 +18,22 @@
 
 <ion-content>
   <div class="page-shell">
-    <section class="hero-card" *ngIf="cart.getItems().length > 0">
+    <section class="hero-card" *ngIf="items.length > 0">
       <p class="badge-soft">Paso final</p>
       <h1 class="hero-title">Resumen y pago</h1>
       <p class="hero-subtitle">Pago simulado para el alcance del TFG.</p>
     </section>
 
-    <section class="panel empty-state" *ngIf="cart.getItems().length === 0">
+    <section class="panel empty-state" *ngIf="items.length === 0">
       <h2 class="section-title">No hay productos en la cesta</h2>
       <p class="section-subtitle">Anade productos para poder pagar.</p>
       <ion-button expand="block" routerLink="/tabs/scan">Ir a escanear</ion-button>
     </section>
 
-    <section class="panel" *ngIf="cart.getItems().length > 0">
+    <section class="panel" *ngIf="items.length > 0">
       <h2 class="section-title">Resumen del ticket</h2>
       <ion-list lines="none" class="app-list">
-        <ion-item *ngFor="let item of cart.getItems()">
+        <ion-item *ngFor="let item of items">
           <ion-label>
             <h2>{{ item.name }}</h2>
             <p class="muted">{{ item.quantity }} x {{ item.price }} €</p>
@@ -43,11 +43,11 @@
 
       <div class="metric-row" style="margin-top: 12px">
         <p class="section-subtitle">Total</p>
-        <p class="price-big">{{ cart.getTotal() }} €</p>
+        <p class="price-big">{{ total }} €</p>
       </div>
     </section>
 
-    <section class="panel" *ngIf="cart.getItems().length > 0">
+    <section class="panel" *ngIf="items.length > 0">
       <h2 class="section-title">Metodo de pago</h2>
       <p class="section-subtitle">Selecciona una opcion para simular el cobro.</p>
       <div class="payment-grid">

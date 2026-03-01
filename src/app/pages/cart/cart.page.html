@@ -69,6 +69,11 @@
           </div>
         </ion-item>
       </ion-list>
+      <ion-list lines="none" class="app-list checkout-list">
+        <ion-item button detail="false" class="checkout-item" (click)="goToCheckout()">
+          <ion-label>Finalizar compra</ion-label>
+        </ion-item>
+      </ion-list>
     </section>
   </div>
 </ion-content>
@@ -86,7 +91,7 @@
     <ion-title>Total: {{ total }} €</ion-title>
     <ion-buttons slot="end">
       <ion-button fill="clear" color="danger" (click)="clear()">Vaciar</ion-button>
-      <ion-button color="primary" routerLink="/tabs/checkout">Finalizar compra</ion-button>
+      <ion-button color="primary" (click)="goToCheckout()">Finalizar compra</ion-button>
     </ion-buttons>
   </ion-toolbar>
 </ion-footer>

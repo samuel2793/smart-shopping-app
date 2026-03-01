@@ -12,7 +12,9 @@ import {
   IonButtons,
   IonFooter,
   IonAlert,
+  IonLabel,
 } from '@ionic/angular/standalone';
+import { NavController } from '@ionic/angular';
 import { RouterLink } from '@angular/router';
 import { CartItem, CartService } from '../../services/cart.service';
 import { AuthService } from '../../services/auth.service';
@@ -24,6 +26,7 @@ import { ProductService } from '../../services/product.service';
   styleUrls: ['./cart.page.scss'],
   standalone: true,
   imports: [
+    IonLabel,
     IonFooter,
     IonButtons,
     IonIcon,
@@ -62,6 +65,7 @@ export class CartPage {
     public cart: CartService,
     public auth: AuthService,
     private products: ProductService,
+    private navCtrl: NavController,
   ) {}
 
   async ionViewWillEnter(): Promise<void> {
@@ -118,6 +122,12 @@ export class CartPage {
   cancelConfirm(): void {
     this.pendingBarcode = null;
     this.confirmVisible = false;
+  }
+
+  goToCheckout(): void {
+    setTimeout(() => {
+      this.navCtrl.navigateForward('/tabs/checkout', { animated: false });
+    }, 0);
   }
 
   onImgError(event: Event): void {

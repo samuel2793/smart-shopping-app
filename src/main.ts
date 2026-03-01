@@ -60,7 +60,7 @@ addIcons({
 bootstrapApplication(AppComponent, {
   providers: [
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
-    provideIonicAngular(),
+    provideIonicAngular({ animated: false }),
     provideRouter(routes, withPreloading(PreloadAllModules)),
 
     provideFirebaseApp(() => initializeApp(environment.firebase)),

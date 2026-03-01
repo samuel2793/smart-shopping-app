@@ -16,5 +16,6 @@ export class AppComponent {
         const active = document.activeElement as HTMLElement | null;
         active?.blur?.();
       });
+
   }
 }

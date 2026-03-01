@@ -83,6 +83,17 @@
   right: 0;
 }
 
+.checkout-list {
+  margin-top: 8px;
+}
+
+.checkout-item {
+  --background: #0f4c8f;
+  --color: #fff;
+  --border-radius: 16px;
+  font-weight: 700;
+}
+
 @media (max-width: 420px) {
   .cart-row {
     grid-template-columns: 64px 1fr;
