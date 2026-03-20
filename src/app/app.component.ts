@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
 import { NavigationStart, Router } from '@angular/router';
 import { filter } from 'rxjs/operators';
+import { ThemeService } from './services/theme.service';
 
 @Component({
   selector: 'app-root',
@@ -9,13 +10,16 @@ import { filter } from 'rxjs/operators';
   imports: [IonApp, IonRouterOutlet],
 })
 export class AppComponent {
-  constructor(private router: Router) {
+  constructor(
+    private router: Router,
+    private theme: ThemeService,
+  ) {
+    this.theme.init();
     this.router.events
       .pipe(filter((event) => event instanceof NavigationStart))
       .subscribe(() => {
         const active = document.activeElement as HTMLElement | null;
         active?.blur?.();
       });
-
   }
 }

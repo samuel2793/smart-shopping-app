@@ -5,3 +5,7 @@
 .app-list ion-icon {
   color: #2c3d5a;
 }
+
+:host-context(body.dark) .app-list ion-icon {
+  color: #c3d0ea;
+}

@@ -26,6 +26,7 @@ import {
   helpCircleOutline,
   homeOutline,
   logOutOutline,
+  moonOutline,
   notificationsOutline,
   personAddOutline,
   personCircleOutline,
@@ -55,6 +56,7 @@ addIcons({
   'help-circle-outline': helpCircleOutline,
   'log-out-outline': logOutOutline,
   'settings-outline': settingsOutline,
+  'moon-outline': moonOutline,
 });
 
 bootstrapApplication(AppComponent, {

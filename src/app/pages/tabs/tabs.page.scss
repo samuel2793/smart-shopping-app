@@ -19,3 +19,18 @@
   background: #eaf1ff;
   font-weight: 700;
 }
+
+:host-context(body.dark) .mobile-tabbar {
+  --background: rgba(12, 18, 32, 0.92);
+  border: 1px solid rgba(33, 45, 72, 0.9);
+  box-shadow: 0 12px 24px rgba(4, 8, 18, 0.6);
+}
+
+:host-context(body.dark) .mobile-tabbar ion-tab-button {
+  --color: #93a3c2;
+  --color-selected: #9db9ff;
+}
+
+:host-context(body.dark) .mobile-tabbar ion-tab-button.tab-selected {
+  background: #1c2945;
+}

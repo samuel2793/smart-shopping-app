@@ -74,3 +74,36 @@
   color: #0f4c8f;
   font-weight: 700;
 }
+
+:host-context(body.dark) .product-image {
+  background: linear-gradient(180deg, #101827, #0b1222);
+  border: 1px solid #25324f;
+}
+
+:host-context(body.dark) .added-note {
+  color: #4adea5;
+}
+
+:host-context(body.dark) .allergen-item {
+  background: rgba(27, 41, 69, 0.92);
+  border: 1px solid rgba(77, 96, 135, 0.7);
+}
+
+:host-context(body.dark) .allergen-icon {
+  background: #f1f5ff;
+  padding: 6px;
+  border-radius: 12px;
+  filter: drop-shadow(0 6px 12px rgba(6, 11, 23, 0.45));
+}
+
+:host-context(body.dark) .nutri-row {
+  background: rgba(110, 161, 255, 0.08);
+}
+
+:host-context(body.dark) .nutri-label {
+  color: #d9e4ff;
+}
+
+:host-context(body.dark) .nutri-value {
+  color: #9db9ff;
+}

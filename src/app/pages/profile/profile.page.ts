@@ -10,12 +10,14 @@ import {
   IonList,
   IonItem,
   IonLabel,
+  IonToggle,
 } from '@ionic/angular/standalone';
 import { Router, RouterLink } from '@angular/router';
 import { User } from '@angular/fire/auth';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AuthService } from '../../services/auth.service';
 import { CartService } from '../../services/cart.service';
+import { ThemeService } from '../../services/theme.service';
 
 @Component({
   selector: 'app-profile',
@@ -33,6 +35,7 @@ import { CartService } from '../../services/cart.service';
     IonList,
     IonItem,
     IonLabel,
+    IonToggle,
     RouterLink,
   ],
 })
@@ -40,12 +43,14 @@ export class ProfilePage {
   user: User | null = null;
   authReady = false;
   isAdmin = false;
+  isDark = false;
   private destroyRef = inject(DestroyRef);
 
   constructor(
     public auth: AuthService,
     public cart: CartService,
     private router: Router,
+    private theme: ThemeService,
   ) {
     this.auth.user$
       .pipe(takeUntilDestroyed(this.destroyRef))
@@ -53,6 +58,12 @@ export class ProfilePage {
         this.user = user;
         this.authReady = true;
         this.isAdmin = await this.auth.isAdmin();
+      });
+
+    this.theme.isDark$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(isDark => {
+        this.isDark = isDark;
       });
   }
 
@@ -91,5 +102,10 @@ export class ProfilePage {
       await this.auth.logout();
     }
     this.router.navigate(['/tabs/home']);
+  }
+
+  onThemeToggle(event: CustomEvent): void {
+    const enabled = !!event.detail?.checked;
+    this.theme.toggleDark(enabled);
   }
 }

@@ -94,6 +94,36 @@
   font-weight: 700;
 }
 
+:host-context(body.dark) .cart-thumb {
+  border: 1px solid #22314f;
+  background: #101827;
+}
+
+:host-context(body.dark) .cart-name {
+  color: #eef2ff;
+}
+
+:host-context(body.dark) .cart-category {
+  color: #a6b4d1;
+}
+
+:host-context(body.dark) .cart-unit {
+  color: #9fb0cc;
+}
+
+:host-context(body.dark) .cart-price {
+  color: #eef2ff;
+}
+
+:host-context(body.dark) .qty-value {
+  color: #d9e4ff;
+}
+
+:host-context(body.dark) .checkout-item {
+  --background: #1c3f7a;
+  --color: #eef4ff;
+}
+
 @media (max-width: 420px) {
   .cart-row {
     grid-template-columns: 64px 1fr;

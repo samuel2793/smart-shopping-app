@@ -112,5 +112,19 @@
         </ion-item>
       </ion-list>
     </section>
+
+    <section class="panel">
+      <h2 class="section-title">Preferencias</h2>
+      <ion-list lines="none" class="app-list">
+        <ion-item>
+          <ion-icon name="moon-outline" slot="start"></ion-icon>
+          <ion-label>
+            <h3>Modo oscuro</h3>
+            <p class="muted">Reduce el brillo en entornos oscuros.</p>
+          </ion-label>
+          <ion-toggle slot="end" [checked]="isDark" (ionChange)="onThemeToggle($event)"></ion-toggle>
+        </ion-item>
+      </ion-list>
+    </section>
   </div>
 </ion-content>

@@ -274,6 +274,104 @@ ion-button.button-outline {
   border-top: 1px solid #dbe4f4;
 }
 
+body.dark ion-content {
+  --background: radial-gradient(circle at top right, #1a2439 0%, #0f1729 44%, #0b1222 100%);
+  --color: var(--ion-text-color);
+}
+
+body.dark ion-header ion-toolbar.app-toolbar {
+  --background: rgba(11, 18, 34, 0.75);
+  --border-width: 0;
+}
+
+body.dark ion-header ion-toolbar.app-toolbar > ion-button[slot='end'] {
+  --color: #c8d2f0;
+}
+
+body.dark ion-button.cart-button.cart-active {
+  --background: rgba(110, 161, 255, 0.18);
+  --color: var(--ion-color-primary);
+}
+
+body.dark ion-button.cart-button .cart-badge {
+  border: 2px solid rgba(16, 24, 39, 0.9);
+}
+
+body.dark .hero-card {
+  background: linear-gradient(145deg, #0b1f3a 0%, #1b3f74 50%, #2a6ad3 100%);
+  box-shadow: 0 20px 34px rgba(6, 11, 23, 0.55);
+}
+
+body.dark .panel,
+body.dark .glass-panel {
+  background: rgba(18, 26, 43, 0.92);
+  border: 1px solid rgba(33, 45, 72, 0.7);
+  box-shadow: 0 14px 30px rgba(4, 8, 18, 0.55);
+}
+
+body.dark .section-title {
+  color: #e7edf7;
+}
+
+body.dark .section-subtitle,
+body.dark .muted,
+body.dark .helper {
+  color: #9aa8c6;
+}
+
+body.dark .price-big {
+  color: #f1f5ff;
+}
+
+body.dark .badge-soft {
+  background: #1c2945;
+  color: #c9d6f5;
+}
+
+body.dark .form-stack ion-item {
+  --background: #121a2b;
+  --border-color: #22314f;
+  border: 1px solid #22314f;
+}
+
+body.dark .form-stack ion-label {
+  color: #b8c5e2;
+}
+
+body.dark .app-list ion-item {
+  --background: rgba(18, 26, 43, 0.92);
+  border: 1px solid rgba(35, 49, 78, 0.9);
+  box-shadow: 0 10px 22px rgba(4, 8, 18, 0.5);
+}
+
+body.dark ion-item {
+  --color: var(--ion-text-color);
+  --detail-icon-color: #9fb2dd;
+}
+
+body.dark ion-item h3,
+body.dark ion-item ion-label {
+  color: #e7edf7;
+}
+
+body.dark ion-item p {
+  color: #9aa8c6;
+}
+
+body.dark ion-button.button-outline {
+  --background: rgba(16, 24, 39, 0.6);
+}
+
+body.dark .qr-card {
+  background: #101827;
+  border: 1px solid #243454;
+}
+
+body.dark .sticky-summary {
+  background: rgba(13, 19, 32, 0.92);
+  border-top: 1px solid #202d48;
+}
+
 @keyframes card-enter {
   from {
     opacity: 0;
