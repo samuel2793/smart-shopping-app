@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   IonContent,
@@ -19,6 +19,8 @@ import { RouterLink } from '@angular/router';
 import { CartItem, CartService } from '../../services/cart.service';
 import { AuthService } from '../../services/auth.service';
 import { ProductService } from '../../services/product.service';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-cart',
@@ -40,37 +42,34 @@ import { ProductService } from '../../services/product.service';
     IonToolbar,
     CommonModule,
     RouterLink,
+    TranslateModule,
   ],
 })
 export class CartPage {
   items: CartItem[] = [];
   total = 0;
   confirmVisible = false;
-  confirmMessage = '';
-  confirmButtons = [
-    {
-      text: 'Cancelar',
-      role: 'cancel',
-      handler: () => this.cancelConfirm(),
-    },
-    {
-      text: 'Eliminar',
-      role: 'destructive',
-      handler: () => this.confirmRemove(),
-    },
-  ];
+  confirmMessageKey = '';
+  confirmButtons: Array<{ text: string; role: string; handler: () => void }> = [];
   private pendingBarcode: string | null = null;
+  private destroyRef = inject(DestroyRef);
 
   constructor(
     public cart: CartService,
     public auth: AuthService,
     private products: ProductService,
     private navCtrl: NavController,
-  ) {}
+    private translate: TranslateService,
+  ) {
+    this.translate.onLangChange
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.refreshConfirmButtons());
+  }
 
   async ionViewWillEnter(): Promise<void> {
     this.refresh();
     await this.enrichMissingImages();
+    this.refreshConfirmButtons();
   }
 
   trackByBarcode(_index: number, item: CartItem): string {
@@ -85,7 +84,7 @@ export class CartPage {
   decrement(barcode: string): void {
     const item = this.items.find((i) => i.barcode === barcode);
     if (item && item.quantity <= 1) {
-      this.askConfirm(barcode, 'Vas a eliminar el producto de la cesta. ¿Quieres continuar?');
+      this.askConfirm(barcode, 'CART.CONFIRM_REMOVE_LAST');
       return;
     }
     this.cart.decrement(barcode);
@@ -93,7 +92,7 @@ export class CartPage {
   }
 
   remove(barcode: string): void {
-    this.askConfirm(barcode, '¿Seguro que quieres eliminar este producto de la cesta?');
+    this.askConfirm(barcode, 'CART.CONFIRM_REMOVE');
   }
 
   clear(): void {
@@ -106,9 +105,9 @@ export class CartPage {
     this.total = this.cart.getTotal();
   }
 
-  private askConfirm(barcode: string, message: string): void {
+  private askConfirm(barcode: string, messageKey: string): void {
     this.pendingBarcode = barcode;
-    this.confirmMessage = message;
+    this.confirmMessageKey = messageKey;
     this.confirmVisible = true;
   }
 
@@ -122,6 +121,21 @@ export class CartPage {
   cancelConfirm(): void {
     this.pendingBarcode = null;
     this.confirmVisible = false;
+  }
+
+  private refreshConfirmButtons(): void {
+    this.confirmButtons = [
+      {
+        text: this.translate.instant('COMMON.CANCEL'),
+        role: 'cancel',
+        handler: () => this.cancelConfirm(),
+      },
+      {
+        text: this.translate.instant('COMMON.DELETE'),
+        role: 'destructive',
+        handler: () => this.confirmRemove(),
+      },
+    ];
   }
 
   goToCheckout(): void {

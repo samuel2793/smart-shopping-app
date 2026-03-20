@@ -1,11 +1,17 @@
 <ion-header translucent="true">
   <ion-toolbar class="app-toolbar">
-    <ion-title>Escáner</ion-title>
-    <ion-button class="cart-button" slot="end" fill="clear" routerLink="/tabs/cart" aria-label="Cesta">
+    <ion-title>{{ 'SCANNER.TITLE' | translate }}</ion-title>
+    <ion-button
+      class="cart-button"
+      slot="end"
+      fill="clear"
+      routerLink="/tabs/cart"
+      [attr.aria-label]="'COMMON.CART' | translate"
+    >
       <ion-icon slot="icon-only" name="cart-outline"></ion-icon>
       <span class="cart-badge" *ngIf="cart.getUnitsCount() > 0">{{ cart.getUnitsCount() }}</span>
     </ion-button>
-    <ion-button slot="end" fill="clear" routerLink="/login" aria-label="Usuario">
+    <ion-button slot="end" fill="clear" routerLink="/login" [attr.aria-label]="'COMMON.USER' | translate">
       <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
     </ion-button>
   </ion-toolbar>
@@ -14,9 +20,9 @@
 <ion-content>
   <div class="page-shell">
     <section class="panel empty-state">
-      <h2 class="section-title">Módulo en preparación</h2>
-      <p class="section-subtitle">Esta pantalla quedará sustituida por el flujo principal de escaneo.</p>
-      <ion-button expand="block" routerLink="/tabs/scan">Ir al escáner principal</ion-button>
+      <h2 class="section-title">{{ 'SCANNER.EMPTY_TITLE' | translate }}</h2>
+      <p class="section-subtitle">{{ 'SCANNER.EMPTY_SUBTITLE' | translate }}</p>
+      <ion-button expand="block" routerLink="/tabs/scan">{{ 'SCANNER.CTA_SCAN' | translate }}</ion-button>
     </section>
   </div>
 </ion-content>

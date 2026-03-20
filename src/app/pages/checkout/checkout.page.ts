@@ -17,6 +17,7 @@ import { CartService, CartItem } from '../../services/cart.service';
 import { TicketService, Ticket } from '../../services/ticket.service';
 import { TicketRepository } from '../../services/ticket.repository';
 import { AuthService } from '../../services/auth.service';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-checkout',
@@ -35,6 +36,7 @@ import { AuthService } from '../../services/auth.service';
     IonButton,
     IonIcon,
     RouterLink,
+    TranslateModule,
   ],
 })
 export class CheckoutPage {
@@ -50,6 +52,7 @@ export class CheckoutPage {
     private ticketRepo: TicketRepository,
     public auth: AuthService,
     private router: Router,
+    private translate: TranslateService,
   ) {}
 
   ionViewWillEnter(): void {
@@ -118,7 +121,7 @@ export class CheckoutPage {
       this.cart.clearCart();
       this.router.navigate(['/tabs/ticket']);
     } catch (e: any) {
-      this.error = e?.message ?? 'No se pudo finalizar la compra';
+      this.error = e?.message ?? this.translate.instant('CHECKOUT.ERROR_DEFAULT');
     } finally {
       this.processing = false;
     }

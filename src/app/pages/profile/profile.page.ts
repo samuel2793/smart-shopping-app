@@ -11,6 +11,8 @@ import {
   IonItem,
   IonLabel,
   IonToggle,
+  IonSelect,
+  IonSelectOption,
 } from '@ionic/angular/standalone';
 import { Router, RouterLink } from '@angular/router';
 import { User } from '@angular/fire/auth';
@@ -18,6 +20,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AuthService } from '../../services/auth.service';
 import { CartService } from '../../services/cart.service';
 import { ThemeService } from '../../services/theme.service';
+import { LanguageService } from '../../services/language.service';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-profile',
@@ -36,7 +40,10 @@ import { ThemeService } from '../../services/theme.service';
     IonItem,
     IonLabel,
     IonToggle,
+    IonSelect,
+    IonSelectOption,
     RouterLink,
+    TranslateModule,
   ],
 })
 export class ProfilePage {
@@ -44,6 +51,9 @@ export class ProfilePage {
   authReady = false;
   isAdmin = false;
   isDark = false;
+  languageSheetOptions = {
+    cssClass: 'language-sheet',
+  };
   private destroyRef = inject(DestroyRef);
 
   constructor(
@@ -51,6 +61,8 @@ export class ProfilePage {
     public cart: CartService,
     private router: Router,
     private theme: ThemeService,
+    public language: LanguageService,
+    private translate: TranslateService,
   ) {
     this.auth.user$
       .pipe(takeUntilDestroyed(this.destroyRef))
@@ -72,22 +84,22 @@ export class ProfilePage {
   }
 
   get sessionLabel(): string {
-    if (this.user?.uid) return 'Cuenta iniciada';
-    if (this.auth.isGuestSession) return 'Invitado';
-    return 'Sin sesion';
+    if (this.user?.uid) return this.translate.instant('PROFILE.SESSION_LABEL_USER');
+    if (this.auth.isGuestSession) return this.translate.instant('PROFILE.SESSION_LABEL_GUEST');
+    return this.translate.instant('PROFILE.SESSION_LABEL_NONE');
   }
 
   get headline(): string {
     if (this.user?.displayName) return this.user.displayName;
     if (this.user?.email) return this.user.email;
-    if (this.auth.isGuestSession) return 'Perfil invitado';
-    return 'Tu perfil';
+    if (this.auth.isGuestSession) return this.translate.instant('PROFILE.HEADLINE_GUEST');
+    return this.translate.instant('PROFILE.HEADLINE_DEFAULT');
   }
 
   get subtitle(): string {
-    if (this.user?.uid) return 'Gestiona tu cuenta y accesos rapidos.';
-    if (this.auth.isGuestSession) return 'Sesion local activa en este dispositivo.';
-    return 'Inicia sesion o continua como invitado.';
+    if (this.user?.uid) return this.translate.instant('PROFILE.SUBTITLE_USER');
+    if (this.auth.isGuestSession) return this.translate.instant('PROFILE.SUBTITLE_GUEST');
+    return this.translate.instant('PROFILE.SUBTITLE_NONE');
   }
 
   async continueAsGuest(): Promise<void> {
@@ -107,5 +119,11 @@ export class ProfilePage {
   onThemeToggle(event: CustomEvent): void {
     const enabled = !!event.detail?.checked;
     this.theme.toggleDark(enabled);
+  }
+
+  onLanguageChange(event: CustomEvent): void {
+    const value = String(event.detail?.value || '').trim();
+    if (!value) return;
+    this.language.setLanguage(value);
   }
 }

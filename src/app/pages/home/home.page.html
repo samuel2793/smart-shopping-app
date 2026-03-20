@@ -1,7 +1,13 @@
 <ion-header translucent="true">
   <ion-toolbar class="app-toolbar">
-    <ion-title>Compra inteligente</ion-title>
-    <ion-button class="cart-button" slot="end" fill="clear" routerLink="/tabs/cart" aria-label="Cesta">
+    <ion-title>{{ 'APP.TITLE' | translate }}</ion-title>
+    <ion-button
+      class="cart-button"
+      slot="end"
+      fill="clear"
+      routerLink="/tabs/cart"
+      [attr.aria-label]="'COMMON.CART' | translate"
+    >
       <ion-icon slot="icon-only" name="cart-outline"></ion-icon>
       <span class="cart-badge" *ngIf="cart.getUnitsCount() > 0">{{ cart.getUnitsCount() }}</span>
     </ion-button>
@@ -9,7 +15,7 @@
       slot="end"
       fill="clear"
       [routerLink]="auth.uid || auth.isGuestSession ? '/tabs/profile' : '/login'"
-      aria-label="Usuario"
+      [attr.aria-label]="'COMMON.USER' | translate"
     >
       <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
     </ion-button>
@@ -19,54 +25,62 @@
 <ion-content>
   <div class="page-shell">
     <section class="hero-card">
-      <p class="badge-soft">Pantalla principal</p>
-      <h1 class="hero-title">Escanea y compra en minutos</h1>
-      <p class="hero-subtitle">Usa el boton principal para escanear y revisa tu cesta en tiempo real.</p>
+      <p class="badge-soft">{{ 'HOME.BADGE' | translate }}</p>
+      <h1 class="hero-title">{{ 'HOME.TITLE' | translate }}</h1>
+      <p class="hero-subtitle">{{ 'HOME.SUBTITLE' | translate }}</p>
     </section>
 
     <section class="panel home-scan-panel">
       <ion-button class="scan-main-button" expand="block" routerLink="/tabs/scan">
         <ion-icon name="scan-outline" slot="start"></ion-icon>
-        Escanear producto
+        {{ 'HOME.SCAN_CTA' | translate }}
       </ion-button>
 
       <div class="metric-row" *ngIf="cart.getItems().length > 0">
-        <p class="section-subtitle">Total acumulado</p>
+        <p class="section-subtitle">{{ 'HOME.TOTAL_ACCUM' | translate }}</p>
         <p class="price-big">{{ cart.getTotal() }} €</p>
       </div>
 
       <div class="metric-row" *ngIf="cart.getItems().length > 0">
-        <p class="section-subtitle">Unidades</p>
+        <p class="section-subtitle">{{ 'COMMON.UNITS' | translate }}</p>
         <p class="section-subtitle strong">{{ cart.getUnitsCount() }}</p>
       </div>
 
       <div class="cta-stack" *ngIf="cart.getItems().length > 0">
-        <ion-button expand="block" fill="outline" routerLink="/tabs/cart">Ver cesta</ion-button>
+        <ion-button expand="block" fill="outline" routerLink="/tabs/cart">
+          {{ 'COMMON.VIEW_CART' | translate }}
+        </ion-button>
       </div>
     </section>
 
     <section class="glass-panel" *ngIf="authReady && !hasSession">
-      <h2 class="section-title">Sesion</h2>
-      <p class="section-subtitle">Puedes iniciar sesion o continuar como invitado.</p>
+      <h2 class="section-title">{{ 'COMMON.SESSION' | translate }}</h2>
+      <p class="section-subtitle">{{ 'HOME.SESSION_SUB' | translate }}</p>
       <div class="cta-stack">
-        <ion-button expand="block" routerLink="/login">Iniciar sesion</ion-button>
-        <ion-button expand="block" fill="outline" (click)="continueAsGuest()">Continuar como invitado</ion-button>
+        <ion-button expand="block" routerLink="/login">{{ 'COMMON.LOGIN' | translate }}</ion-button>
+        <ion-button expand="block" fill="outline" (click)="continueAsGuest()">
+          {{ 'COMMON.CONTINUE_AS_GUEST' | translate }}
+        </ion-button>
       </div>
     </section>
 
     <section class="glass-panel" *ngIf="authReady && auth.isGuestSession">
-      <h2 class="section-title">Modo invitado activo</h2>
-      <p class="section-subtitle">Podras comprar y generar QR. El historial se guarda solo en este dispositivo.</p>
+      <h2 class="section-title">{{ 'HOME.GUEST_ACTIVE_TITLE' | translate }}</h2>
+      <p class="section-subtitle">{{ 'HOME.GUEST_ACTIVE_SUB' | translate }}</p>
       <div class="cta-stack">
-        <ion-button expand="block" fill="outline" routerLink="/login">Iniciar sesion para sincronizar</ion-button>
+        <ion-button expand="block" fill="outline" routerLink="/login">
+          {{ 'HOME.LOGIN_TO_SYNC' | translate }}
+        </ion-button>
       </div>
     </section>
 
     <section class="glass-panel" *ngIf="authReady && user?.uid">
-      <h2 class="section-title">Sesion iniciada</h2>
-      <p class="section-subtitle">Tus tickets quedan guardados en tu cuenta.</p>
+      <h2 class="section-title">{{ 'HOME.SIGNED_IN_TITLE' | translate }}</h2>
+      <p class="section-subtitle">{{ 'HOME.SIGNED_IN_SUB' | translate }}</p>
       <div class="cta-stack">
-        <ion-button expand="block" fill="outline" (click)="logout()">Cerrar sesion</ion-button>
+        <ion-button expand="block" fill="outline" (click)="logout()">
+          {{ 'COMMON.LOGOUT' | translate }}
+        </ion-button>
       </div>
     </section>
   </div>

@@ -3,12 +3,18 @@
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/tabs/home"></ion-back-button>
     </ion-buttons>
-    <ion-title>Iniciar sesion</ion-title>
-    <ion-button class="cart-button" slot="end" fill="clear" routerLink="/tabs/cart" aria-label="Cesta">
+    <ion-title>{{ 'LOGIN.TITLE' | translate }}</ion-title>
+    <ion-button
+      class="cart-button"
+      slot="end"
+      fill="clear"
+      routerLink="/tabs/cart"
+      [attr.aria-label]="'COMMON.CART' | translate"
+    >
       <ion-icon slot="icon-only" name="cart-outline"></ion-icon>
       <span class="cart-badge" *ngIf="cart.getUnitsCount() > 0">{{ cart.getUnitsCount() }}</span>
     </ion-button>
-    <ion-button slot="end" fill="clear" routerLink="/register" aria-label="Registro">
+    <ion-button slot="end" fill="clear" routerLink="/register" [attr.aria-label]="'COMMON.REGISTER' | translate">
       <ion-icon slot="icon-only" name="person-add-outline"></ion-icon>
     </ion-button>
   </ion-toolbar>
@@ -17,20 +23,20 @@
 <ion-content>
   <div class="page-shell">
     <section class="hero-card">
-      <p class="badge-soft">Cuenta</p>
-      <h1 class="hero-title">Accede para guardar tus tickets</h1>
-      <p class="hero-subtitle">Tambien puedes continuar como invitado.</p>
+      <p class="badge-soft">{{ 'LOGIN.BADGE' | translate }}</p>
+      <h1 class="hero-title">{{ 'LOGIN.HERO_TITLE' | translate }}</h1>
+      <p class="hero-subtitle">{{ 'LOGIN.HERO_SUBTITLE' | translate }}</p>
     </section>
 
     <section class="panel">
       <form class="form-stack" (ngSubmit)="submit()">
         <ion-item>
-          <ion-label position="stacked">Email</ion-label>
+          <ion-label position="stacked">{{ 'COMMON.EMAIL' | translate }}</ion-label>
           <ion-input [(ngModel)]="email" name="email" type="email" autocomplete="email"></ion-input>
         </ion-item>
 
         <ion-item>
-          <ion-label position="stacked">Contrasena</ion-label>
+          <ion-label position="stacked">{{ 'COMMON.PASSWORD' | translate }}</ion-label>
           <ion-input
             [(ngModel)]="password"
             name="password"
@@ -42,9 +48,13 @@
         <p *ngIf="error" class="error-text" style="margin-top: 10px">{{ error }}</p>
 
         <div class="cta-stack">
-          <ion-button expand="block" type="submit">Entrar</ion-button>
-          <ion-button expand="block" fill="outline" routerLink="/register">Crear cuenta</ion-button>
-          <ion-button expand="block" fill="clear" (click)="continueAsGuest()">Continuar como invitado</ion-button>
+          <ion-button expand="block" type="submit">{{ 'LOGIN.SUBMIT' | translate }}</ion-button>
+          <ion-button expand="block" fill="outline" routerLink="/register">
+            {{ 'COMMON.CREATE_ACCOUNT' | translate }}
+          </ion-button>
+          <ion-button expand="block" fill="clear" (click)="continueAsGuest()">
+            {{ 'COMMON.CONTINUE_AS_GUEST' | translate }}
+          </ion-button>
         </div>
       </form>
     </section>

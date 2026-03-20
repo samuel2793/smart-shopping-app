@@ -9,6 +9,7 @@ import {
   IonIcon,
 } from '@ionic/angular/standalone';
 import { Router, RouterLink } from '@angular/router';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 import {
   CapacitorBarcodeScanner,
@@ -33,32 +34,36 @@ import { AuthService } from '../../services/auth.service';
     IonToolbar,
     IonButton,
     RouterLink,
+    TranslateModule,
   ],
 })
 export class ScanPage {
   isScanning = false;
   lastDetectedCode = '';
   flashRequested = false;
-  status = 'Camara lista para escanear';
+  statusKey = 'SCAN.STATUS_READY';
+  statusParams: Record<string, string> = {};
   error = '';
 
   constructor(
     private router: Router,
     public cart: CartService,
     public auth: AuthService,
+    private translate: TranslateService,
   ) {}
 
   async startScan() {
     if (this.isScanning) return;
 
     this.error = '';
-    this.status = 'Escaneando codigo...';
+    this.statusKey = 'SCAN.STATUS_SCANNING';
+    this.statusParams = {};
     this.isScanning = true;
 
     try {
       const result = await CapacitorBarcodeScanner.scanBarcode({
         hint: CapacitorBarcodeScannerTypeHint.ALL,
-        scanInstructions: 'Enfoca un QR o EAN-13',
+        scanInstructions: this.translate.instant('SCAN.INSTRUCTIONS'),
         cameraDirection: CapacitorBarcodeScannerCameraDirection.BACK,
         android: {
           scanningLibrary: CapacitorBarcodeScannerAndroidScanningLibrary.ZXING,
@@ -67,16 +72,19 @@ export class ScanPage {
 
       const code = (result?.ScanResult || '').trim();
       if (!code) {
-        this.status = 'No se detecto codigo';
+        this.statusKey = 'SCAN.STATUS_NO_CODE';
+        this.statusParams = {};
         return;
       }
 
       this.lastDetectedCode = code;
-      this.status = `Codigo detectado: ${code}`;
+      this.statusKey = 'SCAN.STATUS_DETECTED';
+      this.statusParams = { code };
       this.router.navigate(['/tabs/product'], { queryParams: { code } });
     } catch (e: any) {
-      this.error = e?.message ?? 'No se pudo abrir el escaner';
-      this.status = 'Error al escanear';
+      this.error = e?.message ?? this.translate.instant('SCAN.ERROR_OPEN');
+      this.statusKey = 'SCAN.STATUS_ERROR';
+      this.statusParams = {};
     } finally {
       this.isScanning = false;
     }
@@ -84,15 +92,15 @@ export class ScanPage {
 
   toggleFlash() {
     this.flashRequested = !this.flashRequested;
-    this.status = this.flashRequested
-      ? 'Flash solicitado. Se aplica segun soporte del dispositivo y plugin.'
-      : 'Flash desactivado';
+    this.statusKey = this.flashRequested ? 'SCAN.STATUS_FLASH_ON' : 'SCAN.STATUS_FLASH_OFF';
+    this.statusParams = {};
   }
 
   fakeScan() {
     const code = '8423456789123';
     this.lastDetectedCode = code;
-    this.status = `Codigo detectado: ${code}`;
+    this.statusKey = 'SCAN.STATUS_DETECTED';
+    this.statusParams = { code };
     this.router.navigate(['/tabs/product'], {
       queryParams: { code },
     });

@@ -1,7 +1,13 @@
 <ion-header translucent="true">
   <ion-toolbar class="app-toolbar">
-    <ion-title>Ticket QR</ion-title>
-    <ion-button class="cart-button" slot="end" fill="clear" routerLink="/tabs/cart" aria-label="Cesta">
+    <ion-title>{{ 'TICKET.TITLE' | translate }}</ion-title>
+    <ion-button
+      class="cart-button"
+      slot="end"
+      fill="clear"
+      routerLink="/tabs/cart"
+      [attr.aria-label]="'COMMON.CART' | translate"
+    >
       <ion-icon slot="icon-only" name="cart-outline"></ion-icon>
       <span class="cart-badge" *ngIf="cart.getUnitsCount() > 0">{{ cart.getUnitsCount() }}</span>
     </ion-button>
@@ -9,7 +15,7 @@
       slot="end"
       fill="clear"
       [routerLink]="auth.uid || auth.isGuestSession ? '/tabs/profile' : '/login'"
-      aria-label="Usuario"
+      [attr.aria-label]="'COMMON.USER' | translate"
     >
       <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
     </ion-button>
@@ -19,31 +25,31 @@
 <ion-content>
   <div class="page-shell">
     <section class="hero-card" *ngIf="ticket">
-      <p class="badge-soft">Compra completada</p>
-      <h1 class="hero-title">Resumen listo</h1>
-      <p class="hero-subtitle">Muestra el QR en la salida para validacion.</p>
+      <p class="badge-soft">{{ 'TICKET.BADGE' | translate }}</p>
+      <h1 class="hero-title">{{ 'TICKET.HERO_TITLE' | translate }}</h1>
+      <p class="hero-subtitle">{{ 'TICKET.HERO_SUBTITLE' | translate }}</p>
     </section>
 
     <section class="panel empty-state" *ngIf="!ticket">
-      <h2 class="section-title">No hay ticket reciente</h2>
-      <p class="section-subtitle">Finaliza una compra para generar tu QR.</p>
-      <ion-button expand="block" routerLink="/tabs/scan">Escanear producto</ion-button>
+      <h2 class="section-title">{{ 'TICKET.EMPTY_TITLE' | translate }}</h2>
+      <p class="section-subtitle">{{ 'TICKET.EMPTY_SUBTITLE' | translate }}</p>
+      <ion-button expand="block" routerLink="/tabs/scan">{{ 'HOME.SCAN_CTA' | translate }}</ion-button>
     </section>
 
     <section class="panel" *ngIf="ticket">
-      <p class="helper"><strong>ID:</strong> {{ ticket.id }}</p>
-      <p class="helper"><strong>Fecha:</strong> {{ formatDate(ticket.createdAt) }}</p>
-      <p class="helper"><strong>Total:</strong> {{ ticket.total }} €</p>
+      <p class="helper"><strong>{{ 'TICKET.ID' | translate }}</strong> {{ ticket.id }}</p>
+      <p class="helper"><strong>{{ 'TICKET.DATE' | translate }}</strong> {{ formatDate(ticket.createdAt) }}</p>
+      <p class="helper"><strong>{{ 'TICKET.TOTAL' | translate }}</strong> {{ ticket.total }} €</p>
 
       <div *ngIf="qrDataUrl" class="qr-card" style="margin-top: 12px">
-        <img [src]="qrDataUrl" alt="QR Ticket" />
-        <p class="helper">Codigo QR final</p>
+        <img [src]="qrDataUrl" [attr.alt]="'TICKET.QR_ALT' | translate" />
+        <p class="helper">{{ 'TICKET.SHOW_QR' | translate }}</p>
       </div>
 
       <ion-list lines="none" class="app-list" style="margin-top: 12px">
         <ion-item *ngFor="let item of ticket.items">
           <ion-label>
-            <h2>{{ item.name }}</h2>
+            <h2>{{ item.name || ('COMMON.NO_NAME' | translate) }}</h2>
             <p class="muted">{{ item.quantity }} x {{ item.price }} €</p>
           </ion-label>
         </ion-item>
@@ -53,18 +59,16 @@
         <!-- <ion-button expand="block" color="success" (click)="toggleExitMode()">
           {{ showExitMode ? 'Ocultar en salida' : 'Mostrar en salida' }}
         </ion-button> -->
-        <ion-button expand="block" fill="outline" routerLink="/tabs/history">Ver historial</ion-button>
-        <ion-button expand="block" fill="clear" routerLink="/tabs/scan">Seguir comprando</ion-button>
+        <ion-button expand="block" fill="outline" routerLink="/tabs/history">{{ 'COMMON.VIEW_HISTORY' | translate }}</ion-button>
+        <ion-button expand="block" fill="clear" routerLink="/tabs/scan">{{ 'TICKET.KEEP_SHOPPING' | translate }}</ion-button>
       </div>
     </section>
 
     <section class="panel validation-panel" *ngIf="ticket && showExitMode">
-      <h2 class="section-title">Validacion en salida</h2>
-      <p class="section-subtitle">
-        Fase conceptual del TFG: el personal escanea este QR, consulta el ticket y valida que no este usado.
-      </p>
+      <h2 class="section-title">{{ 'TICKET.VALIDATION_TITLE' | translate }}</h2>
+      <p class="section-subtitle">{{ 'TICKET.VALIDATION_SUB' | translate }}</p>
       <div *ngIf="qrDataUrl" class="qr-card exit-qr">
-        <img [src]="qrDataUrl" alt="QR para salida" />
+        <img [src]="qrDataUrl" [attr.alt]="'TICKET.QR_EXIT_ALT' | translate" />
       </div>
     </section>
   </div>

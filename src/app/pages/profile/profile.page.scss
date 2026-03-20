@@ -6,6 +6,21 @@
   color: #2c3d5a;
 }
 
+.app-list ion-select {
+  color: #1f2a44;
+  --placeholder-color: #6b7a99;
+}
+
+:host-context(body.dark) .app-list ion-select {
+  color: #e6ecf7;
+  --placeholder-color: #a9b6cf;
+}
+
+:host-context(body.dark) .app-list ion-select::part(text),
+:host-context(body.dark) .app-list ion-select::part(icon) {
+  color: #e6ecf7;
+}
+
 :host-context(body.dark) .app-list ion-icon {
   color: #c3d0ea;
 }

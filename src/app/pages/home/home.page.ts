@@ -13,6 +13,7 @@ import { User } from '@angular/fire/auth';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AuthService } from '../../services/auth.service';
 import { CartService } from '../../services/cart.service';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-home',
@@ -28,6 +29,7 @@ import { CartService } from '../../services/cart.service';
     IonToolbar,
     CommonModule,
     RouterLink,
+    TranslateModule,
   ],
 })
 export class HomePage {

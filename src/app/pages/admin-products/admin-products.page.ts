@@ -19,6 +19,7 @@ import { AdminProductService } from '../../services/admin-product.service';
 import { Product } from '../../services/product.service';
 import { AuthService } from '../../services/auth.service';
 import { CartService } from '../../services/cart.service';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-admin-products',
@@ -39,6 +40,7 @@ import { CartService } from '../../services/cart.service';
     IonButton,
     IonIcon,
     RouterLink,
+    TranslateModule,
   ],
 })
 export class AdminProductsPage {
@@ -57,6 +59,7 @@ export class AdminProductsPage {
     private admin: AdminProductService,
     public auth: AuthService,
     public cart: CartService,
+    private translate: TranslateService,
   ) {}
 
   async ionViewWillEnter() {
@@ -70,7 +73,7 @@ export class AdminProductsPage {
     try {
       this.products = await this.admin.list();
     } catch (e: any) {
-      this.error = e?.message ?? 'Error cargando productos';
+      this.error = e?.message ?? this.translate.instant('ADMIN.ERROR_LOAD');
     } finally {
       this.loading = false;
     }
@@ -79,7 +82,7 @@ export class AdminProductsPage {
   async create() {
     this.error = '';
     if (!this.barcode.trim() || !this.name.trim() || this.price === null) {
-      this.error = 'Completa barcode, nombre y precio';
+      this.error = this.translate.instant('ADMIN.ERROR_REQUIRED');
       return;
     }
 
@@ -100,7 +103,7 @@ export class AdminProductsPage {
       this.imageUrl = '';
       await this.reload();
     } catch (e: any) {
-      this.error = e?.message ?? 'Error creando producto';
+      this.error = e?.message ?? this.translate.instant('ADMIN.ERROR_CREATE');
     }
   }
 
@@ -109,7 +112,7 @@ export class AdminProductsPage {
       await this.admin.remove(id);
       await this.reload();
     } catch (e: any) {
-      this.error = e?.message ?? 'Error eliminando producto';
+      this.error = e?.message ?? this.translate.instant('ADMIN.ERROR_DELETE');
     }
   }
 }

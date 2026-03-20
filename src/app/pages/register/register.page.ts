@@ -8,6 +8,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { CartService } from '../../services/cart.service';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-register',
@@ -18,7 +19,8 @@ import { CartService } from '../../services/cart.service';
     CommonModule, FormsModule,
     IonContent, IonHeader, IonTitle, IonToolbar,
     IonItem, IonLabel, IonInput, IonButton, IonIcon, IonButtons, IonBackButton,
-    RouterLink
+    RouterLink,
+    TranslateModule,
   ]
 })
 export class RegisterPage {
@@ -30,6 +32,7 @@ export class RegisterPage {
     private auth: AuthService,
     private router: Router,
     public cart: CartService,
+    private translate: TranslateService,
   ) {}
 
   async submit() {
@@ -38,7 +41,7 @@ export class RegisterPage {
       await this.auth.register(this.email.trim(), this.password);
       this.router.navigate(['/tabs/home']);
     } catch (e: any) {
-      this.error = e?.message ?? 'Error al registrarse';
+      this.error = e?.message ?? this.translate.instant('REGISTER.ERROR_DEFAULT');
     }
   }
 }

@@ -19,6 +19,8 @@ import { TicketRepository } from '../../services/ticket.repository';
 import { AuthService } from '../../services/auth.service';
 import { Ticket, TicketService } from '../../services/ticket.service';
 import { CartService } from '../../services/cart.service';
+import { LanguageService } from '../../services/language.service';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-ticket-detail',
@@ -37,6 +39,7 @@ import { CartService } from '../../services/cart.service';
     IonButton,
     IonIcon,
     RouterLink,
+    TranslateModule,
   ],
 })
 export class TicketDetailPage {
@@ -51,6 +54,8 @@ export class TicketDetailPage {
     public auth: AuthService,
     private ticketService: TicketService,
     public cart: CartService,
+    private language: LanguageService,
+    private translate: TranslateService,
   ) {}
 
   async ionViewWillEnter() {
@@ -61,7 +66,7 @@ export class TicketDetailPage {
 
     const id = this.route.snapshot.paramMap.get('id') ?? '';
     if (!id) {
-      this.error = 'Ticket invalido';
+      this.error = this.translate.instant('TICKET_DETAIL.ERROR_INVALID');
       this.loading = false;
       return;
     }
@@ -71,15 +76,15 @@ export class TicketDetailPage {
       const ticket = uid ? await this.repo.getById(id) : this.ticketService.getGuestTicketById(id);
 
       if (!ticket) {
-        this.error = 'Ticket no encontrado';
+        this.error = this.translate.instant('TICKET_DETAIL.ERROR_NOT_FOUND');
       } else if (uid && ticket.userId !== uid) {
-        this.error = 'No tienes permiso para ver este ticket';
+        this.error = this.translate.instant('TICKET_DETAIL.ERROR_FORBIDDEN');
       } else {
         this.ticket = ticket;
         this.qrDataUrl = await QRCode.toDataURL(ticket.qrPayload, { margin: 1, width: 260 });
       }
     } catch (e: any) {
-      this.error = e?.message ?? 'Error cargando ticket';
+      this.error = e?.message ?? this.translate.instant('TICKET_DETAIL.ERROR_DEFAULT');
     } finally {
       this.loading = false;
     }
@@ -88,6 +93,6 @@ export class TicketDetailPage {
   formatDate(value: string): string {
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return value;
-    return date.toLocaleString('es-ES');
+    return date.toLocaleString(this.language.locale);
   }
 }

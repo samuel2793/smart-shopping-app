@@ -1,7 +1,13 @@
 <ion-header translucent="true">
   <ion-toolbar class="app-toolbar">
-    <ion-title>Finalizar compra</ion-title>
-    <ion-button class="cart-button" slot="end" fill="clear" routerLink="/tabs/cart" aria-label="Cesta">
+    <ion-title>{{ 'CHECKOUT.TITLE' | translate }}</ion-title>
+    <ion-button
+      class="cart-button"
+      slot="end"
+      fill="clear"
+      routerLink="/tabs/cart"
+      [attr.aria-label]="'COMMON.CART' | translate"
+    >
       <ion-icon slot="icon-only" name="cart-outline"></ion-icon>
       <span class="cart-badge" *ngIf="cart.getUnitsCount() > 0">{{ cart.getUnitsCount() }}</span>
     </ion-button>
@@ -9,7 +15,7 @@
       slot="end"
       fill="clear"
       [routerLink]="auth.uid || auth.isGuestSession ? '/tabs/profile' : '/login'"
-      aria-label="Usuario"
+      [attr.aria-label]="'COMMON.USER' | translate"
     >
       <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
     </ion-button>
@@ -19,19 +25,19 @@
 <ion-content>
   <div class="page-shell">
     <section class="hero-card" *ngIf="items.length > 0">
-      <p class="badge-soft">Paso final</p>
-      <h1 class="hero-title">Resumen y pago</h1>
-      <p class="hero-subtitle">Pago simulado para el alcance del TFG.</p>
+      <p class="badge-soft">{{ 'CHECKOUT.BADGE' | translate }}</p>
+      <h1 class="hero-title">{{ 'CHECKOUT.HERO_TITLE' | translate }}</h1>
+      <p class="hero-subtitle">{{ 'CHECKOUT.HERO_SUBTITLE' | translate }}</p>
     </section>
 
     <section class="panel empty-state" *ngIf="items.length === 0">
-      <h2 class="section-title">No hay productos en la cesta</h2>
-      <p class="section-subtitle">Anade productos para poder pagar.</p>
-      <ion-button expand="block" routerLink="/tabs/scan">Ir a escanear</ion-button>
+      <h2 class="section-title">{{ 'CHECKOUT.EMPTY_TITLE' | translate }}</h2>
+      <p class="section-subtitle">{{ 'CHECKOUT.EMPTY_SUBTITLE' | translate }}</p>
+      <ion-button expand="block" routerLink="/tabs/scan">{{ 'CHECKOUT.EMPTY_CTA' | translate }}</ion-button>
     </section>
 
     <section class="panel" *ngIf="items.length > 0">
-      <h2 class="section-title">Resumen del ticket</h2>
+      <h2 class="section-title">{{ 'CHECKOUT.TICKET_SUMMARY' | translate }}</h2>
       <ion-list lines="none" class="app-list">
         <ion-item *ngFor="let item of items">
           <ion-label>
@@ -42,41 +48,43 @@
       </ion-list>
 
       <div class="metric-row" style="margin-top: 12px">
-        <p class="section-subtitle">Total</p>
+        <p class="section-subtitle">{{ 'COMMON.TOTAL' | translate }}</p>
         <p class="price-big">{{ total }} €</p>
       </div>
     </section>
 
     <section class="panel" *ngIf="items.length > 0">
-      <h2 class="section-title">Metodo de pago</h2>
-      <p class="section-subtitle">Selecciona una opcion para simular el cobro.</p>
+      <h2 class="section-title">{{ 'CHECKOUT.PAYMENT_METHOD' | translate }}</h2>
+      <p class="section-subtitle">{{ 'CHECKOUT.PAYMENT_SUBTITLE' | translate }}</p>
       <div class="payment-grid">
         <ion-button
           expand="block"
           [fill]="selectedPayment === 'tarjeta' ? 'solid' : 'outline'"
           (click)="selectPayment('tarjeta')"
-          >Tarjeta</ion-button
+          >{{ 'CHECKOUT.PAYMENT_CARD' | translate }}</ion-button
         >
         <ion-button
           expand="block"
           [fill]="selectedPayment === 'bizum' ? 'solid' : 'outline'"
           (click)="selectPayment('bizum')"
-          >Bizum</ion-button
+          >{{ 'CHECKOUT.PAYMENT_BIZUM' | translate }}</ion-button
         >
         <ion-button
           expand="block"
           [fill]="selectedPayment === 'wallet' ? 'solid' : 'outline'"
           (click)="selectPayment('wallet')"
-          >Wallet</ion-button
+          >{{ 'CHECKOUT.PAYMENT_WALLET' | translate }}</ion-button
         >
       </div>
-      <p class="helper" *ngIf="auth.isGuestSession">Compra en modo invitado: el ticket se guarda localmente.</p>
+      <p class="helper" *ngIf="auth.isGuestSession">{{ 'CHECKOUT.GUEST_NOTE' | translate }}</p>
       <p class="error-text" *ngIf="error">{{ error }}</p>
       <div class="cta-stack">
         <ion-button expand="block" color="success" (click)="confirmarCompra()" [disabled]="processing">
-          {{ processing ? 'Procesando pago...' : 'Pagar y generar QR' }}
+          {{ processing ? ('CHECKOUT.PROCESSING' | translate) : ('CHECKOUT.PAY_CTA' | translate) }}
         </ion-button>
-        <ion-button expand="block" fill="outline" routerLink="/tabs/cart">Volver a cesta</ion-button>
+        <ion-button expand="block" fill="outline" routerLink="/tabs/cart">
+          {{ 'COMMON.BACK_TO_CART' | translate }}
+        </ion-button>
       </div>
     </section>
   </div>

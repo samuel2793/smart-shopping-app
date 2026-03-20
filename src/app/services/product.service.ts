@@ -33,7 +33,7 @@ export class ProductService {
   private normalizeProduct(data: Product): Product {
     return {
       ...data,
-      category: data.category?.trim() || 'Sin categoria',
+      category: data.category?.trim() || '',
     };
   }
 
@@ -81,7 +81,7 @@ export class ProductService {
       (product['product_name'] as string) ||
       (product['generic_name_es'] as string) ||
       (product['generic_name'] as string) ||
-      'Producto sin nombre';
+      '';
     const category = this.pickCategory(product);
     const imageUrl =
       (product['image_url'] as string) ||
@@ -120,16 +120,16 @@ export class ProductService {
     if (tags.length > 0) {
       const raw = tags[0] || '';
       const label = raw.includes(':') ? raw.split(':')[1] : raw;
-      return label.replace(/-/g, ' ').trim() || 'Sin categoria';
+      return label.replace(/-/g, ' ').trim() || '';
     }
 
     const categories = (product['categories'] as string) || '';
     if (categories.trim()) {
       const parts = categories.split(',').map((c) => c.trim()).filter(Boolean);
-      return parts[0] || 'Sin categoria';
+      return parts[0] || '';
     }
 
-    return 'Sin categoria';
+    return '';
   }
 
   private generatePseudoPrice(category: string): number {

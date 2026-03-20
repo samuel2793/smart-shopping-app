@@ -1,7 +1,13 @@
 <ion-header translucent="true">
   <ion-toolbar class="app-toolbar">
-    <ion-title>Detalle del ticket</ion-title>
-    <ion-button class="cart-button" slot="end" fill="clear" routerLink="/tabs/cart" aria-label="Cesta">
+    <ion-title>{{ 'TICKET_DETAIL.TITLE' | translate }}</ion-title>
+    <ion-button
+      class="cart-button"
+      slot="end"
+      fill="clear"
+      routerLink="/tabs/cart"
+      [attr.aria-label]="'COMMON.CART' | translate"
+    >
       <ion-icon slot="icon-only" name="cart-outline"></ion-icon>
       <span class="cart-badge" *ngIf="cart.getUnitsCount() > 0">{{ cart.getUnitsCount() }}</span>
     </ion-button>
@@ -9,7 +15,7 @@
       slot="end"
       fill="clear"
       [routerLink]="auth.uid || auth.isGuestSession ? '/tabs/profile' : '/login'"
-      aria-label="Usuario"
+      [attr.aria-label]="'COMMON.USER' | translate"
     >
       <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
     </ion-button>
@@ -19,37 +25,41 @@
 <ion-content>
   <div class="page-shell">
     <section class="panel feedback" *ngIf="loading">
-      <p class="section-subtitle">Cargando detalle...</p>
+      <p class="section-subtitle">{{ 'TICKET_DETAIL.LOADING' | translate }}</p>
     </section>
 
     <section class="panel feedback" *ngIf="error">
       <p class="error-text">{{ error }}</p>
-      <ion-button expand="block" fill="outline" routerLink="/tabs/history">Volver a compras</ion-button>
+      <ion-button expand="block" fill="outline" routerLink="/tabs/history">
+        {{ 'COMMON.BACK_TO_HISTORY' | translate }}
+      </ion-button>
     </section>
 
     <ng-container *ngIf="!loading && ticket">
       <section class="hero-card">
-        <p class="badge-soft">Ticket {{ ticket.id }}</p>
-        <h1 class="hero-title">Total: {{ ticket.total }} €</h1>
-        <p class="hero-subtitle">Fecha: {{ formatDate(ticket.createdAt) }}</p>
+        <p class="badge-soft">{{ 'TICKET_DETAIL.BADGE' | translate:{ id: ticket.id } }}</p>
+        <h1 class="hero-title">{{ 'COMMON.TOTAL' | translate }}: {{ ticket.total }} €</h1>
+        <p class="hero-subtitle">{{ 'TICKET.DATE' | translate }} {{ formatDate(ticket.createdAt) }}</p>
       </section>
 
       <section class="panel">
         <div *ngIf="qrDataUrl" class="qr-card">
-          <img [src]="qrDataUrl" alt="QR Ticket" />
+          <img [src]="qrDataUrl" [attr.alt]="'TICKET.QR_ALT' | translate" />
         </div>
 
         <ion-list lines="none" class="app-list" style="margin-top: 12px">
           <ion-item *ngFor="let item of ticket.items">
             <ion-label>
-              <h2>{{ item.name }}</h2>
+              <h2>{{ item.name || ('COMMON.NO_NAME' | translate) }}</h2>
               <p class="muted">{{ item.quantity }} x {{ item.price }} €</p>
             </ion-label>
           </ion-item>
         </ion-list>
 
         <div class="cta-stack">
-          <ion-button expand="block" fill="outline" routerLink="/tabs/history">Volver a compras</ion-button>
+          <ion-button expand="block" fill="outline" routerLink="/tabs/history">
+            {{ 'COMMON.BACK_TO_HISTORY' | translate }}
+          </ion-button>
         </div>
       </section>
     </ng-container>

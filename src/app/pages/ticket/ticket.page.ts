@@ -16,6 +16,8 @@ import { RouterLink } from '@angular/router';
 import { TicketService, Ticket } from '../../services/ticket.service';
 import { AuthService } from '../../services/auth.service';
 import { CartService } from '../../services/cart.service';
+import { LanguageService } from '../../services/language.service';
+import { TranslateModule } from '@ngx-translate/core';
 // @ts-ignore: no type declarations for 'qrcode'
 import QRCode from 'qrcode';
 
@@ -36,6 +38,7 @@ import QRCode from 'qrcode';
     IonLabel,
     IonIcon,
     RouterLink,
+    TranslateModule,
   ],
 })
 export class TicketPage {
@@ -47,6 +50,7 @@ export class TicketPage {
     private ticketService: TicketService,
     public auth: AuthService,
     public cart: CartService,
+    private language: LanguageService,
   ) {}
 
   async ionViewWillEnter() {
@@ -70,7 +74,7 @@ export class TicketPage {
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return value;
 
-    return date.toLocaleString('es-ES', {
+    return date.toLocaleString(this.language.locale, {
       day: '2-digit',
       month: '2-digit',
       year: 'numeric',

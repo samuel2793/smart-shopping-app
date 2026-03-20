@@ -1,7 +1,13 @@
 <ion-header translucent="true">
   <ion-toolbar class="app-toolbar">
-    <ion-title>Perfil</ion-title>
-    <ion-button class="cart-button" slot="end" fill="clear" routerLink="/tabs/cart" aria-label="Cesta">
+    <ion-title>{{ 'PROFILE.TITLE' | translate }}</ion-title>
+    <ion-button
+      class="cart-button"
+      slot="end"
+      fill="clear"
+      routerLink="/tabs/cart"
+      [attr.aria-label]="'COMMON.CART' | translate"
+    >
       <ion-icon slot="icon-only" name="cart-outline"></ion-icon>
       <span class="cart-badge" *ngIf="cart.getUnitsCount() > 0">{{ cart.getUnitsCount() }}</span>
     </ion-button>
@@ -9,7 +15,7 @@
       slot="end"
       fill="clear"
       [routerLink]="auth.uid || auth.isGuestSession ? '/tabs/profile' : '/login'"
-      aria-label="Usuario"
+      [attr.aria-label]="'COMMON.USER' | translate"
     >
       <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
     </ion-button>
@@ -19,110 +25,131 @@
 <ion-content>
   <div class="page-shell">
     <section class="hero-card">
-      <p class="badge-soft">Perfil</p>
+      <p class="badge-soft">{{ 'PROFILE.BADGE' | translate }}</p>
       <h1 class="hero-title">{{ headline }}</h1>
       <p class="hero-subtitle">{{ subtitle }}</p>
     </section>
 
     <section class="panel" *ngIf="authReady && !hasSession">
-      <h2 class="section-title">Empieza ahora</h2>
-      <p class="section-subtitle">Inicia sesion para guardar tu historial o continua como invitado.</p>
+      <h2 class="section-title">{{ 'PROFILE.START_TITLE' | translate }}</h2>
+      <p class="section-subtitle">{{ 'PROFILE.START_SUB' | translate }}</p>
       <div class="cta-stack">
-        <ion-button expand="block" routerLink="/login">Iniciar sesion</ion-button>
-        <ion-button expand="block" fill="outline" routerLink="/register">Crear cuenta</ion-button>
-        <ion-button expand="block" fill="clear" (click)="continueAsGuest()">Continuar como invitado</ion-button>
+        <ion-button expand="block" routerLink="/login">{{ 'COMMON.LOGIN' | translate }}</ion-button>
+        <ion-button expand="block" fill="outline" routerLink="/register">
+          {{ 'COMMON.CREATE_ACCOUNT' | translate }}
+        </ion-button>
+        <ion-button expand="block" fill="clear" (click)="continueAsGuest()">
+          {{ 'COMMON.CONTINUE_AS_GUEST' | translate }}
+        </ion-button>
       </div>
     </section>
 
     <section class="panel">
-      <h2 class="section-title">Cuenta</h2>
+      <h2 class="section-title">{{ 'PROFILE.ACCOUNT_TITLE' | translate }}</h2>
       <ion-list lines="none" class="app-list">
         <ion-item>
           <ion-label>
-            <h3>Estado</h3>
+            <h3>{{ 'COMMON.STATUS' | translate }}</h3>
             <p>{{ sessionLabel }}</p>
           </ion-label>
         </ion-item>
 
         <ion-item *ngIf="user?.email">
           <ion-label>
-            <h3>Email</h3>
+            <h3>{{ 'COMMON.EMAIL' | translate }}</h3>
             <p>{{ user?.email }}</p>
           </ion-label>
         </ion-item>
 
         <ion-item *ngIf="user?.uid">
           <ion-label>
-            <h3>Identificador</h3>
+            <h3>{{ 'COMMON.IDENTIFIER' | translate }}</h3>
             <p>{{ user?.uid }}</p>
           </ion-label>
         </ion-item>
 
         <ion-item *ngIf="auth.isGuestSession">
           <ion-label>
-            <h3>Invitado</h3>
-            <p>Los tickets se guardan solo en este dispositivo.</p>
+            <h3>{{ 'COMMON.GUEST' | translate }}</h3>
+            <p>{{ 'PROFILE.GUEST_HINT' | translate }}</p>
           </ion-label>
         </ion-item>
       </ion-list>
     </section>
 
     <section class="panel">
-      <h2 class="section-title">Acciones</h2>
+      <h2 class="section-title">{{ 'PROFILE.ACTIONS_TITLE' | translate }}</h2>
       <ion-list lines="none" class="app-list">
         <ion-item button detail="true" routerLink="/admin/products" *ngIf="isAdmin">
           <ion-icon name="settings-outline" slot="start"></ion-icon>
           <ion-label>
-            <h3>Administracion</h3>
-            <p class="muted">Gestiona productos</p>
+            <h3>{{ 'PROFILE.ADMIN_TITLE' | translate }}</h3>
+            <p class="muted">{{ 'PROFILE.ADMIN_SUB' | translate }}</p>
           </ion-label>
         </ion-item>
         <ion-item button detail="true" routerLink="/tabs/history">
           <ion-icon name="receipt-outline" slot="start"></ion-icon>
-          <ion-label>Mis compras</ion-label>
+          <ion-label>{{ 'PROFILE.MY_PURCHASES' | translate }}</ion-label>
         </ion-item>
         <ion-item button detail="true" routerLink="/tabs/cart">
           <ion-icon name="cart-outline" slot="start"></ion-icon>
-          <ion-label>Mi cesta</ion-label>
+          <ion-label>{{ 'PROFILE.MY_CART' | translate }}</ion-label>
         </ion-item>
         <ion-item disabled>
           <ion-icon name="notifications-outline" slot="start"></ion-icon>
           <ion-label>
-            <h3>Notificaciones</h3>
-            <p class="muted">Proximamente</p>
+            <h3>{{ 'COMMON.NOTIFICATIONS' | translate }}</h3>
+            <p class="muted">{{ 'COMMON.SOON' | translate }}</p>
           </ion-label>
         </ion-item>
         <ion-item disabled>
           <ion-icon name="card-outline" slot="start"></ion-icon>
           <ion-label>
-            <h3>Metodos de pago</h3>
-            <p class="muted">Proximamente</p>
+            <h3>{{ 'COMMON.PAYMENT_METHODS' | translate }}</h3>
+            <p class="muted">{{ 'COMMON.SOON' | translate }}</p>
           </ion-label>
         </ion-item>
         <ion-item disabled>
           <ion-icon name="help-circle-outline" slot="start"></ion-icon>
           <ion-label>
-            <h3>Ayuda</h3>
-            <p class="muted">Proximamente</p>
+            <h3>{{ 'COMMON.HELP' | translate }}</h3>
+            <p class="muted">{{ 'COMMON.SOON' | translate }}</p>
           </ion-label>
         </ion-item>
         <ion-item button detail="false" *ngIf="hasSession" (click)="logout()">
           <ion-icon name="log-out-outline" slot="start"></ion-icon>
-          <ion-label>Cerrar sesion</ion-label>
+          <ion-label>{{ 'PROFILE.LOGOUT' | translate }}</ion-label>
         </ion-item>
       </ion-list>
     </section>
 
     <section class="panel">
-      <h2 class="section-title">Preferencias</h2>
+      <h2 class="section-title">{{ 'PROFILE.PREFERENCES' | translate }}</h2>
       <ion-list lines="none" class="app-list">
         <ion-item>
           <ion-icon name="moon-outline" slot="start"></ion-icon>
           <ion-label>
-            <h3>Modo oscuro</h3>
-            <p class="muted">Reduce el brillo en entornos oscuros.</p>
+            <h3>{{ 'COMMON.DARK_MODE' | translate }}</h3>
+            <p class="muted">{{ 'COMMON.DARK_MODE_DESC' | translate }}</p>
           </ion-label>
           <ion-toggle slot="end" [checked]="isDark" (ionChange)="onThemeToggle($event)"></ion-toggle>
+        </ion-item>
+        <ion-item>
+          <ion-icon name="settings-outline" slot="start"></ion-icon>
+          <ion-label>
+            <h3>{{ 'COMMON.LANGUAGE' | translate }}</h3>
+            <p class="muted">{{ 'PROFILE.LANGUAGE_DESC' | translate }}</p>
+          </ion-label>
+          <ion-select
+            slot="end"
+            interface="action-sheet"
+            [interfaceOptions]="languageSheetOptions"
+            [value]="language.current"
+            (ionChange)="onLanguageChange($event)"
+          >
+            <ion-select-option value="es">{{ 'COMMON.SPANISH' | translate }}</ion-select-option>
+            <ion-select-option value="en">{{ 'COMMON.ENGLISH' | translate }}</ion-select-option>
+          </ion-select>
         </ion-item>
       </ion-list>
     </section>

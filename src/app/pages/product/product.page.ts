@@ -12,6 +12,7 @@ import {
 import { Product, ProductService } from '../../services/product.service';
 import { CartService } from '../../services/cart.service';
 import { AuthService } from '../../services/auth.service';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   standalone: true,
@@ -27,6 +28,7 @@ import { AuthService } from '../../services/auth.service';
     IonTitle,
     IonToolbar,
     IonButton,
+    TranslateModule,
   ],
 })
 export class ProductPage {
@@ -35,8 +37,9 @@ export class ProductPage {
   notFound = false;
   added = false;
   allergens: Array<{ label: string; icon: string }> = [];
-  nutritionRows: Array<{ label: string; value: string }> = [];
-  nutritionNote = '';
+  nutritionRows: Array<{ labelKey: string; value: string }> = [];
+  nutritionNoteKey = '';
+  nutritionNoteParams: Record<string, string> = {};
 
   constructor(
     private route: ActivatedRoute,
@@ -56,7 +59,8 @@ export class ProductPage {
     this.added = false;
     this.allergens = [];
     this.nutritionRows = [];
-    this.nutritionNote = '';
+    this.nutritionNoteKey = '';
+    this.nutritionNoteParams = {};
 
     if (!code) {
       this.notFound = true;
@@ -83,7 +87,8 @@ export class ProductPage {
   private buildDerivedInfo(product: Product | null): void {
     this.allergens = [];
     this.nutritionRows = [];
-    this.nutritionNote = '';
+    this.nutritionNoteKey = '';
+    this.nutritionNoteParams = {};
     if (!product?.openFoodFacts) return;
 
     const off = product.openFoodFacts as Record<string, unknown>;
@@ -91,7 +96,8 @@ export class ProductPage {
     this.allergens = this.mapAllergenIcons(labels);
     const nutrition = this.extractNutrition(off);
     this.nutritionRows = nutrition.rows;
-    this.nutritionNote = nutrition.note;
+    this.nutritionNoteKey = nutrition.noteKey;
+    this.nutritionNoteParams = nutrition.noteParams;
   }
 
   private extractAllergens(off: Record<string, unknown>): string[] {
@@ -179,58 +185,65 @@ export class ProductPage {
   }
 
   private extractNutrition(off: Record<string, unknown>): {
-    rows: Array<{ label: string; value: string }>;
-    note: string;
+    rows: Array<{ labelKey: string; value: string }>;
+    noteKey: string;
+    noteParams: Record<string, string>;
   } {
-    const rows: Array<{ label: string; value: string }> = [];
+    const rows: Array<{ labelKey: string; value: string }> = [];
     const nutriments = off['nutriments'] as Record<string, unknown> | undefined;
     if (!nutriments) {
-      return { rows, note: '' };
+      return { rows, noteKey: '', noteParams: {} };
     }
 
-    const addRow = (label: string, key: string, unitKey?: string, fallbackUnit?: string) => {
+    const addRow = (labelKey: string, key: string, unitKey?: string, fallbackUnit?: string) => {
       const value = this.readNutriment(nutriments, key);
       if (value === null) return;
       const unit =
         (unitKey ? this.readUnit(nutriments, unitKey) : null) ||
         fallbackUnit ||
         '';
-      rows.push({ label, value: `${value}${unit ? ` ${unit}` : ''}` });
+      rows.push({ labelKey, value: `${value}${unit ? ` ${unit}` : ''}` });
     };
 
     const energyKcal = this.readNutriment(nutriments, 'energy-kcal_100g');
     if (energyKcal !== null) {
-      rows.push({ label: 'Energia', value: `${energyKcal} kcal` });
+      rows.push({ labelKey: 'PRODUCT.NUTRI_ENERGY', value: `${energyKcal} kcal` });
     } else {
-      addRow('Energia', 'energy_100g', 'energy_unit', 'kJ');
+      addRow('PRODUCT.NUTRI_ENERGY', 'energy_100g', 'energy_unit', 'kJ');
     }
 
-    addRow('Grasas', 'fat_100g', 'fat_unit', 'g');
-    addRow('Grasas saturadas', 'saturated-fat_100g', 'saturated-fat_unit', 'g');
-    addRow('Hidratos de carbono', 'carbohydrates_100g', 'carbohydrates_unit', 'g');
-    addRow('Azucares', 'sugars_100g', 'sugars_unit', 'g');
-    addRow('Fibra', 'fiber_100g', 'fiber_unit', 'g');
-    addRow('Proteinas', 'proteins_100g', 'proteins_unit', 'g');
+    addRow('PRODUCT.NUTRI_FAT', 'fat_100g', 'fat_unit', 'g');
+    addRow('PRODUCT.NUTRI_SATURATED_FAT', 'saturated-fat_100g', 'saturated-fat_unit', 'g');
+    addRow('PRODUCT.NUTRI_CARBS', 'carbohydrates_100g', 'carbohydrates_unit', 'g');
+    addRow('PRODUCT.NUTRI_SUGARS', 'sugars_100g', 'sugars_unit', 'g');
+    addRow('PRODUCT.NUTRI_FIBER', 'fiber_100g', 'fiber_unit', 'g');
+    addRow('PRODUCT.NUTRI_PROTEIN', 'proteins_100g', 'proteins_unit', 'g');
 
     const salt = this.readNutriment(nutriments, 'salt_100g');
     if (salt !== null) {
-      rows.push({ label: 'Sal', value: `${salt} g` });
+      rows.push({ labelKey: 'PRODUCT.NUTRI_SALT', value: `${salt} g` });
     } else {
-      addRow('Sodio', 'sodium_100g', 'sodium_unit', 'g');
+      addRow('PRODUCT.NUTRI_SODIUM', 'sodium_100g', 'sodium_unit', 'g');
     }
 
     const per = String(off['nutrition_data_per'] || '').toLowerCase();
     const serving = this.pickString(off, ['serving_size']);
-    let note = '';
+    let noteKey = '';
+    let noteParams: Record<string, string> = {};
     if (rows.length > 0) {
       if (per.includes('serving')) {
-        note = serving ? `Valores por racion (${serving}).` : 'Valores por racion.';
+        if (serving) {
+          noteKey = 'PRODUCT.NUTRI_PER_SERVING';
+          noteParams = { serving };
+        } else {
+          noteKey = 'PRODUCT.NUTRI_PER_SERVING_SHORT';
+        }
       } else {
-        note = 'Valores por 100 g.';
+        noteKey = 'PRODUCT.NUTRI_PER_100G';
       }
     }
 
-    return { rows, note };
+    return { rows, noteKey, noteParams };
   }
 
   private pickString(source: Record<string, unknown>, keys: string[]): string | null {

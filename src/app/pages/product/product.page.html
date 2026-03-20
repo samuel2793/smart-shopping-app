@@ -1,7 +1,13 @@
 <ion-header translucent="true">
   <ion-toolbar class="app-toolbar">
-    <ion-title>Producto</ion-title>
-    <ion-button class="cart-button" slot="end" fill="clear" routerLink="/tabs/cart" aria-label="Cesta">
+    <ion-title>{{ 'PRODUCT.TITLE' | translate }}</ion-title>
+    <ion-button
+      class="cart-button"
+      slot="end"
+      fill="clear"
+      routerLink="/tabs/cart"
+      [attr.aria-label]="'COMMON.CART' | translate"
+    >
       <ion-icon slot="icon-only" name="cart-outline"></ion-icon>
       <span class="cart-badge" *ngIf="cart.getUnitsCount() > 0">{{ cart.getUnitsCount() }}</span>
     </ion-button>
@@ -9,7 +15,7 @@
       slot="end"
       fill="clear"
       [routerLink]="auth.uid || auth.isGuestSession ? '/tabs/profile' : '/login'"
-      aria-label="Usuario"
+      [attr.aria-label]="'COMMON.USER' | translate"
     >
       <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
     </ion-button>
@@ -19,45 +25,47 @@
 <ion-content>
   <div class="page-shell">
     <section class="panel feedback" *ngIf="loading">
-      <p class="section-subtitle">Buscando producto...</p>
+      <p class="section-subtitle">{{ 'PRODUCT.LOADING' | translate }}</p>
     </section>
 
     <section class="hero-card" *ngIf="product && !loading">
-      <p class="badge-soft">Producto detectado</p>
-      <h1 class="hero-title">{{ product.name }}</h1>
-      <p class="hero-subtitle">Categoria: {{ product.category || 'Sin categoria' }}</p>
+      <p class="badge-soft">{{ 'PRODUCT.DETECTED' | translate }}</p>
+      <h1 class="hero-title">{{ product.name || ('COMMON.NO_NAME' | translate) }}</h1>
+      <p class="hero-subtitle">
+        {{ 'PRODUCT.CATEGORY' | translate:{ category: (product.category || ('COMMON.NO_CATEGORY' | translate)) } }}
+      </p>
     </section>
 
     <section class="panel" *ngIf="product && !loading">
       <img
-        [src]="product.imageUrl || 'https://via.placeholder.com/600x340?text=Sin+imagen'"
+        [src]="product.imageUrl || 'https://via.placeholder.com/600x340?text='"
         class="product-image"
-        alt="Imagen del producto"
+        [attr.alt]="'PRODUCT.IMAGE_ALT' | translate"
       />
 
       <div class="metric-row">
-        <p class="section-subtitle">Precio</p>
+        <p class="section-subtitle">{{ 'PRODUCT.PRICE' | translate }}</p>
         <p class="price-big">{{ product.price }} €</p>
       </div>
 
-      <p class="helper"><strong>Codigo:</strong> {{ product.barcode }}</p>
+      <p class="helper"><strong>{{ 'PRODUCT.CODE' | translate }}</strong> {{ product.barcode }}</p>
 
-      <p class="section-subtitle added-note" *ngIf="added">Producto anadido a la cesta.</p>
+      <p class="section-subtitle added-note" *ngIf="added">{{ 'PRODUCT.ADDED' | translate }}</p>
 
       <div class="cta-stack">
         <ion-button expand="block" (click)="addToCart()">
           <ion-icon name="add-circle-outline" slot="start"></ion-icon>
-          Anadir a la cesta
+          {{ 'PRODUCT.ADD_TO_CART' | translate }}
         </ion-button>
-        <ion-button expand="block" fill="outline" routerLink="/tabs/cart">Ver cesta</ion-button>
-        <ion-button expand="block" fill="clear" routerLink="/tabs/scan">Seguir escaneando</ion-button>
+        <ion-button expand="block" fill="outline" routerLink="/tabs/cart">{{ 'COMMON.VIEW_CART' | translate }}</ion-button>
+        <ion-button expand="block" fill="clear" routerLink="/tabs/scan">{{ 'PRODUCT.KEEP_SCANNING' | translate }}</ion-button>
       </div>
     </section>
 
     <section class="panel" *ngIf="product && !loading">
-      <h2 class="section-title">Alergenos</h2>
+      <h2 class="section-title">{{ 'PRODUCT.ALLERGENS' | translate }}</h2>
       <p class="section-subtitle" *ngIf="allergens.length === 0">
-        No hay datos de alergenos para este producto.
+        {{ 'PRODUCT.NO_ALLERGENS' | translate }}
       </p>
       <div class="allergen-grid" *ngIf="allergens.length > 0">
         <div class="allergen-item" *ngFor="let allergen of allergens">
@@ -68,23 +76,23 @@
     </section>
 
     <section class="panel" *ngIf="product && !loading">
-      <h2 class="section-title">Informacion nutricional</h2>
+      <h2 class="section-title">{{ 'PRODUCT.NUTRITION' | translate }}</h2>
       <p class="section-subtitle" *ngIf="nutritionRows.length === 0">
-        No hay datos nutricionales para este producto.
+        {{ 'PRODUCT.NO_NUTRITION' | translate }}
       </p>
       <div class="nutri-table" *ngIf="nutritionRows.length > 0">
         <div class="nutri-row" *ngFor="let row of nutritionRows">
-          <span class="nutri-label">{{ row.label }}</span>
+          <span class="nutri-label">{{ row.labelKey | translate }}</span>
           <span class="nutri-value">{{ row.value }}</span>
         </div>
       </div>
-      <p class="helper" *ngIf="nutritionNote">{{ nutritionNote }}</p>
+      <p class="helper" *ngIf="nutritionNoteKey">{{ nutritionNoteKey | translate: nutritionNoteParams }}</p>
     </section>
 
     <section class="panel empty-state" *ngIf="notFound && !loading">
-      <h2 class="section-title">Producto no encontrado</h2>
-      <p class="section-subtitle">No existe coincidencia en Firestore para ese codigo.</p>
-      <ion-button expand="block" routerLink="/tabs/scan">Volver al escaner</ion-button>
+      <h2 class="section-title">{{ 'PRODUCT.NOT_FOUND' | translate }}</h2>
+      <p class="section-subtitle">{{ 'PRODUCT.NOT_FOUND_SUB' | translate }}</p>
+      <ion-button expand="block" routerLink="/tabs/scan">{{ 'PRODUCT.BACK_TO_SCAN' | translate }}</ion-button>
     </section>
   </div>
 </ion-content>

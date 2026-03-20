@@ -1,7 +1,13 @@
 <ion-header translucent="true">
   <ion-toolbar class="app-toolbar">
-    <ion-title>Mis compras</ion-title>
-    <ion-button class="cart-button" slot="end" fill="clear" routerLink="/tabs/cart" aria-label="Cesta">
+    <ion-title>{{ 'HISTORY.TITLE' | translate }}</ion-title>
+    <ion-button
+      class="cart-button"
+      slot="end"
+      fill="clear"
+      routerLink="/tabs/cart"
+      [attr.aria-label]="'COMMON.CART' | translate"
+    >
       <ion-icon slot="icon-only" name="cart-outline"></ion-icon>
       <span class="cart-badge" *ngIf="cart.getUnitsCount() > 0">{{ cart.getUnitsCount() }}</span>
     </ion-button>
@@ -9,7 +15,7 @@
       slot="end"
       fill="clear"
       [routerLink]="auth.uid || auth.isGuestSession ? '/tabs/profile' : '/login'"
-      aria-label="Usuario"
+      [attr.aria-label]="'COMMON.USER' | translate"
     >
       <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
     </ion-button>
@@ -19,25 +25,29 @@
 <ion-content>
   <div class="page-shell">
     <section class="hero-card">
-      <p class="badge-soft">Historial</p>
-      <h1 class="hero-title">Tickets de tus compras</h1>
-      <p class="hero-subtitle">Origen: {{ sourceLabel }}</p>
+      <p class="badge-soft">{{ 'HISTORY.BADGE' | translate }}</p>
+      <h1 class="hero-title">{{ 'HISTORY.HERO_TITLE' | translate }}</h1>
+      <p class="hero-subtitle">{{ 'HISTORY.HERO_SUBTITLE' | translate:{ source: (sourceKey | translate) } }}</p>
     </section>
 
     <section class="panel feedback" *ngIf="loading">
-      <p class="section-subtitle">Cargando tickets...</p>
+      <p class="section-subtitle">{{ 'HISTORY.LOADING' | translate }}</p>
     </section>
 
     <section class="panel feedback" *ngIf="error">
       <p class="error-text">{{ error }}</p>
-      <ion-button expand="block" fill="outline" routerLink="/tabs/home">Volver a inicio</ion-button>
+      <ion-button expand="block" fill="outline" routerLink="/tabs/home">
+        {{ 'COMMON.BACK_TO_HOME' | translate }}
+      </ion-button>
     </section>
 
     <section class="panel empty-state" *ngIf="!loading && !error && tickets.length === 0">
-      <h2 class="section-title">Aun no hay compras</h2>
-      <p class="section-subtitle">Completa una compra para ver el historial aqui.</p>
-      <ion-button expand="block" routerLink="/tabs/scan">Ir a escanear</ion-button>
-      <ion-button *ngIf="!auth.uid" expand="block" fill="outline" routerLink="/login">Iniciar sesion</ion-button>
+      <h2 class="section-title">{{ 'HISTORY.EMPTY_TITLE' | translate }}</h2>
+      <p class="section-subtitle">{{ 'HISTORY.EMPTY_SUBTITLE' | translate }}</p>
+      <ion-button expand="block" routerLink="/tabs/scan">{{ 'HISTORY.CTA_SCAN' | translate }}</ion-button>
+      <ion-button *ngIf="!auth.uid" expand="block" fill="outline" routerLink="/login">
+        {{ 'HISTORY.CTA_LOGIN' | translate }}
+      </ion-button>
     </section>
 
     <section *ngIf="!loading && !error && tickets.length > 0">
@@ -45,8 +55,8 @@
         <ion-item *ngFor="let t of tickets" [routerLink]="['/tabs/ticket', t.id]">
           <ion-label>
             <h2>{{ formatDate(t.createdAt) }}</h2>
-            <p class="muted">Total: {{ t.total }} €</p>
-            <p class="muted">ID: {{ t.id }}</p>
+            <p class="muted">{{ 'HISTORY.ITEM_TOTAL' | translate:{ total: t.total } }}</p>
+            <p class="muted">{{ 'HISTORY.ITEM_ID' | translate:{ id: t.id } }}</p>
           </ion-label>
         </ion-item>
       </ion-list>
