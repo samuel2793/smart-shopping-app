@@ -54,6 +54,30 @@
       </div>
     </section>
 
+    <section class="panel" *ngIf="product && !loading">
+      <h2 class="section-title">Alergenos</h2>
+      <p class="section-subtitle" *ngIf="allergens.length === 0">
+        No hay datos de alergenos para este producto.
+      </p>
+      <div class="chip-row" *ngIf="allergens.length > 0">
+        <span class="chip" *ngFor="let allergen of allergens">{{ allergen }}</span>
+      </div>
+    </section>
+
+    <section class="panel" *ngIf="product && !loading">
+      <h2 class="section-title">Informacion nutricional</h2>
+      <p class="section-subtitle" *ngIf="nutritionRows.length === 0">
+        No hay datos nutricionales para este producto.
+      </p>
+      <div class="nutri-table" *ngIf="nutritionRows.length > 0">
+        <div class="nutri-row" *ngFor="let row of nutritionRows">
+          <span class="nutri-label">{{ row.label }}</span>
+          <span class="nutri-value">{{ row.value }}</span>
+        </div>
+      </div>
+      <p class="helper" *ngIf="nutritionNote">{{ nutritionNote }}</p>
+    </section>
+
     <section class="panel empty-state" *ngIf="notFound && !loading">
       <h2 class="section-title">Producto no encontrado</h2>
       <p class="section-subtitle">No existe coincidencia en Firestore para ese codigo.</p>

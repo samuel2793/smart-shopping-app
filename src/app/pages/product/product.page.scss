@@ -17,3 +17,45 @@
   color: #0f8d53;
   font-weight: 700;
 }
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.chip {
+  background: rgba(15, 76, 143, 0.08);
+  color: #0f2f5e;
+  border: 1px solid rgba(15, 76, 143, 0.2);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.nutri-table {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.nutri-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.nutri-label {
+  color: #1f2f4a;
+  font-weight: 600;
+}
+
+.nutri-value {
+  color: #0f4c8f;
+  font-weight: 700;
+}
