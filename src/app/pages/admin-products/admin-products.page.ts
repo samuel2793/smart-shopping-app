@@ -13,6 +13,12 @@ import {
   IonIcon,
   IonButtons,
   IonBackButton,
+  IonSearchbar,
+  IonSelect,
+  IonSelectOption,
+  IonBadge,
+  IonChip,
+  IonModal,
 } from '@ionic/angular/standalone';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -46,6 +52,12 @@ import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-
     IonIcon,
     IonButtons,
     IonBackButton,
+    IonSearchbar,
+    IonSelect,
+    IonSelectOption,
+    IonBadge,
+    IonChip,
+    IonModal,
     RouterLink,
     TranslateModule,
   ],
@@ -61,6 +73,14 @@ export class AdminProductsPage {
   price: number | null = null;
   category = '';
   imageUrl = '';
+
+  filterText = '';
+  categoryFilter = 'all';
+  minPrice: number | null = null;
+  maxPrice: number | null = null;
+  sortBy: 'name' | 'price' | 'category' | 'recent' = 'recent';
+  isCreateOpen = false;
+  isFilterOpen = false;
 
   constructor(
     private admin: AdminProductService,
@@ -86,11 +106,98 @@ export class AdminProductsPage {
     }
   }
 
+  get categories(): string[] {
+    const set = new Set(
+      this.products
+        .map(p => (p.category || '').trim())
+        .filter(value => value.length > 0),
+    );
+    return Array.from(set).sort((a, b) => a.localeCompare(b));
+  }
+
+  get totalProducts(): number {
+    return this.products.length;
+  }
+
+  get categoryCount(): number {
+    return this.categories.length;
+  }
+
+  get avgPrice(): string {
+    if (!this.products.length) return '0.00';
+    const sum = this.products.reduce((acc, p) => acc + Number(p.price || 0), 0);
+    return (sum / this.products.length).toFixed(2);
+  }
+
+  get filteredProducts(): (Product & { id: string })[] {
+    const query = this.filterText.trim().toLowerCase();
+    const min = this.minPrice != null ? Number(this.minPrice) : null;
+    const max = this.maxPrice != null ? Number(this.maxPrice) : null;
+
+    let list = this.products.filter(p => {
+      if (query) {
+        const haystack = `${p.name} ${p.barcode} ${p.category || ''}`.toLowerCase();
+        if (!haystack.includes(query)) return false;
+      }
+      if (this.categoryFilter !== 'all' && (p.category || '') !== this.categoryFilter) {
+        return false;
+      }
+      const price = Number(p.price || 0);
+      if (min != null && price < min) return false;
+      if (max != null && price > max) return false;
+      return true;
+    });
+
+    switch (this.sortBy) {
+      case 'name':
+        list = list.sort((a, b) => a.name.localeCompare(b.name));
+        break;
+      case 'price':
+        list = list.sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
+        break;
+      case 'category':
+        list = list.sort((a, b) => (a.category || '').localeCompare(b.category || ''));
+        break;
+      default:
+        list = list.sort((a, b) => (b.id || '').localeCompare(a.id || ''));
+    }
+
+    return list;
+  }
+
+  resetFilters(): void {
+    this.filterText = '';
+    this.categoryFilter = 'all';
+    this.minPrice = null;
+    this.maxPrice = null;
+    this.sortBy = 'recent';
+  }
+
+  openCreate(): void {
+    this.isCreateOpen = true;
+  }
+
+  closeCreate(): void {
+    this.isCreateOpen = false;
+  }
+
+  openFilters(): void {
+    this.isFilterOpen = true;
+  }
+
+  closeFilters(): void {
+    this.isFilterOpen = false;
+  }
+
+  trackById(_: number, item: Product & { id: string }) {
+    return item.id;
+  }
+
   async create() {
     this.error = '';
     if (!this.barcode.trim() || !this.name.trim() || this.price === null) {
       this.error = this.translate.instant('ADMIN.ERROR_REQUIRED');
-      return;
+      return false;
     }
 
     const product: Product = {
@@ -109,8 +216,11 @@ export class AdminProductsPage {
       this.category = '';
       this.imageUrl = '';
       await this.reload();
+      this.isCreateOpen = false;
+      return true;
     } catch (e: any) {
       this.error = e?.message ?? this.translate.instant('ADMIN.ERROR_CREATE');
+      return false;
     }
   }
 
