@@ -226,6 +226,13 @@
     "ERROR_CREATE": "Error creating product",
     "ERROR_DELETE": "Error deleting product"
   },
+  "ADMIN_PANEL": {
+    "TITLE": "Administration",
+    "BADGE": "Admin panel",
+    "HERO_TITLE": "Central control",
+    "HERO_SUBTITLE": "Manage advanced functions and catalog.",
+    "TOOLS_TITLE": "Tools"
+  },
   "TICKET": {
     "TITLE": "QR Receipt",
     "BADGE": "Purchase completed",

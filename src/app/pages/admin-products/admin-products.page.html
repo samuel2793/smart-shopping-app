@@ -2,24 +2,9 @@
   <ion-toolbar class="app-toolbar">
     <ion-title>{{ 'ADMIN.TITLE' | translate }}</ion-title>
     <app-admin-indicator slot="end"></app-admin-indicator>
-    <ion-button
-      class="cart-button"
-      slot="end"
-      fill="clear"
-      routerLink="/tabs/cart"
-      [attr.aria-label]="'COMMON.CART' | translate"
-    >
-      <ion-icon slot="icon-only" name="cart-outline"></ion-icon>
-      <span class="cart-badge" *ngIf="cart.getUnitsCount() > 0">{{ cart.getUnitsCount() }}</span>
-    </ion-button>
-    <ion-button
-      slot="end"
-      fill="clear"
-      [routerLink]="auth.uid || auth.isGuestSession ? '/tabs/profile' : '/login'"
-      [attr.aria-label]="'COMMON.USER' | translate"
-    >
-      <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
-    </ion-button>
+    <ion-buttons slot="end">
+      <ion-back-button defaultHref="/admin"></ion-back-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 

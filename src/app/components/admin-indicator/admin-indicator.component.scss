@@ -4,35 +4,21 @@
 }
 
 .admin-indicator {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 0.64rem;
-  letter-spacing: 0.12em;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: #1e3f78;
-  background: linear-gradient(120deg, rgba(30, 63, 120, 0.12), rgba(34, 163, 255, 0.16));
-  border: 1px solid rgba(30, 63, 120, 0.28);
-  box-shadow: 0 6px 12px rgba(30, 63, 120, 0.12);
-  backdrop-filter: blur(6px);
-}
-
-.admin-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: #0ea5e9;
-  box-shadow: 0 0 8px rgba(14, 165, 233, 0.5);
+  --color: #ea580c;
+  --padding-start: 6px;
+  --padding-end: 6px;
 }
 
 :host-context(body.dark) .admin-indicator {
-  color: #dbeafe;
-  background: linear-gradient(120deg, rgba(15, 23, 42, 0.65), rgba(30, 64, 175, 0.35));
-  border-color: rgba(148, 163, 184, 0.35);
-  box-shadow: 0 8px 16px rgba(15, 23, 42, 0.4);
+  --color: #fb923c;
+}
+
+.admin-indicator ion-icon {
+  color: var(--color);
+}
+
+:host-context(body.dark) .admin-indicator::part(native) {
+  border: 0;
 }
 
 :host-context(body.dark) .admin-dot {

@@ -226,6 +226,13 @@
     "ERROR_CREATE": "Error creando producto",
     "ERROR_DELETE": "Error eliminando producto"
   },
+  "ADMIN_PANEL": {
+    "TITLE": "Administración",
+    "BADGE": "Panel admin",
+    "HERO_TITLE": "Control central",
+    "HERO_SUBTITLE": "Gestiona funciones avanzadas y catálogo.",
+    "TOOLS_TITLE": "Herramientas"
+  },
   "TICKET": {
     "TITLE": "Ticket QR",
     "BADGE": "Compra completada",

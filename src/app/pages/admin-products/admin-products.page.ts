@@ -11,6 +11,8 @@ import {
   IonInput,
   IonButton,
   IonIcon,
+  IonButtons,
+  IonBackButton,
 } from '@ionic/angular/standalone';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -42,6 +44,8 @@ import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-
     IonInput,
     IonButton,
     IonIcon,
+    IonButtons,
+    IonBackButton,
     RouterLink,
     TranslateModule,
   ],

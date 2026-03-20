@@ -52,7 +52,6 @@ import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-
 export class ProfilePage {
   user: User | null = null;
   authReady = false;
-  isAdmin = false;
   isDark = false;
   languageSheetOptions = {
     cssClass: 'language-sheet',
@@ -72,7 +71,6 @@ export class ProfilePage {
       .subscribe(async user => {
         this.user = user;
         this.authReady = true;
-        this.isAdmin = await this.auth.isAdmin();
       });
 
     this.theme.isDark$

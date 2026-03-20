@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { IonButton, IonIcon } from '@ionic/angular/standalone';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AuthService } from '../../services/auth.service';
 
@@ -8,7 +10,7 @@ import { AuthService } from '../../services/auth.service';
   standalone: true,
   templateUrl: './admin-indicator.component.html',
   styleUrls: ['./admin-indicator.component.scss'],
-  imports: [CommonModule],
+  imports: [CommonModule, IonButton, IonIcon, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AdminIndicatorComponent {

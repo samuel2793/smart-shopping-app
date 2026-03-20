@@ -1,0 +1,32 @@
+<ion-header translucent="true">
+  <ion-toolbar class="app-toolbar">
+    <ion-title>{{ 'ADMIN_PANEL.TITLE' | translate }}</ion-title>
+    <app-admin-indicator slot="end"></app-admin-indicator>
+    <ion-buttons slot="end">
+      <ion-back-button defaultHref="/tabs/home"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="page-shell">
+    <section class="hero-card">
+      <p class="badge-soft">{{ 'ADMIN_PANEL.BADGE' | translate }}</p>
+      <h1 class="hero-title">{{ 'ADMIN_PANEL.HERO_TITLE' | translate }}</h1>
+      <p class="hero-subtitle">{{ 'ADMIN_PANEL.HERO_SUBTITLE' | translate }}</p>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">{{ 'ADMIN_PANEL.TOOLS_TITLE' | translate }}</h2>
+      <ion-list lines="none" class="app-list">
+        <ion-item button detail="true" routerLink="/admin/products">
+          <ion-icon name="settings-outline" slot="start"></ion-icon>
+          <ion-label>
+            <h3>{{ 'PROFILE.ADMIN_TITLE' | translate }}</h3>
+            <p class="muted">{{ 'PROFILE.ADMIN_SUB' | translate }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </section>
+  </div>
+</ion-content>

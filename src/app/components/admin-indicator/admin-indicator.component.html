@@ -1,4 +1,9 @@
-<span *ngIf="isAdmin" class="admin-indicator" aria-label="Administrador">
-  <span class="admin-dot" aria-hidden="true"></span>
-  Admin
-</span>
+<ion-button
+  *ngIf="isAdmin"
+  class="admin-indicator"
+  fill="clear"
+  routerLink="/admin"
+  aria-label="Panel de administración"
+>
+  <ion-icon slot="icon-only" src="assets/icons/shield-checkmark-outline.svg"></ion-icon>
+</ion-button>

@@ -43,6 +43,17 @@ ion-header ion-toolbar.app-toolbar > ion-button[slot='end'] {
   --color: #1e3f78;
 }
 
+ion-header ion-toolbar.app-toolbar > ion-button.admin-indicator[slot='end'] {
+  --color: #ea580c;
+  --padding-start: 6px;
+  --padding-end: 6px;
+}
+
+body.dark ion-header ion-toolbar.app-toolbar > ion-button.admin-indicator[slot='end'] {
+  --color: #fb923c;
+}
+
+
 ion-button.cart-button {
   position: relative;
 }

@@ -30,6 +30,11 @@ export const routes: Routes = [
 
   // admin (si lo tienes):
   {
+    path: 'admin',
+    loadComponent: () => import('./pages/admin/admin.page').then(m => m.AdminPage),
+    canActivate: [adminGuard],
+  },
+  {
     path: 'admin/products',
     loadComponent: () => import('./pages/admin-products/admin-products.page').then(m => m.AdminProductsPage),
     canActivate: [adminGuard],
