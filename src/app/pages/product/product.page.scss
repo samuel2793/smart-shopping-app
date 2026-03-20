@@ -18,21 +18,36 @@
   font-weight: 700;
 }
 
-.chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
+.allergen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
 }
 
-.chip {
-  background: rgba(15, 76, 143, 0.08);
-  color: #0f2f5e;
-  border: 1px solid rgba(15, 76, 143, 0.2);
-  padding: 6px 10px;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 600;
+.allergen-item {
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  border-radius: 16px;
+  background: rgba(15, 76, 143, 0.06);
+  border: 1px solid rgba(15, 76, 143, 0.18);
+}
+
+.allergen-icon {
+  width: 44px;
+  height: 44px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
 }
 
 .nutri-table {

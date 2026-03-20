@@ -59,8 +59,11 @@
       <p class="section-subtitle" *ngIf="allergens.length === 0">
         No hay datos de alergenos para este producto.
       </p>
-      <div class="chip-row" *ngIf="allergens.length > 0">
-        <span class="chip" *ngFor="let allergen of allergens">{{ allergen }}</span>
+      <div class="allergen-grid" *ngIf="allergens.length > 0">
+        <div class="allergen-item" *ngFor="let allergen of allergens">
+          <img [src]="allergen.icon" [alt]="allergen.label" class="allergen-icon" />
+          <span class="sr-only">{{ allergen.label }}</span>
+        </div>
       </div>
     </section>
 

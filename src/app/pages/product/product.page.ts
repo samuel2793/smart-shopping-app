@@ -34,7 +34,7 @@ export class ProductPage {
   loading = false;
   notFound = false;
   added = false;
-  allergens: string[] = [];
+  allergens: Array<{ label: string; icon: string }> = [];
   nutritionRows: Array<{ label: string; value: string }> = [];
   nutritionNote = '';
 
@@ -87,7 +87,8 @@ export class ProductPage {
     if (!product?.openFoodFacts) return;
 
     const off = product.openFoodFacts as Record<string, unknown>;
-    this.allergens = this.extractAllergens(off);
+    const labels = this.extractAllergens(off);
+    this.allergens = this.mapAllergenIcons(labels);
     const nutrition = this.extractNutrition(off);
     this.nutritionRows = nutrition.rows;
     this.nutritionNote = nutrition.note;
@@ -115,6 +116,66 @@ export class ProductPage {
       .map((item) => this.normalizeTag(item))
       .filter(Boolean);
     return this.unique(listFromTags);
+  }
+
+  private mapAllergenIcons(labels: string[]): Array<{ label: string; icon: string }> {
+    const mapped: Array<{ label: string; icon: string }> = [];
+    for (const label of labels) {
+      const key = label.toLowerCase();
+      const icon = this.matchAllergenIcon(key);
+      if (!icon) continue;
+      mapped.push({ label, icon });
+    }
+    return mapped;
+  }
+
+  private matchAllergenIcon(key: string): string | null {
+    const contains = (needle: string) => key.includes(needle);
+
+    if (contains('gluten') || contains('wheat') || contains('trigo') || contains('rye') || contains('centeno') || contains('barley') || contains('cebada') || contains('oat') || contains('avena') || contains('spelt') || contains('kamut')) {
+      return 'assets/allergens/circle-gluten.svg';
+    }
+    if (contains('milk') || contains('leche') || contains('lactose') || contains('lactosa')) {
+      return 'assets/allergens/circle-milk.svg';
+    }
+    if (contains('egg') || contains('huevo')) {
+      return 'assets/allergens/circle-eggs.svg';
+    }
+    if (contains('fish') || contains('pescado')) {
+      return 'assets/allergens/circle-fish.svg';
+    }
+    if (contains('crustacean') || contains('crustaceo') || contains('crustaceos')) {
+      return 'assets/allergens/circle-crustaceans.svg';
+    }
+    if (contains('mollusc') || contains('molusco') || contains('moluscos')) {
+      return 'assets/allergens/circle-molluscs.svg';
+    }
+    if (contains('mustard') || contains('mostaza')) {
+      return 'assets/allergens/circle-mustard.svg';
+    }
+    if (contains('celery') || contains('apio')) {
+      return 'assets/allergens/circle-celery.svg';
+    }
+    if (contains('sesame') || contains('sesamo') || contains('ajonjoli')) {
+      return 'assets/allergens/circle-sesame.svg';
+    }
+    if (contains('peanut') || contains('cacahuete') || contains('cacahuetes') || contains('mani')) {
+      return 'assets/allergens/circle-peanuts.svg';
+    }
+    if (contains('nut') || contains('nuts') || contains('frutos secos') || contains('nueces') || contains('almendra') || contains('avellana') || contains('pistacho') || contains('anacardo')) {
+      return 'assets/allergens/circle-nuts.svg';
+    }
+    if (contains('soya') || contains('soy') || contains('soja')) {
+      return 'assets/allergens/circle-soya.svg';
+    }
+    if (contains('lupin') || contains('altramuz') || contains('altramuces')) {
+      return 'assets/allergens/circle-lupin.svg';
+    }
+    if (contains('sulphite') || contains('sulfite') || contains('sulphur') || contains('sulfur') || contains('dioxido de azufre')) {
+      return 'assets/allergens/circle-so2.svg';
+    }
+
+    return null;
   }
 
   private extractNutrition(off: Record<string, unknown>): {
