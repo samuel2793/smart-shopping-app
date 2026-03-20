@@ -15,12 +15,15 @@ import { AuthService } from '../../services/auth.service';
 import { CartService } from '../../services/cart.service';
 import { TranslateModule } from '@ngx-translate/core';
 
+import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-indicator.component';
+
 @Component({
   selector: 'app-home',
   templateUrl: './home.page.html',
   styleUrls: ['./home.page.scss'],
   standalone: true,
   imports: [
+    AdminIndicatorComponent,
     IonIcon,
     IonButton,
     IonContent,

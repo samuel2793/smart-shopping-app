@@ -19,12 +19,15 @@ import { TicketRepository } from '../../services/ticket.repository';
 import { AuthService } from '../../services/auth.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
+import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-indicator.component';
+
 @Component({
   selector: 'app-checkout',
   standalone: true,
   templateUrl: './checkout.page.html',
   styleUrls: ['./checkout.page.scss'],
   imports: [
+    AdminIndicatorComponent,
     CommonModule,
     IonContent,
     IonHeader,

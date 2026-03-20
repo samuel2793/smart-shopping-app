@@ -23,12 +23,15 @@ import { ThemeService } from '../../services/theme.service';
 import { LanguageService } from '../../services/language.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
+import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-indicator.component';
+
 @Component({
   selector: 'app-profile',
   standalone: true,
   templateUrl: './profile.page.html',
   styleUrls: ['./profile.page.scss'],
   imports: [
+    AdminIndicatorComponent,
     CommonModule,
     IonContent,
     IonHeader,

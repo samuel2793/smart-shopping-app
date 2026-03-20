@@ -21,12 +21,15 @@ import { TranslateModule } from '@ngx-translate/core';
 // @ts-ignore: no type declarations for 'qrcode'
 import QRCode from 'qrcode';
 
+import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-indicator.component';
+
 @Component({
   selector: 'app-ticket',
   standalone: true,
   templateUrl: './ticket.page.html',
   styleUrls: ['./ticket.page.scss'],
   imports: [
+    AdminIndicatorComponent,
     CommonModule,
     IonContent,
     IonHeader,

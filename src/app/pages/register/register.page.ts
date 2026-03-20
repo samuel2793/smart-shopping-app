@@ -10,12 +10,15 @@ import { AuthService } from '../../services/auth.service';
 import { CartService } from '../../services/cart.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
+import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-indicator.component';
+
 @Component({
   selector: 'app-register',
   standalone: true,
   templateUrl: './register.page.html',
   styleUrls: ['./register.page.scss'],
   imports: [
+    AdminIndicatorComponent,
     CommonModule, FormsModule,
     IonContent, IonHeader, IonTitle, IonToolbar,
     IonItem, IonLabel, IonInput, IonButton, IonIcon, IonButtons, IonBackButton,

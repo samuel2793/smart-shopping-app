@@ -21,12 +21,15 @@ import { AuthService } from '../../services/auth.service';
 import { CartService } from '../../services/cart.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
+import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-indicator.component';
+
 @Component({
   selector: 'app-admin-products',
   standalone: true,
   templateUrl: './admin-products.page.html',
   styleUrls: ['./admin-products.page.scss'],
   imports: [
+    AdminIndicatorComponent,
     CommonModule,
     FormsModule,
     IonContent,

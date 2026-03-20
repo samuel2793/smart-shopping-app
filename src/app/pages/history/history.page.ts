@@ -20,12 +20,15 @@ import { CartService } from '../../services/cart.service';
 import { LanguageService } from '../../services/language.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
+import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-indicator.component';
+
 @Component({
   selector: 'app-history',
   standalone: true,
   templateUrl: './history.page.html',
   styleUrls: ['./history.page.scss'],
   imports: [
+    AdminIndicatorComponent,
     CommonModule,
     IonContent,
     IonHeader,

@@ -22,12 +22,15 @@ import { CartService } from '../../services/cart.service';
 import { LanguageService } from '../../services/language.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
+import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-indicator.component';
+
 @Component({
   selector: 'app-ticket-detail',
   standalone: true,
   templateUrl: './ticket-detail.page.html',
   styleUrls: ['./ticket-detail.page.scss'],
   imports: [
+    AdminIndicatorComponent,
     CommonModule,
     IonContent,
     IonHeader,

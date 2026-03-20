@@ -22,12 +22,15 @@ import { ProductService } from '../../services/product.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
+import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-indicator.component';
+
 @Component({
   selector: 'app-cart',
   templateUrl: './cart.page.html',
   styleUrls: ['./cart.page.scss'],
   standalone: true,
   imports: [
+    AdminIndicatorComponent,
     IonLabel,
     IonFooter,
     IonButtons,

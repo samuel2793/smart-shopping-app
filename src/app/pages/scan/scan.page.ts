@@ -20,12 +20,15 @@ import {
 import { CartService } from '../../services/cart.service';
 import { AuthService } from '../../services/auth.service';
 
+import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-indicator.component';
+
 @Component({
   selector: 'app-scan',
   standalone: true,
   templateUrl: './scan.page.html',
   styleUrls: ['./scan.page.scss'],
   imports: [
+    AdminIndicatorComponent,
     IonIcon,
     CommonModule,
     IonContent,
