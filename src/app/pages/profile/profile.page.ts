@@ -13,6 +13,7 @@ import {
   IonToggle,
   IonSelect,
   IonSelectOption,
+  IonChip,
 } from '@ionic/angular/standalone';
 import { Router, RouterLink } from '@angular/router';
 import { User } from '@angular/fire/auth';
@@ -22,6 +23,8 @@ import { CartService } from '../../services/cart.service';
 import { ThemeService } from '../../services/theme.service';
 import { LanguageService } from '../../services/language.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { AllergenService, AllergenOption } from '../../services/allergen.service';
+import { TextSizeService, TextSize } from '../../services/text-size.service';
 
 import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-indicator.component';
 
@@ -45,6 +48,7 @@ import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-
     IonToggle,
     IonSelect,
     IonSelectOption,
+    IonChip,
     RouterLink,
     TranslateModule,
   ],
@@ -53,9 +57,23 @@ export class ProfilePage {
   user: User | null = null;
   authReady = false;
   isDark = false;
+  allergenOptions: AllergenOption[] = [];
   languageSheetOptions = {
-    cssClass: 'language-sheet',
+    cssClass: 'text-size-sheet',
   };
+  textSizeSheetOptions = {
+    cssClass: 'text-size-sheet',
+  };
+  textSize = 'm';
+  readonly textSizeOptions: Array<{ value: TextSize; labelKey: string }> = [
+    { value: 'xs', labelKey: 'TEXT_SIZE.XS' },
+    { value: 's', labelKey: 'TEXT_SIZE.S' },
+    { value: 'm', labelKey: 'TEXT_SIZE.M' },
+    { value: 'l', labelKey: 'TEXT_SIZE.L' },
+    { value: 'xl', labelKey: 'TEXT_SIZE.XL' },
+    { value: 'xxl', labelKey: 'TEXT_SIZE.XXL' },
+    { value: 'xxxl', labelKey: 'TEXT_SIZE.XXXL' },
+  ];
   private destroyRef = inject(DestroyRef);
 
   constructor(
@@ -65,6 +83,8 @@ export class ProfilePage {
     private theme: ThemeService,
     public language: LanguageService,
     private translate: TranslateService,
+    public allergens: AllergenService,
+    public textSizeService: TextSizeService,
   ) {
     this.auth.user$
       .pipe(takeUntilDestroyed(this.destroyRef))
@@ -78,6 +98,9 @@ export class ProfilePage {
       .subscribe(isDark => {
         this.isDark = isDark;
       });
+
+    this.allergenOptions = this.allergens.options;
+    this.textSize = this.textSizeService.current;
   }
 
   get hasSession(): boolean {
@@ -126,5 +149,20 @@ export class ProfilePage {
     const value = String(event.detail?.value || '').trim();
     if (!value) return;
     this.language.setLanguage(value);
+  }
+
+  onTextSizeChange(event: CustomEvent): void {
+    const value = String(event.detail?.value || '').trim() as TextSize;
+    if (!value) return;
+    this.textSize = value;
+    this.textSizeService.setSize(value);
+  }
+
+  toggleAllergen(id: AllergenOption['id']): void {
+    this.allergens.toggle(id);
+  }
+
+  isAllergenSelected(id: AllergenOption['id']): boolean {
+    return this.allergens.has(id);
   }
 }

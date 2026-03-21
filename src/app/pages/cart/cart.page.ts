@@ -21,6 +21,7 @@ import { AuthService } from '../../services/auth.service';
 import { ProductService } from '../../services/product.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { AllergenId, AllergenService } from '../../services/allergen.service';
 
 import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-indicator.component';
 
@@ -54,6 +55,7 @@ export class CartPage {
   confirmVisible = false;
   confirmMessageKey = '';
   confirmButtons: Array<{ text: string; role: string; handler: () => void }> = [];
+  selectedAllergens: AllergenId[] = [];
   private pendingBarcode: string | null = null;
   private destroyRef = inject(DestroyRef);
 
@@ -63,10 +65,17 @@ export class CartPage {
     private products: ProductService,
     private navCtrl: NavController,
     private translate: TranslateService,
+    private allergens: AllergenService,
   ) {
     this.translate.onLangChange
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(() => this.refreshConfirmButtons());
+
+    this.allergens.selected$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((ids) => {
+        this.selectedAllergens = ids;
+      });
   }
 
   async ionViewWillEnter(): Promise<void> {
@@ -159,14 +168,36 @@ export class CartPage {
 
     for (const item of pending) {
       const product = await this.products.getByBarcode(item.barcode);
-      if (product?.imageUrl || product?.category) {
+      if (product?.imageUrl || product?.category || product?.openFoodFacts) {
+        const allergens = this.allergens.extractAllergenIdsFromOpenFoodFacts(product?.openFoodFacts);
         this.cart.updateItemMeta(item.barcode, {
           imageUrl: product?.imageUrl,
           category: product?.category,
+          allergens,
         });
       }
     }
 
     this.refresh();
+  }
+
+  isDangerous(item: CartItem): boolean {
+    if (!item.allergens?.length || !this.selectedAllergens.length) return false;
+    return item.allergens.some((id) => this.selectedAllergens.includes(id));
+  }
+
+  getDangerIcon(item: CartItem): string | null {
+    if (!item.allergens?.length || !this.selectedAllergens.length) return null;
+    const hits = item.allergens.filter((id) => this.selectedAllergens.includes(id));
+    if (hits.length === 0) return null;
+    const mapped = this.allergens.mapIds(hits);
+    return mapped.length > 0 ? mapped[0].icon : null;
+  }
+
+  getDangerIcons(item: CartItem): string[] {
+    if (!item.allergens?.length || !this.selectedAllergens.length) return [];
+    const hits = item.allergens.filter((id) => this.selectedAllergens.includes(id));
+    if (hits.length === 0) return [];
+    return this.allergens.mapIds(hits).map((item) => item.icon);
   }
 }

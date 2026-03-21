@@ -23,6 +23,7 @@ body,
 ion-app,
 ion-content {
   font-family: 'Avenir Next', 'Montserrat', 'Trebuchet MS', sans-serif;
+  font-size: calc(16px * var(--text-scale, 1));
 }
 
 ion-content {
@@ -41,6 +42,24 @@ ion-header ion-toolbar.app-toolbar > ion-button[slot='end'] {
   --padding-start: 6px;
   --padding-end: 6px;
   --color: #1e3f78;
+}
+
+body.dark .text-size-sheet .action-sheet-title,
+body.dark .text-size-sheet .action-sheet-sub-title,
+body.dark .text-size-sheet .action-sheet-button {
+  color: #e6ecf7;
+}
+
+body.dark .text-size-sheet .action-sheet-group {
+  background: #0f172a;
+}
+
+body.dark .text-size-sheet .action-sheet-button.action-sheet-cancel {
+  color: #fca5a5;
+}
+
+.text-size-sheet .action-sheet-button.action-sheet-cancel {
+  color: #dc2626;
 }
 
 ion-header ion-toolbar.app-toolbar > ion-button.admin-indicator[slot='end'] {

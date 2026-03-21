@@ -8,11 +8,13 @@ import {
   IonToolbar,
   IonButton,
   IonIcon,
+  IonAlert,
 } from '@ionic/angular/standalone';
 import { Product, ProductService } from '../../services/product.service';
 import { CartService } from '../../services/cart.service';
 import { AuthService } from '../../services/auth.service';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { AllergenService } from '../../services/allergen.service';
 
 import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-indicator.component';
 
@@ -31,6 +33,7 @@ import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-
     IonTitle,
     IonToolbar,
     IonButton,
+    IonAlert,
     TranslateModule,
   ],
 })
@@ -43,12 +46,16 @@ export class ProductPage {
   nutritionRows: Array<{ labelKey: string; value: string }> = [];
   nutritionNoteKey = '';
   nutritionNoteParams: Record<string, string> = {};
+  allergenAlertOpen = false;
+  allergenAlertMessage = '';
 
   constructor(
     private route: ActivatedRoute,
     private productService: ProductService,
     public cart: CartService,
     public auth: AuthService,
+    private allergensService: AllergenService,
+    private translate: TranslateService,
   ) {
     this.route.queryParams.subscribe((params) => {
       const code = String(params['code'] || '').trim();
@@ -64,6 +71,8 @@ export class ProductPage {
     this.nutritionRows = [];
     this.nutritionNoteKey = '';
     this.nutritionNoteParams = {};
+    this.allergenAlertOpen = false;
+    this.allergenAlertMessage = '';
 
     if (!code) {
       this.notFound = true;
@@ -95,96 +104,27 @@ export class ProductPage {
     if (!product?.openFoodFacts) return;
 
     const off = product.openFoodFacts as Record<string, unknown>;
-    const labels = this.extractAllergens(off);
-    this.allergens = this.mapAllergenIcons(labels);
+    const ids = this.allergensService.extractAllergenIdsFromOpenFoodFacts(off);
+    this.allergens = this.allergensService.mapIds(ids).map((item) => ({
+      label: this.translate.instant(item.labelKey),
+      icon: item.icon,
+    }));
     const nutrition = this.extractNutrition(off);
     this.nutritionRows = nutrition.rows;
     this.nutritionNoteKey = nutrition.noteKey;
     this.nutritionNoteParams = nutrition.noteParams;
-  }
 
-  private extractAllergens(off: Record<string, unknown>): string[] {
-    const fromText = this.pickString(off, [
-      'allergens',
-      'allergens_text',
-      'allergens_imported',
-    ]);
-    const listFromText = fromText
-      ? fromText
-          .split(/[,;]+/g)
-          .map((item) => this.normalizeTag(item))
-          .filter(Boolean)
-      : [];
-
-    if (listFromText.length > 0) {
-      return this.unique(listFromText);
+    const selected = this.allergensService.getSelected();
+    const dangerous = ids.filter((id) => selected.includes(id));
+    if (dangerous.length > 0) {
+      const labels = this.allergensService
+        .mapIds(dangerous)
+        .map((item) => this.translate.instant(item.labelKey));
+      this.allergenAlertMessage = this.translate.instant('ALLERGEN.ALERT_MESSAGE', {
+        list: labels.join(', '),
+      });
+      this.allergenAlertOpen = true;
     }
-
-    const tags = this.pickStringArray(off, ['allergens_tags', 'allergens_hierarchy']);
-    const listFromTags = tags
-      .map((item) => this.normalizeTag(item))
-      .filter(Boolean);
-    return this.unique(listFromTags);
-  }
-
-  private mapAllergenIcons(labels: string[]): Array<{ label: string; icon: string }> {
-    const mapped: Array<{ label: string; icon: string }> = [];
-    for (const label of labels) {
-      const key = label.toLowerCase();
-      const icon = this.matchAllergenIcon(key);
-      if (!icon) continue;
-      mapped.push({ label, icon });
-    }
-    return mapped;
-  }
-
-  private matchAllergenIcon(key: string): string | null {
-    const contains = (needle: string) => key.includes(needle);
-
-    if (contains('gluten') || contains('wheat') || contains('trigo') || contains('rye') || contains('centeno') || contains('barley') || contains('cebada') || contains('oat') || contains('avena') || contains('spelt') || contains('kamut')) {
-      return 'assets/allergens/circle-gluten.svg';
-    }
-    if (contains('milk') || contains('leche') || contains('lactose') || contains('lactosa')) {
-      return 'assets/allergens/circle-milk.svg';
-    }
-    if (contains('egg') || contains('huevo')) {
-      return 'assets/allergens/circle-eggs.svg';
-    }
-    if (contains('fish') || contains('pescado')) {
-      return 'assets/allergens/circle-fish.svg';
-    }
-    if (contains('crustacean') || contains('crustaceo') || contains('crustaceos')) {
-      return 'assets/allergens/circle-crustaceans.svg';
-    }
-    if (contains('mollusc') || contains('molusco') || contains('moluscos')) {
-      return 'assets/allergens/circle-molluscs.svg';
-    }
-    if (contains('mustard') || contains('mostaza')) {
-      return 'assets/allergens/circle-mustard.svg';
-    }
-    if (contains('celery') || contains('apio')) {
-      return 'assets/allergens/circle-celery.svg';
-    }
-    if (contains('sesame') || contains('sesamo') || contains('ajonjoli')) {
-      return 'assets/allergens/circle-sesame.svg';
-    }
-    if (contains('peanut') || contains('cacahuete') || contains('cacahuetes') || contains('mani')) {
-      return 'assets/allergens/circle-peanuts.svg';
-    }
-    if (contains('nut') || contains('nuts') || contains('frutos secos') || contains('nueces') || contains('almendra') || contains('avellana') || contains('pistacho') || contains('anacardo')) {
-      return 'assets/allergens/circle-nuts.svg';
-    }
-    if (contains('soya') || contains('soy') || contains('soja')) {
-      return 'assets/allergens/circle-soya.svg';
-    }
-    if (contains('lupin') || contains('altramuz') || contains('altramuces')) {
-      return 'assets/allergens/circle-lupin.svg';
-    }
-    if (contains('sulphite') || contains('sulfite') || contains('sulphur') || contains('sulfur') || contains('dioxido de azufre')) {
-      return 'assets/allergens/circle-so2.svg';
-    }
-
-    return null;
   }
 
   private extractNutrition(off: Record<string, unknown>): {

@@ -256,6 +256,38 @@
     "HERO_SUBTITLE": "Gestiona funciones avanzadas y catálogo.",
     "TOOLS_TITLE": "Herramientas"
   },
+  "ALLERGEN": {
+    "TITLE": "Alergias",
+    "SUBTITLE": "Selecciona los alérgenos que quieres evitar.",
+    "ALERT_TITLE": "Advertencia de alérgenos",
+    "ALERT_MESSAGE": "Este producto contiene: {{list}}",
+    "DANGER_LABEL": "Alérgeno peligroso",
+    "GLUTEN": "Gluten",
+    "MILK": "Leche",
+    "EGGS": "Huevo",
+    "FISH": "Pescado",
+    "CRUSTACEANS": "Crustáceos",
+    "MOLLUSCS": "Moluscos",
+    "MUSTARD": "Mostaza",
+    "CELERY": "Apio",
+    "SESAME": "Sésamo",
+    "PEANUTS": "Cacahuetes",
+    "NUTS": "Frutos secos",
+    "SOYA": "Soja",
+    "LUPIN": "Altramuz",
+    "SO2": "Sulfitos"
+  },
+  "TEXT_SIZE": {
+    "TITLE": "Tamaño de texto",
+    "SUB": "Elige el tamaño que te resulte cómodo.",
+    "XS": "Muy pequeño",
+    "S": "Pequeño",
+    "M": "Normal",
+    "L": "Grande",
+    "XL": "Muy grande",
+    "XXL": "Enorme",
+    "XXXL": "Gigante"
+  },
   "TICKET": {
     "TITLE": "Ticket QR",
     "BADGE": "Compra completada",

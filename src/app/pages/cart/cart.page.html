@@ -41,14 +41,26 @@
       <ion-list lines="none" class="app-list">
         <ion-item *ngFor="let item of items; trackBy: trackByBarcode">
           <div class="cart-row">
-            <img
-              class="cart-thumb"
-              [src]="item.imageUrl || 'assets/icon/favicon.png'"
-              [attr.alt]="'CART.IMAGE_ALT' | translate"
-              (error)="onImgError($event)"
-            />
+            <div class="cart-media">
+              <img
+                class="cart-thumb"
+                [src]="item.imageUrl || 'assets/icon/favicon.png'"
+                [attr.alt]="'CART.IMAGE_ALT' | translate"
+                (error)="onImgError($event)"
+              />
+              <div class="allergen-stack" *ngIf="getDangerIcons(item).length > 0">
+                <img
+                  *ngFor="let icon of getDangerIcons(item)"
+                  class="allergen-danger"
+                  [src]="icon"
+                  [attr.alt]="'ALLERGEN.DANGER_LABEL' | translate"
+                />
+              </div>
+            </div>
             <div class="cart-main">
-              <h2 class="cart-name">{{ item.name || ('COMMON.NO_NAME' | translate) }}</h2>
+              <div class="cart-title-row">
+                <h2 class="cart-name">{{ item.name || ('COMMON.NO_NAME' | translate) }}</h2>
+              </div>
               <p class="cart-category">{{ item.category || ('COMMON.NO_CATEGORY' | translate) }}</p>
               <p class="cart-unit">{{ 'CART.UNIT_PRICE' | translate:{ price: item.price } }}</p>
             </div>

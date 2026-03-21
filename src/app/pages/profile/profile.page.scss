@@ -24,3 +24,46 @@
 :host-context(body.dark) .app-list ion-icon {
   color: #c3d0ea;
 }
+
+.allergen-select {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.allergen-select ion-chip {
+  --background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+}
+
+.allergen-select ion-chip.selected {
+  --background: rgba(220, 38, 38, 0.12);
+  border-color: rgba(220, 38, 38, 0.5);
+  box-shadow: 0 6px 14px rgba(220, 38, 38, 0.15);
+}
+
+.allergen-select img {
+  width: 20px;
+  height: 20px;
+}
+
+:host-context(body.dark) .allergen-select ion-chip {
+  --background: rgba(15, 23, 42, 0.7);
+  border-color: rgba(148, 163, 184, 0.3);
+  color: #eef2ff;
+}
+
+:host-context(body.dark) .allergen-select ion-chip.selected {
+  --background: rgba(248, 113, 113, 0.18);
+  border-color: rgba(248, 113, 113, 0.5);
+}
+
+:host-context(body.dark) .allergen-select img {
+  filter: brightness(0) invert(1);
+}

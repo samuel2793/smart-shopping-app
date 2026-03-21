@@ -97,3 +97,11 @@
     </section>
   </div>
 </ion-content>
+
+<ion-alert
+  [isOpen]="allergenAlertOpen"
+  [header]="'ALLERGEN.ALERT_TITLE' | translate"
+  [message]="allergenAlertMessage"
+  [buttons]="['OK']"
+  (didDismiss)="allergenAlertOpen = false"
+></ion-alert>

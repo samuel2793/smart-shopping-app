@@ -12,6 +12,12 @@
   position: relative;
 }
 
+.cart-media {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+}
+
 .cart-thumb {
   width: 76px;
   height: 76px;
@@ -26,11 +32,33 @@
   gap: 4px;
 }
 
+.cart-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .cart-name {
   margin: 0;
   font-size: 1rem;
   font-weight: 700;
   color: #0f1f3e;
+}
+
+.allergen-stack {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.allergen-danger {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  padding: 2px;
+  background: rgba(220, 38, 38, 0.08);
 }
 
 .cart-category {
@@ -109,6 +137,12 @@
 
 :host-context(body.dark) .cart-unit {
   color: #9fb0cc;
+}
+
+:host-context(body.dark) .allergen-danger {
+  border-color: rgba(248, 113, 113, 0.5);
+  background: rgba(248, 113, 113, 0.12);
+  filter: brightness(0) invert(1);
 }
 
 :host-context(body.dark) .cart-price {

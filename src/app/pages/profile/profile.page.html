@@ -145,7 +145,43 @@
             <ion-select-option value="en">{{ 'COMMON.ENGLISH' | translate }}</ion-select-option>
           </ion-select>
         </ion-item>
+        <ion-item>
+          <ion-icon src="assets/icons/text.svg" slot="start"></ion-icon>
+          <ion-label>
+            <h3>{{ 'TEXT_SIZE.TITLE' | translate }}</h3>
+            <p class="muted">{{ 'TEXT_SIZE.SUB' | translate }}</p>
+          </ion-label>
+          <ion-select
+            slot="end"
+            interface="action-sheet"
+            [interfaceOptions]="textSizeSheetOptions"
+            [value]="textSize"
+            (ionChange)="onTextSizeChange($event)"
+          >
+            <ion-select-option
+              *ngFor="let opt of textSizeOptions"
+              [value]="opt.value"
+            >
+              {{ opt.labelKey | translate }}
+            </ion-select-option>
+          </ion-select>
+        </ion-item>
       </ion-list>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">{{ 'ALLERGEN.TITLE' | translate }}</h2>
+      <p class="section-subtitle">{{ 'ALLERGEN.SUBTITLE' | translate }}</p>
+      <div class="allergen-select">
+        <ion-chip
+          *ngFor="let allergen of allergenOptions"
+          [class.selected]="isAllergenSelected(allergen.id)"
+          (click)="toggleAllergen(allergen.id)"
+        >
+          <img [src]="allergen.icon" [alt]="allergen.labelKey | translate" />
+          <span>{{ allergen.labelKey | translate }}</span>
+        </ion-chip>
+      </div>
     </section>
   </div>
 </ion-content>

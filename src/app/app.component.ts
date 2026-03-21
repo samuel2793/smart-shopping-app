@@ -4,6 +4,7 @@ import { NavigationStart, Router } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { ThemeService } from './services/theme.service';
 import { LanguageService } from './services/language.service';
+import { TextSizeService } from './services/text-size.service';
 
 @Component({
   selector: 'app-root',
@@ -15,9 +16,11 @@ export class AppComponent {
     private router: Router,
     private theme: ThemeService,
     private language: LanguageService,
+    private textSize: TextSizeService,
   ) {
     this.theme.init();
     this.language.init();
+    this.textSize.init();
     this.router.events
       .pipe(filter((event) => event instanceof NavigationStart))
       .subscribe(() => {

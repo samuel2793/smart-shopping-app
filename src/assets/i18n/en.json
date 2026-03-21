@@ -256,6 +256,38 @@
     "HERO_SUBTITLE": "Manage advanced functions and catalog.",
     "TOOLS_TITLE": "Tools"
   },
+  "ALLERGEN": {
+    "TITLE": "Allergies",
+    "SUBTITLE": "Select allergens you want to avoid.",
+    "ALERT_TITLE": "Allergen warning",
+    "ALERT_MESSAGE": "This product contains: {{list}}",
+    "DANGER_LABEL": "Dangerous allergen",
+    "GLUTEN": "Gluten",
+    "MILK": "Milk",
+    "EGGS": "Eggs",
+    "FISH": "Fish",
+    "CRUSTACEANS": "Crustaceans",
+    "MOLLUSCS": "Molluscs",
+    "MUSTARD": "Mustard",
+    "CELERY": "Celery",
+    "SESAME": "Sesame",
+    "PEANUTS": "Peanuts",
+    "NUTS": "Tree nuts",
+    "SOYA": "Soya",
+    "LUPIN": "Lupin",
+    "SO2": "Sulphites"
+  },
+  "TEXT_SIZE": {
+    "TITLE": "Text size",
+    "SUB": "Choose the size that feels comfortable.",
+    "XS": "Very small",
+    "S": "Small",
+    "M": "Normal",
+    "L": "Large",
+    "XL": "Very large",
+    "XXL": "Huge",
+    "XXXL": "Gigantic"
+  },
   "TICKET": {
     "TITLE": "QR Receipt",
     "BADGE": "Purchase completed",

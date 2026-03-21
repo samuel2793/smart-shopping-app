@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import type { Product } from './product.service';
+import { AllergenService, AllergenId } from './allergen.service';
 
 export interface CartItem {
   barcode: string;
@@ -8,6 +9,7 @@ export interface CartItem {
   quantity: number;
   imageUrl?: string;
   category?: string;
+  allergens?: AllergenId[];
 }
 
 @Injectable({
@@ -17,7 +19,7 @@ export class CartService {
   private items: CartItem[] = [];
   private readonly key = 'tfg_cart_v1';
 
-  constructor() {
+  constructor(private allergens: AllergenService) {
     this.load();
   }
 
@@ -51,6 +53,7 @@ export class CartService {
       quantity: q,
       imageUrl: product.imageUrl,
       category: product.category,
+      allergens: this.allergens.extractAllergenIdsFromOpenFoodFacts(product.openFoodFacts),
     });
     this.save();
   }
