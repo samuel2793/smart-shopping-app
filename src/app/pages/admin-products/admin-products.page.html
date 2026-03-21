@@ -12,7 +12,7 @@
   <div class="page-shell admin-shell">
     <section class="hero-card admin-hero">
       <div>
-        <p class="badge-soft">{{ 'ADMIN.BADGE' | translate }}</p>
+        <!-- <p class="badge-soft">{{ 'ADMIN.BADGE' | translate }}</p> -->
         <h1 class="hero-title">{{ 'ADMIN.HERO_TITLE' | translate }}</h1>
         <p class="hero-subtitle">{{ 'ADMIN.HERO_SUBTITLE' | translate }}</p>
       </div>
@@ -30,11 +30,22 @@
     </section>
 
     <section class="panel admin-controls">
-      <ion-searchbar
-        [placeholder]="'ADMIN.SEARCH_PLACEHOLDER' | translate"
-        [(ngModel)]="filterText"
-        debounce="200"
-      ></ion-searchbar>
+      <div class="search-row">
+        <ion-searchbar
+          [placeholder]="'ADMIN.SEARCH_PLACEHOLDER' | translate"
+          [(ngModel)]="filterText"
+          debounce="200"
+          [showClearButton]="'focus'"
+        ></ion-searchbar>
+        <ion-button
+          class="search-scan-button"
+          fill="clear"
+          (click)="scanSearch()"
+          [attr.aria-label]="'ADMIN.SCAN_SEARCH' | translate"
+        >
+          <ion-icon slot="icon-only" name="scan-outline"></ion-icon>
+        </ion-button>
+      </div>
       <div class="filters-actions">
         <div class="active-filters">
           <ion-chip color="primary" *ngIf="filterText">{{ filterText }}</ion-chip>

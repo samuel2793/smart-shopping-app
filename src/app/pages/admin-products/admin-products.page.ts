@@ -28,6 +28,12 @@ import { Product } from '../../services/product.service';
 import { AuthService } from '../../services/auth.service';
 import { CartService } from '../../services/cart.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import {
+  CapacitorBarcodeScanner,
+  CapacitorBarcodeScannerTypeHint,
+  CapacitorBarcodeScannerCameraDirection,
+  CapacitorBarcodeScannerAndroidScanningLibrary,
+} from '@capacitor/barcode-scanner';
 
 import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-indicator.component';
 
@@ -230,6 +236,28 @@ export class AdminProductsPage {
       await this.reload();
     } catch (e: any) {
       this.error = e?.message ?? this.translate.instant('ADMIN.ERROR_DELETE');
+    }
+  }
+
+  async scanSearch() {
+    if (this.loading) return;
+    this.error = '';
+    try {
+      const result = await CapacitorBarcodeScanner.scanBarcode({
+        hint: CapacitorBarcodeScannerTypeHint.ALL,
+        scanInstructions: this.translate.instant('SCAN.INSTRUCTIONS'),
+        cameraDirection: CapacitorBarcodeScannerCameraDirection.BACK,
+        android: {
+          scanningLibrary: CapacitorBarcodeScannerAndroidScanningLibrary.ZXING,
+        },
+      });
+
+      const code = (result?.ScanResult || '').trim();
+      if (code) {
+        this.filterText = code;
+      }
+    } catch (e: any) {
+      this.error = e?.message ?? this.translate.instant('SCAN.ERROR_OPEN');
     }
   }
 }

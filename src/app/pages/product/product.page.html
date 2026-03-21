@@ -30,7 +30,7 @@
     </section>
 
     <section class="hero-card" *ngIf="product && !loading">
-      <p class="badge-soft">{{ 'PRODUCT.DETECTED' | translate }}</p>
+      <!-- <p class="badge-soft">{{ 'PRODUCT.DETECTED' | translate }}</p> -->
       <h1 class="hero-title">{{ product.name || ('COMMON.NO_NAME' | translate) }}</h1>
       <p class="hero-subtitle">
         {{ 'PRODUCT.CATEGORY' | translate:{ category: (product.category || ('COMMON.NO_CATEGORY' | translate)) } }}

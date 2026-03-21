@@ -48,6 +48,39 @@
   --box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
 }
 
+.search-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.search-row ion-searchbar {
+  width: 100%;
+}
+
+.search-scan-button {
+  --color: #1e3f78;
+  --border-radius: 14px;
+  --padding-start: 10px;
+  --padding-end: 10px;
+  --padding-top: 6px;
+  --padding-bottom: 6px;
+  height: 44px;
+  align-self: stretch;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.search-scan-button::part(native) {
+  height: 44px;
+}
+
+body.dark .search-scan-button {
+  --color: #93c5fd;
+  background: rgba(15, 23, 42, 0.6);
+}
+
 .filters-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));

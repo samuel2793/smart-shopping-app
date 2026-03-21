@@ -38,7 +38,7 @@
 
     <ng-container *ngIf="!loading && ticket">
       <section class="hero-card">
-        <p class="badge-soft">{{ 'TICKET_DETAIL.BADGE' | translate:{ id: ticket.id } }}</p>
+        <!-- <p class="badge-soft">{{ 'TICKET_DETAIL.BADGE' | translate:{ id: ticket.id } }}</p> -->
         <h1 class="hero-title">{{ 'COMMON.TOTAL' | translate }}: {{ ticket.total }} €</h1>
         <p class="hero-subtitle">{{ 'TICKET.DATE' | translate }} {{ formatDate(ticket.createdAt) }}</p>
       </section>

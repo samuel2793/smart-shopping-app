@@ -242,6 +242,7 @@
     "EMPTY_SUB": "Try a different search or adjust filters.",
     "FILTERS_TITLE": "Filters",
     "APPLY_FILTERS": "Apply",
+    "SCAN_SEARCH": "Scan to search",
     "DELETE": "Delete",
     "ERROR_LOAD": "Error loading products",
     "ERROR_REQUIRED": "Complete barcode, name, and price",
