@@ -46,7 +46,16 @@
 
       <div class="metric-row">
         <p class="section-subtitle">{{ 'PRODUCT.PRICE' | translate }}</p>
-        <p class="price-big">{{ product.price }} €</p>
+        <div>
+          <p class="price-big">{{ pricing.finalPrice }} €</p>
+          <p class="helper" *ngIf="hasDiscount">
+            <span style="text-decoration: line-through">{{ pricing.basePrice }} €</span>
+            · -{{ pricing.discount?.percentage }}%
+          </p>
+          <p class="helper" *ngIf="hasDiscount && pricing.discount?.label">
+            {{ pricing.discount?.label }}
+          </p>
+        </div>
       </div>
 
       <p class="helper"><strong>{{ 'PRODUCT.CODE' | translate }}</strong> {{ product.barcode }}</p>

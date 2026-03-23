@@ -6,11 +6,13 @@ import {
   setDoc,
   updateDoc,
   deleteDoc,
+  deleteField,
   getDocs,
   query,
   orderBy,
 } from '@angular/fire/firestore';
 import { Product } from './product.service';
+import { ProductDiscount, normalizeDiscount, roundCurrency } from './pricing.utils';
 
 @Injectable({ providedIn: 'root' })
 export class AdminProductService {
@@ -27,7 +29,7 @@ export class AdminProductService {
     const data: Record<string, unknown> = {
       barcode: p.barcode.trim(),
       name: p.name.trim(),
-      price: Number(p.price),
+      price: roundCurrency(Math.max(0, Number(p.price) || 0)),
     };
 
     if (p.imageUrl && p.imageUrl.trim().length > 0) {
@@ -36,6 +38,11 @@ export class AdminProductService {
 
     if (p.category && p.category.trim().length > 0) {
       data['category'] = p.category.trim();
+    }
+
+    const normalizedDiscount = normalizeDiscount(p.discount ?? null);
+    if (normalizedDiscount) {
+      data['discount'] = normalizedDiscount;
     }
 
     const id = p.barcode.trim();
@@ -47,9 +54,24 @@ export class AdminProductService {
     const data: Record<string, unknown> = { ...p };
     if (data['imageUrl'] === undefined) delete data['imageUrl'];
     if (data['category'] === undefined) delete data['category'];
+    if (data['discount'] === undefined) delete data['discount'];
 
     const ref = doc(this.firestore, `products/${id}`);
     await updateDoc(ref, data);
+  }
+
+  async applyDiscount(id: string, discount: ProductDiscount): Promise<void> {
+    const normalized = normalizeDiscount(discount);
+    if (!normalized) {
+      throw new Error('Invalid discount');
+    }
+    const ref = doc(this.firestore, `products/${id}`);
+    await updateDoc(ref, { discount: normalized });
+  }
+
+  async clearDiscount(id: string): Promise<void> {
+    const ref = doc(this.firestore, `products/${id}`);
+    await updateDoc(ref, { discount: deleteField() });
   }
 
   async remove(id: string): Promise<void> {

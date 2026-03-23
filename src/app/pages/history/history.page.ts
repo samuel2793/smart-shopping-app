@@ -19,6 +19,7 @@ import { Ticket, TicketService } from '../../services/ticket.service';
 import { CartService } from '../../services/cart.service';
 import { LanguageService } from '../../services/language.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { roundCurrency } from '../../services/pricing.utils';
 
 import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-indicator.component';
 
@@ -84,5 +85,18 @@ export class HistoryPage {
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return value;
     return date.toLocaleString(this.language.locale);
+  }
+
+  getDiscountTotal(ticket: Ticket): number {
+    if (Number.isFinite(ticket.discountTotal) && ticket.discountTotal >= 0) {
+      return roundCurrency(ticket.discountTotal);
+    }
+
+    const subtotal = ticket.items.reduce(
+      (acc, item) => acc + (Number(item.basePrice ?? item.price) || 0) * item.quantity,
+      0,
+    );
+
+    return roundCurrency(Math.max(0, subtotal - ticket.total));
   }
 }

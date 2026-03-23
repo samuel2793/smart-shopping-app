@@ -19,6 +19,13 @@
     <section class="panel">
       <h2 class="section-title">{{ 'ADMIN_PANEL.TOOLS_TITLE' | translate }}</h2>
       <ion-list lines="none" class="app-list">
+        <ion-item button detail="true" routerLink="/admin/qr">
+          <ion-icon src="assets/icons/qr-code-outline.svg" slot="start"></ion-icon>
+          <ion-label>
+            <h3>{{ 'ADMIN_QR.TITLE' | translate }}</h3>
+            <p class="muted">{{ 'ADMIN_QR.SUBTITLE' | translate }}</p>
+          </ion-label>
+        </ion-item>
         <ion-item button detail="true" routerLink="/admin/products">
           <ion-icon name="settings-outline" slot="start"></ion-icon>
           <ion-label>

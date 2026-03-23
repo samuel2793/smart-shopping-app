@@ -12,12 +12,14 @@ import {
   setDoc,
 } from '@angular/fire/firestore';
 import { firstValueFrom } from 'rxjs';
+import { ProductDiscount, normalizeDiscount, roundCurrency } from './pricing.utils';
 
 export interface Product {
   id?: string;
   barcode: string;
   name: string;
   price: number;
+  discount?: ProductDiscount | null;
   category?: string;
   imageUrl?: string;
   openFoodFacts?: Record<string, unknown>;
@@ -33,6 +35,8 @@ export class ProductService {
   private normalizeProduct(data: Product): Product {
     return {
       ...data,
+      price: roundCurrency(Math.max(0, Number(data.price) || 0)),
+      discount: normalizeDiscount(data.discount ?? null),
       category: data.category?.trim() || '',
     };
   }

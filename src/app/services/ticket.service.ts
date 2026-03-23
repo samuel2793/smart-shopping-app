@@ -1,9 +1,13 @@
 import { Injectable } from '@angular/core';
+import { ProductDiscount } from './pricing.utils';
 
 export interface TicketItem {
   barcode: string;
   name: string;
   price: number;
+  basePrice: number;
+  discountAmount: number;
+  discount?: ProductDiscount | null;
   quantity: number;
 }
 
@@ -11,6 +15,8 @@ export interface Ticket {
   id: string;
   userId: string;
   createdAt: string;
+  subtotal: number;
+  discountTotal: number;
   total: number;
   items: TicketItem[];
   qrPayload: string;

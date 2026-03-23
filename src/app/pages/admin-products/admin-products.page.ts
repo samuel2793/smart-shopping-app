@@ -16,7 +16,6 @@ import {
   IonSearchbar,
   IonSelect,
   IonSelectOption,
-  IonBadge,
   IonChip,
   IonModal,
 } from '@ionic/angular/standalone';
@@ -34,6 +33,7 @@ import {
   CapacitorBarcodeScannerCameraDirection,
   CapacitorBarcodeScannerAndroidScanningLibrary,
 } from '@capacitor/barcode-scanner';
+import { ProductDiscount, normalizeDiscount, resolveProductPrice } from '../../services/pricing.utils';
 
 import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-indicator.component';
 
@@ -61,10 +61,8 @@ import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-
     IonSearchbar,
     IonSelect,
     IonSelectOption,
-    IonBadge,
     IonChip,
     IonModal,
-    RouterLink,
     TranslateModule,
   ],
 })
@@ -87,6 +85,12 @@ export class AdminProductsPage {
   sortBy: 'name' | 'price' | 'category' | 'recent' = 'recent';
   isCreateOpen = false;
   isFilterOpen = false;
+  isDiscountOpen = false;
+  discountError = '';
+  discountTarget: (Product & { id: string }) | null = null;
+  discountPercentage: number | null = null;
+  discountLabel = '';
+  discountEndsAt = '';
 
   constructor(
     private admin: AdminProductService,
@@ -127,6 +131,10 @@ export class AdminProductsPage {
 
   get categoryCount(): number {
     return this.categories.length;
+  }
+
+  get discountedCount(): number {
+    return this.products.filter((product) => this.hasActiveDiscount(product)).length;
   }
 
   get avgPrice(): string {
@@ -199,6 +207,19 @@ export class AdminProductsPage {
     return item.id;
   }
 
+  hasActiveDiscount(product: Product): boolean {
+    return resolveProductPrice(product.price, product.discount ?? null).hasDiscount;
+  }
+
+  getFinalPrice(product: Product): number {
+    return resolveProductPrice(product.price, product.discount ?? null).finalPrice;
+  }
+
+  getDiscountPercent(product: Product): number | null {
+    const pricing = resolveProductPrice(product.price, product.discount ?? null);
+    return pricing.discount?.percentage ?? null;
+  }
+
   async create() {
     this.error = '';
     if (!this.barcode.trim() || !this.name.trim() || this.price === null) {
@@ -227,6 +248,74 @@ export class AdminProductsPage {
     } catch (e: any) {
       this.error = e?.message ?? this.translate.instant('ADMIN.ERROR_CREATE');
       return false;
+    }
+  }
+
+  openDiscount(product: Product & { id: string }): void {
+    const normalized = normalizeDiscount(product.discount ?? null);
+    this.discountTarget = product;
+    this.discountPercentage = normalized?.percentage ?? null;
+    this.discountLabel = normalized?.label ?? '';
+    this.discountEndsAt = this.toLocalDateTime(normalized?.endsAt);
+    this.discountError = '';
+    this.isDiscountOpen = true;
+  }
+
+  closeDiscount(): void {
+    this.isDiscountOpen = false;
+    this.discountError = '';
+    this.discountTarget = null;
+    this.discountPercentage = null;
+    this.discountLabel = '';
+    this.discountEndsAt = '';
+  }
+
+  async saveDiscount(): Promise<void> {
+    if (!this.discountTarget) return;
+    this.discountError = '';
+
+    const percentage = Number(this.discountPercentage);
+    if (!Number.isFinite(percentage) || percentage < 1 || percentage > 95) {
+      this.discountError = this.translate.instant('ADMIN.ERROR_DISCOUNT_REQUIRED');
+      return;
+    }
+
+    const endsAt = this.fromLocalDateTime(this.discountEndsAt);
+    if (this.discountEndsAt && !endsAt) {
+      this.discountError = this.translate.instant('ADMIN.ERROR_DISCOUNT_DATE');
+      return;
+    }
+
+    if (endsAt && new Date(endsAt).getTime() <= Date.now()) {
+      this.discountError = this.translate.instant('ADMIN.ERROR_DISCOUNT_DATE_PAST');
+      return;
+    }
+
+    const discount: ProductDiscount = {
+      percentage,
+      label: this.discountLabel.trim() || undefined,
+      endsAt,
+    };
+
+    try {
+      await this.admin.applyDiscount(this.discountTarget.id, discount);
+      await this.reload();
+      this.closeDiscount();
+    } catch (e: any) {
+      this.discountError = e?.message ?? this.translate.instant('ADMIN.ERROR_DISCOUNT_SAVE');
+    }
+  }
+
+  async removeDiscount(): Promise<void> {
+    if (!this.discountTarget) return;
+    this.discountError = '';
+
+    try {
+      await this.admin.clearDiscount(this.discountTarget.id);
+      await this.reload();
+      this.closeDiscount();
+    } catch (e: any) {
+      this.discountError = e?.message ?? this.translate.instant('ADMIN.ERROR_DISCOUNT_DELETE');
     }
   }
 
@@ -259,5 +348,21 @@ export class AdminProductsPage {
     } catch (e: any) {
       this.error = e?.message ?? this.translate.instant('SCAN.ERROR_OPEN');
     }
+  }
+
+  private toLocalDateTime(iso?: string): string {
+    if (!iso) return '';
+    const date = new Date(iso);
+    if (Number.isNaN(date.getTime())) return '';
+    const pad = (value: number) => String(value).padStart(2, '0');
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  }
+
+  private fromLocalDateTime(value: string): string | undefined {
+    const trimmed = value.trim();
+    if (!trimmed) return undefined;
+    const parsed = new Date(trimmed);
+    if (Number.isNaN(parsed.getTime())) return undefined;
+    return parsed.toISOString();
   }
 }

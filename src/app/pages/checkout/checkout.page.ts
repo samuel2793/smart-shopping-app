@@ -47,6 +47,8 @@ export class CheckoutPage {
   processing = false;
   error = '';
   items: CartItem[] = [];
+  subtotal = 0;
+  discountTotal = 0;
   total = 0;
 
   constructor(
@@ -60,6 +62,8 @@ export class CheckoutPage {
 
   ionViewWillEnter(): void {
     this.items = this.cart.getItems();
+    this.subtotal = this.cart.getSubtotal();
+    this.discountTotal = this.cart.getDiscountTotal();
     this.total = this.cart.getTotal();
   }
 
@@ -72,6 +76,8 @@ export class CheckoutPage {
     const authenticatedUid = this.auth.uid;
     const userId = authenticatedUid ?? (await this.auth.continueAsGuest());
 
+    const subtotal = this.cart.getSubtotal();
+    const discountTotal = this.cart.getDiscountTotal();
     const total = this.cart.getTotal();
     const id = this.ticketService.generateId();
     const createdAt = new Date().toISOString();
@@ -81,10 +87,15 @@ export class CheckoutPage {
       userId,
       payment: this.selectedPayment,
       createdAt,
+      subtotal,
+      discountTotal,
       total,
       items: items.map((i) => ({
         barcode: i.barcode,
         q: i.quantity,
+        p: i.price,
+        base: i.basePrice,
+        d: i.discount?.percentage ?? 0,
       })),
     };
 
@@ -92,6 +103,8 @@ export class CheckoutPage {
       id,
       userId,
       createdAt,
+      subtotal,
+      discountTotal,
       total,
       items,
       qrPayload: JSON.stringify(qrPayloadObj),

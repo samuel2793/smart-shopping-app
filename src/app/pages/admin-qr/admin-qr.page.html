@@ -1,0 +1,109 @@
+<ion-header translucent="true">
+  <ion-toolbar class="app-toolbar">
+    <ion-title>{{ 'ADMIN_QR.TITLE' | translate }}</ion-title>
+    <app-admin-indicator slot="end"></app-admin-indicator>
+    <ion-buttons slot="end">
+      <ion-back-button defaultHref="/admin"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="page-shell">
+    <section class="hero-card">
+      <p class="badge-soft">{{ 'ADMIN_QR.BADGE' | translate }}</p>
+      <h1 class="hero-title">{{ 'ADMIN_QR.HERO_TITLE' | translate }}</h1>
+      <p class="hero-subtitle">{{ 'ADMIN_QR.HERO_SUBTITLE' | translate }}</p>
+    </section>
+
+    <section class="panel scan-panel">
+      <div class="status-row">
+        <div>
+          <p class="section-subtitle">{{ 'ADMIN_QR.STATUS' | translate }}</p>
+          <h2 class="section-title">{{ statusLabelKey | translate }}</h2>
+        </div>
+        <ion-icon
+          [name]="status === 'valid' ? 'checkmark-circle' : status === 'invalid' ? 'close-circle' : 'scan-outline'"
+          class="status-icon"
+        ></ion-icon>
+      </div>
+      <div class="scan-actions">
+        <ion-button expand="block" (click)="scanQr()">
+          {{ status === 'scanning' ? ('ADMIN_QR.SCANNING' | translate) : ('ADMIN_QR.SCAN' | translate) }}
+        </ion-button>
+      </div>
+      <p class="error-text" *ngIf="status === 'error'">{{ error }}</p>
+    </section>
+
+    <section class="panel manual-panel">
+      <h2 class="section-title">{{ 'ADMIN_QR.MANUAL_TITLE' | translate }}</h2>
+      <ion-textarea
+        [placeholder]="'ADMIN_QR.MANUAL_PLACEHOLDER' | translate"
+        autoGrow="true"
+        [(ngModel)]="manualPayload"
+      ></ion-textarea>
+      <div class="cta-row">
+        <ion-button fill="outline" (click)="pasteFromClipboard()">{{ 'ADMIN_QR.PASTE' | translate }}</ion-button>
+        <ion-button fill="clear" (click)="clearManual()">{{ 'ADMIN_QR.CLEAR' | translate }}</ion-button>
+        <ion-button (click)="validateManual()">{{ 'ADMIN_QR.VALIDATE' | translate }}</ion-button>
+      </div>
+    </section>
+
+    <section class="panel" *ngIf="ticket">
+      <h2 class="section-title">{{ 'ADMIN_QR.TICKET_TITLE' | translate }}</h2>
+      <ion-list lines="none" class="app-list">
+        <ion-item>
+          <ion-label>
+            <h3>{{ 'TICKET.ID' | translate }}</h3>
+            <p>{{ ticket.id }}</p>
+          </ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>
+            <h3>{{ 'TICKET.DATE' | translate }}</h3>
+            <p>{{ formatDate(ticket.createdAt) }}</p>
+          </ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-label>
+            <h3>{{ 'COMMON.TOTAL' | translate }}</h3>
+            <p>{{ ticket.total }} €</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+      <ion-list lines="none" class="app-list" *ngIf="ticket.items?.length">
+        <ion-item *ngFor="let item of ticket.items">
+          <ion-label>
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.quantity }} x {{ item.price }} €</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </section>
+
+    <section class="panel" *ngIf="status === 'invalid' && lastPayload">
+      <h2 class="section-title">{{ 'ADMIN_QR.INVALID_TITLE' | translate }}</h2>
+      <p class="section-subtitle">{{ 'ADMIN_QR.INVALID_SUB' | translate }}</p>
+    </section>
+
+    <section class="panel" *ngIf="decodedPayload && !ticket">
+      <h2 class="section-title">{{ 'ADMIN_QR.PAYLOAD_TITLE' | translate }}</h2>
+      <pre class="payload-box">{{ decodedPayload | json }}</pre>
+    </section>
+
+    <section class="panel" *ngIf="scanHistory.length > 0">
+      <h2 class="section-title">{{ 'ADMIN_QR.HISTORY_TITLE' | translate }}</h2>
+      <ion-list lines="none" class="app-list">
+        <ion-item *ngFor="let item of scanHistory">
+          <ion-label>
+            <h3>{{ item.ticketId || ('ADMIN_QR.HISTORY_NO_ID' | translate) }}</h3>
+            <p>{{ formatDate(item.at) }}</p>
+          </ion-label>
+          <ion-chip [color]="item.status === 'valid' ? 'success' : 'danger'">
+            {{ item.status === 'valid' ? ('ADMIN_QR.STATUS_VALID' | translate) : ('ADMIN_QR.STATUS_INVALID' | translate) }}
+          </ion-chip>
+        </ion-item>
+      </ion-list>
+    </section>
+  </div>
+</ion-content>

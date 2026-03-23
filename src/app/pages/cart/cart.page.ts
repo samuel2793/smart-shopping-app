@@ -22,6 +22,7 @@ import { ProductService } from '../../services/product.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AllergenId, AllergenService } from '../../services/allergen.service';
+import { resolveProductPrice } from '../../services/pricing.utils';
 
 import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-indicator.component';
 
@@ -51,6 +52,8 @@ import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-
 })
 export class CartPage {
   items: CartItem[] = [];
+  subtotal = 0;
+  discountTotal = 0;
   total = 0;
   confirmVisible = false;
   confirmMessageKey = '';
@@ -80,7 +83,7 @@ export class CartPage {
 
   async ionViewWillEnter(): Promise<void> {
     this.refresh();
-    await this.enrichMissingImages();
+    await this.syncItemsWithCatalog();
     this.refreshConfirmButtons();
   }
 
@@ -114,6 +117,8 @@ export class CartPage {
 
   private refresh(): void {
     this.items = this.cart.getItems();
+    this.subtotal = this.cart.getSubtotal();
+    this.discountTotal = this.cart.getDiscountTotal();
     this.total = this.cart.getTotal();
   }
 
@@ -162,20 +167,24 @@ export class CartPage {
     target.src = 'assets/icon/favicon.png';
   }
 
-  private async enrichMissingImages(): Promise<void> {
+  private async syncItemsWithCatalog(): Promise<void> {
     const current = this.cart.getItems();
-    const pending = current.filter((item) => !item.imageUrl);
 
-    for (const item of pending) {
+    for (const item of current) {
       const product = await this.products.getByBarcode(item.barcode);
-      if (product?.imageUrl || product?.category || product?.openFoodFacts) {
-        const allergens = this.allergens.extractAllergenIdsFromOpenFoodFacts(product?.openFoodFacts);
-        this.cart.updateItemMeta(item.barcode, {
-          imageUrl: product?.imageUrl,
-          category: product?.category,
-          allergens,
-        });
-      }
+      if (!product) continue;
+
+      const pricing = resolveProductPrice(product.price, product.discount ?? null);
+      const allergens = this.allergens.extractAllergenIdsFromOpenFoodFacts(product.openFoodFacts);
+      this.cart.updateItemMeta(item.barcode, {
+        name: product.name,
+        price: pricing.finalPrice,
+        basePrice: pricing.basePrice,
+        discount: pricing.discount,
+        imageUrl: product.imageUrl,
+        category: product.category,
+        allergens,
+      });
     }
 
     this.refresh();

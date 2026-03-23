@@ -15,6 +15,7 @@ import { CartService } from '../../services/cart.service';
 import { AuthService } from '../../services/auth.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { AllergenService } from '../../services/allergen.service';
+import { PriceBreakdown, resolveProductPrice } from '../../services/pricing.utils';
 
 import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-indicator.component';
 
@@ -39,6 +40,7 @@ import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-
 })
 export class ProductPage {
   product: Product | null = null;
+  pricing: PriceBreakdown = resolveProductPrice(0, null);
   loading = false;
   notFound = false;
   added = false;
@@ -65,6 +67,7 @@ export class ProductPage {
 
   async loadProduct(code: string): Promise<void> {
     this.product = null;
+    this.pricing = resolveProductPrice(0, null);
     this.notFound = false;
     this.added = false;
     this.allergens = [];
@@ -83,6 +86,7 @@ export class ProductPage {
     try {
       const found = await this.productService.getByBarcode(code);
       this.product = found;
+      this.pricing = resolveProductPrice(found?.price ?? 0, found?.discount ?? null);
       this.buildDerivedInfo(found);
       this.notFound = !found;
     } finally {
@@ -94,6 +98,10 @@ export class ProductPage {
     if (!this.product) return;
     this.cart.add(this.product, 1);
     this.added = true;
+  }
+
+  get hasDiscount(): boolean {
+    return this.pricing.hasDiscount;
   }
 
   private buildDerivedInfo(product: Product | null): void {

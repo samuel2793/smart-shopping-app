@@ -35,6 +35,11 @@ export const routes: Routes = [
     canActivate: [adminGuard],
   },
   {
+    path: 'admin/qr',
+    loadComponent: () => import('./pages/admin-qr/admin-qr.page').then(m => m.AdminQrPage),
+    canActivate: [adminGuard],
+  },
+  {
     path: 'admin/products',
     loadComponent: () => import('./pages/admin-products/admin-products.page').then(m => m.AdminProductsPage),
     canActivate: [adminGuard],

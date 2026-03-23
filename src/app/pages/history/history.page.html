@@ -57,6 +57,9 @@
           <ion-label>
             <h2>{{ formatDate(t.createdAt) }}</h2>
             <p class="muted">{{ 'HISTORY.ITEM_TOTAL' | translate:{ total: t.total } }}</p>
+            <p class="muted" *ngIf="getDiscountTotal(t) > 0">
+              {{ 'HISTORY.ITEM_DISCOUNT' | translate:{ total: getDiscountTotal(t) } }}
+            </p>
             <p class="muted">{{ 'HISTORY.ITEM_ID' | translate:{ id: t.id } }}</p>
           </ion-label>
         </ion-item>

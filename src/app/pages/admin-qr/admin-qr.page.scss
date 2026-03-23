@@ -1,0 +1,50 @@
+:host {
+  display: block;
+}
+
+.scan-panel {
+  display: grid;
+  gap: 10px;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.status-icon {
+  font-size: 2rem;
+  color: #2563eb;
+}
+
+:host-context(body.dark) .status-icon {
+  color: #93c5fd;
+}
+
+.manual-panel ion-textarea {
+  --background: rgba(255, 255, 255, 0.92);
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  padding: 10px;
+}
+
+.payload-box {
+  margin: 0;
+  padding: 12px;
+  background: rgba(15, 23, 42, 0.06);
+  border-radius: 12px;
+  font-size: 0.78rem;
+  overflow: auto;
+}
+
+:host-context(body.dark) .manual-panel ion-textarea {
+  --background: rgba(15, 23, 42, 0.7);
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+:host-context(body.dark) .payload-box {
+  background: rgba(15, 23, 42, 0.4);
+  color: #e6ecf7;
+}

@@ -62,7 +62,14 @@
                 <h2 class="cart-name">{{ item.name || ('COMMON.NO_NAME' | translate) }}</h2>
               </div>
               <p class="cart-category">{{ item.category || ('COMMON.NO_CATEGORY' | translate) }}</p>
-              <p class="cart-unit">{{ 'CART.UNIT_PRICE' | translate:{ price: item.price } }}</p>
+              <p class="cart-unit" *ngIf="item.discountAmount <= 0">
+                {{ 'CART.UNIT_PRICE' | translate:{ price: item.price } }}
+              </p>
+              <p class="cart-unit" *ngIf="item.discountAmount > 0">
+                <span class="line-through">{{ item.basePrice }} € / ud</span>
+                · {{ item.price }} € / ud
+                · -{{ item.discount?.percentage }}%
+              </p>
             </div>
             <div class="cart-actions">
               <div class="qty-row">
@@ -74,7 +81,13 @@
                   <ion-icon slot="icon-only" name="add-outline"></ion-icon>
                 </ion-button>
               </div>
-              <div class="cart-price">{{ item.price * item.quantity }} €</div>
+              <div class="cart-price">
+                <span class="line-through" *ngIf="item.discountAmount > 0">{{ item.basePrice * item.quantity }} €</span>
+                {{ item.price * item.quantity }} €
+              </div>
+              <p class="cart-saving" *ngIf="item.discountAmount > 0">
+                {{ 'CART.SAVE_LINE' | translate:{ value: (item.discountAmount * item.quantity) } }}
+              </p>
             </div>
             <ion-button class="remove-btn" fill="clear" color="danger" (click)="remove(item.barcode)">
               <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
@@ -83,6 +96,13 @@
         </ion-item>
       </ion-list>
       <ion-list lines="none" class="app-list checkout-list">
+        <ion-item>
+          <ion-label>
+            <p class="muted">{{ 'CART.SUBTOTAL' | translate:{ total: subtotal } }}</p>
+            <p class="muted" *ngIf="discountTotal > 0">{{ 'CART.DISCOUNT_TOTAL' | translate:{ total: discountTotal } }}</p>
+            <h2>{{ 'COMMON.TOTAL' | translate }}: {{ total }} €</h2>
+          </ion-label>
+        </ion-item>
         <ion-item button detail="false" class="checkout-item" (click)="goToCheckout()">
           <ion-label>{{ 'CART.CHECKOUT' | translate }}</ion-label>
         </ion-item>
@@ -102,6 +122,7 @@
 <ion-footer class="sticky-summary" *ngIf="items.length > 0">
   <ion-toolbar>
     <ion-title>{{ 'CART.FOOTER_TOTAL' | translate:{ total: total } }}</ion-title>
+    <ion-title size="small" *ngIf="discountTotal > 0">{{ 'CART.SAVE_TOTAL' | translate:{ total: discountTotal } }}</ion-title>
     <ion-buttons slot="end">
       <ion-button fill="clear" color="danger" (click)="clear()">{{ 'CART.CLEAR' | translate }}</ion-button>
       <ion-button color="primary" (click)="goToCheckout()">{{ 'CART.CHECKOUT' | translate }}</ion-button>

@@ -20,6 +20,7 @@ import { LanguageService } from '../../services/language.service';
 import { TranslateModule } from '@ngx-translate/core';
 // @ts-ignore: no type declarations for 'qrcode'
 import QRCode from 'qrcode';
+import { roundCurrency } from '../../services/pricing.utils';
 
 import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-indicator.component';
 
@@ -88,5 +89,25 @@ export class TicketPage {
 
   toggleExitMode(): void {
     this.showExitMode = !this.showExitMode;
+  }
+
+  getSubtotal(ticket: Ticket): number {
+    if (Number.isFinite(ticket.subtotal) && ticket.subtotal >= ticket.total) {
+      return roundCurrency(ticket.subtotal);
+    }
+
+    const subtotal = ticket.items.reduce(
+      (acc, item) => acc + (Number(item.basePrice ?? item.price) || 0) * item.quantity,
+      0,
+    );
+    return roundCurrency(subtotal);
+  }
+
+  getDiscountTotal(ticket: Ticket): number {
+    if (Number.isFinite(ticket.discountTotal) && ticket.discountTotal >= 0) {
+      return roundCurrency(ticket.discountTotal);
+    }
+
+    return roundCurrency(Math.max(0, this.getSubtotal(ticket) - ticket.total));
   }
 }

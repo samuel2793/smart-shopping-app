@@ -84,9 +84,25 @@
 }
 
 .cart-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
   font-size: 1rem;
   font-weight: 700;
   color: #0f1f3e;
+}
+
+.line-through {
+  text-decoration: line-through;
+  font-weight: 500;
+  color: #8a98b1;
+}
+
+.cart-saving {
+  margin: 0;
+  font-size: 0.74rem;
+  color: #0f766e;
+  font-weight: 700;
 }
 
 .qty-row {
@@ -147,6 +163,14 @@
 
 :host-context(body.dark) .cart-price {
   color: #eef2ff;
+}
+
+:host-context(body.dark) .line-through {
+  color: #91a3c3;
+}
+
+:host-context(body.dark) .cart-saving {
+  color: #5eead4;
 }
 
 :host-context(body.dark) .qty-value {

@@ -161,12 +161,30 @@ body.dark .search-scan-button {
   gap: 8px;
 }
 
+.item-price-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.line-through {
+  text-decoration: line-through;
+}
+
 .admin-list .item-meta {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
   color: #64748b;
   font-size: 0.82rem;
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
 }
 
 .empty-state {

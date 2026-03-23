@@ -40,6 +40,10 @@
     <section class="panel" *ngIf="ticket">
       <p class="helper"><strong>{{ 'TICKET.ID' | translate }}</strong> {{ ticket.id }}</p>
       <p class="helper"><strong>{{ 'TICKET.DATE' | translate }}</strong> {{ formatDate(ticket.createdAt) }}</p>
+      <p class="helper"><strong>{{ 'TICKET.SUBTOTAL' | translate }}</strong> {{ getSubtotal(ticket) }} €</p>
+      <p class="helper" *ngIf="getDiscountTotal(ticket) > 0">
+        <strong>{{ 'TICKET.DISCOUNT' | translate }}</strong> -{{ getDiscountTotal(ticket) }} €
+      </p>
       <p class="helper"><strong>{{ 'TICKET.TOTAL' | translate }}</strong> {{ ticket.total }} €</p>
 
       <div *ngIf="qrDataUrl" class="qr-card" style="margin-top: 12px">
@@ -51,6 +55,9 @@
         <ion-item *ngFor="let item of ticket.items">
           <ion-label>
             <h2>{{ item.name || ('COMMON.NO_NAME' | translate) }}</h2>
+            <p class="muted" *ngIf="item.discountAmount > 0">
+              {{ item.quantity }} x {{ item.basePrice }} € · -{{ item.discount?.percentage }}%
+            </p>
             <p class="muted">{{ item.quantity }} x {{ item.price }} €</p>
           </ion-label>
         </ion-item>

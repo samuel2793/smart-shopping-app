@@ -41,6 +41,10 @@
         <!-- <p class="badge-soft">{{ 'TICKET_DETAIL.BADGE' | translate:{ id: ticket.id } }}</p> -->
         <h1 class="hero-title">{{ 'COMMON.TOTAL' | translate }}: {{ ticket.total }} €</h1>
         <p class="hero-subtitle">{{ 'TICKET.DATE' | translate }} {{ formatDate(ticket.createdAt) }}</p>
+        <p class="hero-subtitle">{{ 'TICKET.SUBTOTAL' | translate }} {{ getSubtotal(ticket) }} €</p>
+        <p class="hero-subtitle" *ngIf="getDiscountTotal(ticket) > 0">
+          {{ 'TICKET.DISCOUNT' | translate }} -{{ getDiscountTotal(ticket) }} €
+        </p>
       </section>
 
       <section class="panel">
@@ -52,6 +56,9 @@
           <ion-item *ngFor="let item of ticket.items">
             <ion-label>
               <h2>{{ item.name || ('COMMON.NO_NAME' | translate) }}</h2>
+              <p class="muted" *ngIf="item.discountAmount > 0">
+                {{ item.quantity }} x {{ item.basePrice }} € · -{{ item.discount?.percentage }}%
+              </p>
               <p class="muted">{{ item.quantity }} x {{ item.price }} €</p>
             </ion-label>
           </ion-item>

@@ -43,10 +43,26 @@
         <ion-item *ngFor="let item of items">
           <ion-label>
             <h2>{{ item.name }}</h2>
-            <p class="muted">{{ item.quantity }} x {{ item.price }} €</p>
+            <p class="muted" *ngIf="item.discountAmount > 0">
+              {{ item.quantity }} x {{ item.basePrice }} € · -{{ item.discount?.percentage }}%
+            </p>
+            <p class="muted" *ngIf="item.discountAmount <= 0">{{ item.quantity }} x {{ item.price }} €</p>
+            <p class="muted" *ngIf="item.discountAmount > 0">
+              {{ 'CHECKOUT.LINE_FINAL' | translate:{ total: (item.price * item.quantity) } }}
+            </p>
           </ion-label>
         </ion-item>
       </ion-list>
+
+      <div class="metric-row" style="margin-top: 12px">
+        <p class="section-subtitle">{{ 'CHECKOUT.SUBTOTAL' | translate }}</p>
+        <p class="helper">{{ subtotal }} €</p>
+      </div>
+
+      <div class="metric-row" *ngIf="discountTotal > 0">
+        <p class="section-subtitle">{{ 'CHECKOUT.DISCOUNT_TOTAL' | translate }}</p>
+        <p class="helper">-{{ discountTotal }} €</p>
+      </div>
 
       <div class="metric-row" style="margin-top: 12px">
         <p class="section-subtitle">{{ 'COMMON.TOTAL' | translate }}</p>

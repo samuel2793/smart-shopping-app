@@ -27,7 +27,6 @@ import { CartService } from '../../services/cart.service';
   imports: [
     AdminIndicatorComponent,
     CommonModule,
-    IonButton,
     IonButtons,
     IonBackButton,
     IonContent,
