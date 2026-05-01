@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {
   IonContent,
   IonHeader,
@@ -10,6 +11,8 @@ import {
   IonLabel,
   IonButton,
   IonIcon,
+  IonSelect,
+  IonSelectOption,
 } from '@ionic/angular/standalone';
 import { RouterLink } from '@angular/router';
 
@@ -31,6 +34,7 @@ import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-
   imports: [
     AdminIndicatorComponent,
     CommonModule,
+    FormsModule,
     IonContent,
     IonHeader,
     IonTitle,
@@ -40,6 +44,8 @@ import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-
     IonLabel,
     IonButton,
     IonIcon,
+    IonSelect,
+    IonSelectOption,
     RouterLink,
     TranslateModule,
   ],
@@ -49,6 +55,7 @@ export class HistoryPage {
   tickets: Ticket[] = [];
   error = '';
   sourceKey = 'COMMON.ACCOUNT';
+  sort: 'date_desc' | 'date_asc' | 'total_desc' | 'total_asc' = 'date_desc';
 
   constructor(
     public auth: AuthService,
@@ -78,6 +85,28 @@ export class HistoryPage {
       this.error = e?.message ?? this.translate.instant('HISTORY.ERROR_DEFAULT');
     } finally {
       this.loading = false;
+    }
+  }
+
+  get sortedTickets(): Ticket[] {
+    const copy = [...this.tickets];
+
+    const dateValue = (ticket: Ticket) => {
+      const time = new Date(ticket.createdAt).getTime();
+      return Number.isNaN(time) ? 0 : time;
+    };
+
+    switch (this.sort) {
+      case 'date_asc':
+        return copy.sort((a, b) => dateValue(a) - dateValue(b));
+      case 'date_desc':
+        return copy.sort((a, b) => dateValue(b) - dateValue(a));
+      case 'total_asc':
+        return copy.sort((a, b) => (Number(a.total) || 0) - (Number(b.total) || 0));
+      case 'total_desc':
+        return copy.sort((a, b) => (Number(b.total) || 0) - (Number(a.total) || 0));
+      default:
+        return copy;
     }
   }
 

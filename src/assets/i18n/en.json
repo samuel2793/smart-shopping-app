@@ -81,7 +81,11 @@
     "ERROR_OPEN": "Could not open the scanner",
     "STATUS_FLASH_ON": "Flash requested. Applies based on device and plugin support.",
     "STATUS_FLASH_OFF": "Flash off",
-    "INSTRUCTIONS": "Point at a QR or EAN-13"
+    "INSTRUCTIONS": "Point at a QR or EAN-13",
+    "LAST_PRODUCT_TITLE": "Last scanned product",
+    "LAST_PRODUCT_UNKNOWN": "Product",
+    "LAST_PRODUCT_CODE": "Code: {{code}}",
+    "LAST_PRODUCT_REPEAT": "Open this product again"
   },
   "CART": {
     "TITLE": "Cart",
@@ -139,6 +143,11 @@
     "ITEM_TOTAL": "Total: € {{total}}",
     "ITEM_DISCOUNT": "Savings: € {{total}}",
     "ITEM_ID": "ID: {{id}}",
+    "SORT_LABEL": "Sort by",
+    "SORT_DATE_DESC": "Date (newest)",
+    "SORT_DATE_ASC": "Date (oldest)",
+    "SORT_TOTAL_DESC": "Total price (high)",
+    "SORT_TOTAL_ASC": "Total price (low)",
     "ERROR_DEFAULT": "Error loading history"
   },
   "PROFILE": {

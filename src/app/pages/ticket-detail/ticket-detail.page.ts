@@ -10,6 +10,7 @@ import {
   IonLabel,
   IonButton,
   IonIcon,
+  IonThumbnail,
 } from '@ionic/angular/standalone';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 // @ts-ignore: no type declarations for 'qrcode'
@@ -17,11 +18,12 @@ import QRCode from 'qrcode';
 
 import { TicketRepository } from '../../services/ticket.repository';
 import { AuthService } from '../../services/auth.service';
-import { Ticket, TicketService } from '../../services/ticket.service';
+import { Ticket, TicketItem, TicketService } from '../../services/ticket.service';
 import { CartService } from '../../services/cart.service';
 import { LanguageService } from '../../services/language.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { roundCurrency } from '../../services/pricing.utils';
+import { ProductService } from '../../services/product.service';
 
 import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-indicator.component';
 
@@ -42,6 +44,7 @@ import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-
     IonLabel,
     IonButton,
     IonIcon,
+    IonThumbnail,
     RouterLink,
     TranslateModule,
   ],
@@ -50,6 +53,7 @@ export class TicketDetailPage {
   loading = true;
   error = '';
   ticket: Ticket | null = null;
+  items: Array<TicketItem & { imageUrl?: string }> = [];
   qrDataUrl: string | null = null;
 
   constructor(
@@ -58,6 +62,7 @@ export class TicketDetailPage {
     public auth: AuthService,
     private ticketService: TicketService,
     public cart: CartService,
+    private products: ProductService,
     private language: LanguageService,
     private translate: TranslateService,
   ) {}
@@ -85,6 +90,7 @@ export class TicketDetailPage {
         this.error = this.translate.instant('TICKET_DETAIL.ERROR_FORBIDDEN');
       } else {
         this.ticket = ticket;
+        this.items = await this.attachImages(ticket.items);
         this.qrDataUrl = await QRCode.toDataURL(ticket.qrPayload, { margin: 1, width: 260 });
       }
     } catch (e: any) {
@@ -92,6 +98,36 @@ export class TicketDetailPage {
     } finally {
       this.loading = false;
     }
+  }
+
+  private async attachImages(items: TicketItem[]): Promise<Array<TicketItem & { imageUrl?: string }>> {
+    const enriched: Array<TicketItem & { imageUrl?: string }> = items.map((item) => ({ ...item }));
+
+    const uniqueBarcodes = [...new Set(items.map((item) => item.barcode).filter(Boolean))];
+    const results = await Promise.all(
+      uniqueBarcodes.map(async (barcode) => {
+        try {
+          return await this.products.getByBarcode(barcode);
+        } catch {
+          return null;
+        }
+      }),
+    );
+
+    const byBarcode = new Map<string, string>();
+    for (const product of results) {
+      if (!product?.barcode) continue;
+      if (product.imageUrl) {
+        byBarcode.set(product.barcode, product.imageUrl);
+      }
+    }
+
+    for (const item of enriched) {
+      const imageUrl = byBarcode.get(item.barcode);
+      if (imageUrl) item.imageUrl = imageUrl;
+    }
+
+    return enriched;
   }
 
   formatDate(value: string): string {

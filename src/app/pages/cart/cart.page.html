@@ -39,7 +39,13 @@
 
     <section *ngIf="items.length > 0">
       <ion-list lines="none" class="app-list">
-        <ion-item *ngFor="let item of items; trackBy: trackByBarcode">
+        <ion-item
+          *ngFor="let item of items; trackBy: trackByBarcode"
+          button
+          detail="false"
+          [routerLink]="['/tabs/product']"
+          [queryParams]="{ code: item.barcode }"
+        >
           <div class="cart-row">
             <div class="cart-media">
               <img
@@ -73,11 +79,11 @@
             </div>
             <div class="cart-actions">
               <div class="qty-row">
-                <ion-button fill="outline" size="small" (click)="decrement(item.barcode)">
+                <ion-button fill="outline" size="small" (click)="$event.stopPropagation(); decrement(item.barcode)">
                   <ion-icon slot="icon-only" name="remove-outline"></ion-icon>
                 </ion-button>
                 <span class="qty-value">{{ item.quantity }}</span>
-                <ion-button fill="outline" size="small" (click)="increment(item.barcode)">
+                <ion-button fill="outline" size="small" (click)="$event.stopPropagation(); increment(item.barcode)">
                   <ion-icon slot="icon-only" name="add-outline"></ion-icon>
                 </ion-button>
               </div>
@@ -89,7 +95,7 @@
                 {{ 'CART.SAVE_LINE' | translate:{ value: (item.discountAmount * item.quantity) } }}
               </p>
             </div>
-            <ion-button class="remove-btn" fill="clear" color="danger" (click)="remove(item.barcode)">
+            <ion-button class="remove-btn" fill="clear" color="danger" (click)="$event.stopPropagation(); remove(item.barcode)">
               <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
             </ion-button>
           </div>

@@ -49,16 +49,47 @@
           {{ isScanning ? ('SCAN.SCANNING' | translate) : ('SCAN.START_BUTTON' | translate) }}
         </ion-button>
 
-        <ion-button expand="block" fill="outline" (click)="toggleFlash()">
+        <!-- <ion-button expand="block" fill="outline" (click)="toggleFlash()">
           <ion-icon name="flash-outline" slot="start"></ion-icon>
           {{ flashRequested ? ('SCAN.FLASH_ON' | translate) : ('SCAN.FLASH_OFF' | translate) }}
-        </ion-button>
+        </ion-button> -->
 
         <!-- <ion-button expand="block" fill="clear" (click)="fakeScan()">{{ 'SCAN.SIMULATE' | translate }}</ion-button> -->
       </div>
     </section>
 
-    <section class="glass-panel" *ngIf="cart.getItems().length > 0">
+    <section class="panel" *ngIf="lastDetectedCode || lastProduct">
+      <h2 class="section-title">{{ 'SCAN.LAST_PRODUCT_TITLE' | translate }}</h2>
+      <ion-item class="last-product-item" lines="none">
+        <ion-thumbnail slot="start">
+          <img
+            *ngIf="lastProduct?.imageUrl"
+            [src]="lastProduct?.imageUrl"
+            [alt]="lastProduct?.name || ('SCAN.LAST_PRODUCT_TITLE' | translate)"
+            loading="lazy"
+          />
+          <div class="last-product-placeholder" *ngIf="!lastProduct?.imageUrl">
+            <ion-icon name="pricetag-outline"></ion-icon>
+          </div>
+        </ion-thumbnail>
+        <ion-label>
+          <h3 class="last-product-name">
+            {{ lastProduct?.name || ('SCAN.LAST_PRODUCT_UNKNOWN' | translate) }}
+          </h3>
+          <p class="muted" *ngIf="(lastProduct?.barcode || lastDetectedCode) as code">
+            {{ 'SCAN.LAST_PRODUCT_CODE' | translate:{ code: code } }}
+          </p>
+        </ion-label>
+      </ion-item>
+      <div class="cta-stack">
+        <ion-button expand="block" fill="outline" (click)="repeatLastProduct()">
+          <ion-icon name="refresh-outline" slot="start"></ion-icon>
+          {{ 'SCAN.LAST_PRODUCT_REPEAT' | translate }}
+        </ion-button>
+      </div>
+    </section>
+
+    <!-- <section class="glass-panel" *ngIf="cart.getItems().length > 0">
       <h2 class="section-title">{{ 'SCAN.CART_IN_PROGRESS' | translate }}</h2>
       <p class="section-subtitle">
         {{ cart.getUnitsCount() }} {{ 'COMMON.UNITS' | translate }} · {{ cart.getTotal() }} €
@@ -66,6 +97,6 @@
       <div class="cta-stack">
         <ion-button expand="block" color="success" routerLink="/tabs/cart">{{ 'SCAN.GO_TO_CART' | translate }}</ion-button>
       </div>
-    </section>
+    </section> -->
   </div>
 </ion-content>

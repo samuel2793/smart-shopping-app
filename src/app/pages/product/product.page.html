@@ -87,6 +87,7 @@
 
     <section class="panel" *ngIf="product && !loading">
       <h2 class="section-title">{{ 'PRODUCT.NUTRITION' | translate }}</h2>
+      <p class="helper" *ngIf="nutritionNoteKey">{{ nutritionNoteKey | translate: nutritionNoteParams }}</p>
       <p class="section-subtitle" *ngIf="nutritionRows.length === 0">
         {{ 'PRODUCT.NO_NUTRITION' | translate }}
       </p>
@@ -96,7 +97,6 @@
           <span class="nutri-value">{{ row.value }}</span>
         </div>
       </div>
-      <p class="helper" *ngIf="nutritionNoteKey">{{ nutritionNoteKey | translate: nutritionNoteParams }}</p>
     </section>
 
     <section class="panel empty-state" *ngIf="notFound && !loading">

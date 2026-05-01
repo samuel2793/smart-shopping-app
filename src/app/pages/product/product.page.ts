@@ -16,6 +16,7 @@ import { AuthService } from '../../services/auth.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { AllergenService } from '../../services/allergen.service';
 import { PriceBreakdown, resolveProductPrice } from '../../services/pricing.utils';
+import { LastScannedProductService } from '../../services/last-scanned-product.service';
 
 import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-indicator.component';
 
@@ -58,6 +59,7 @@ export class ProductPage {
     public auth: AuthService,
     private allergensService: AllergenService,
     private translate: TranslateService,
+    private lastScanned: LastScannedProductService,
   ) {
     this.route.queryParams.subscribe((params) => {
       const code = String(params['code'] || '').trim();
@@ -88,6 +90,9 @@ export class ProductPage {
       this.product = found;
       this.pricing = resolveProductPrice(found?.price ?? 0, found?.discount ?? null);
       this.buildDerivedInfo(found);
+      if (found) {
+        this.lastScanned.set(found);
+      }
       this.notFound = !found;
     } finally {
       this.loading = false;

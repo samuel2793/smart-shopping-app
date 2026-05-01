@@ -53,7 +53,24 @@
         </div>
 
         <ion-list lines="none" class="app-list" style="margin-top: 12px">
-          <ion-item *ngFor="let item of ticket.items">
+          <ion-item
+            *ngFor="let item of items"
+            button
+            detail="false"
+            [routerLink]="['/tabs/product']"
+            [queryParams]="{ code: item.barcode }"
+          >
+            <ion-thumbnail slot="start">
+              <img
+                *ngIf="item.imageUrl"
+                [src]="item.imageUrl"
+                [attr.alt]="item.name || ('COMMON.NO_NAME' | translate)"
+                loading="lazy"
+              />
+              <div class="ticket-item-placeholder" *ngIf="!item.imageUrl">
+                <ion-icon name="pricetag-outline"></ion-icon>
+              </div>
+            </ion-thumbnail>
             <ion-label>
               <h2>{{ item.name || ('COMMON.NO_NAME' | translate) }}</h2>
               <p class="muted" *ngIf="item.discountAmount > 0">

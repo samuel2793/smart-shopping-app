@@ -53,7 +53,27 @@
 
     <section *ngIf="!loading && !error && tickets.length > 0">
       <ion-list lines="none" class="app-list">
-        <ion-item *ngFor="let t of tickets" [routerLink]="['/tabs/ticket', t.id]">
+        <ion-item>
+          <ion-label>{{ 'HISTORY.SORT_LABEL' | translate }}</ion-label>
+          <ion-select interface="popover" [(ngModel)]="sort">
+            <ion-select-option value="date_desc">
+              {{ 'HISTORY.SORT_DATE_DESC' | translate }}
+            </ion-select-option>
+            <ion-select-option value="date_asc">
+              {{ 'HISTORY.SORT_DATE_ASC' | translate }}
+            </ion-select-option>
+            <ion-select-option value="total_desc">
+              {{ 'HISTORY.SORT_TOTAL_DESC' | translate }}
+            </ion-select-option>
+            <ion-select-option value="total_asc">
+              {{ 'HISTORY.SORT_TOTAL_ASC' | translate }}
+            </ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+
+      <ion-list lines="none" class="app-list">
+        <ion-item *ngFor="let t of sortedTickets" [routerLink]="['/tabs/ticket', t.id]">
           <ion-label>
             <h2>{{ formatDate(t.createdAt) }}</h2>
             <p class="muted">{{ 'HISTORY.ITEM_TOTAL' | translate:{ total: t.total } }}</p>

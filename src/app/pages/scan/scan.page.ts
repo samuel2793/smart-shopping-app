@@ -7,6 +7,9 @@ import {
   IonToolbar,
   IonButton,
   IonIcon,
+  IonItem,
+  IonLabel,
+  IonThumbnail,
 } from '@ionic/angular/standalone';
 import { Router, RouterLink } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -19,6 +22,7 @@ import {
 } from '@capacitor/barcode-scanner';
 import { CartService } from '../../services/cart.service';
 import { AuthService } from '../../services/auth.service';
+import { LastScannedProduct, LastScannedProductService } from '../../services/last-scanned-product.service';
 
 import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-indicator.component';
 
@@ -36,13 +40,18 @@ import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-
     IonTitle,
     IonToolbar,
     IonButton,
+    IonItem,
+    IonLabel,
+    IonThumbnail,
     RouterLink,
     TranslateModule,
   ],
 })
 export class ScanPage {
+  private readonly lastScanKey = 'ci_last_scanned_code_v1';
   isScanning = false;
   lastDetectedCode = '';
+  lastProduct: LastScannedProduct | null = null;
   flashRequested = false;
   statusKey = 'SCAN.STATUS_READY';
   statusParams: Record<string, string> = {};
@@ -53,7 +62,16 @@ export class ScanPage {
     public cart: CartService,
     public auth: AuthService,
     private translate: TranslateService,
+    private lastScanned: LastScannedProductService,
   ) {}
+
+  ionViewWillEnter() {
+    const stored = (localStorage.getItem(this.lastScanKey) || '').trim();
+    if (stored) {
+      this.lastDetectedCode = stored;
+    }
+    this.lastProduct = this.lastScanned.get();
+  }
 
   async startScan() {
     if (this.isScanning) return;
@@ -81,6 +99,7 @@ export class ScanPage {
       }
 
       this.lastDetectedCode = code;
+      localStorage.setItem(this.lastScanKey, code);
       this.statusKey = 'SCAN.STATUS_DETECTED';
       this.statusParams = { code };
       this.router.navigate(['/tabs/product'], { queryParams: { code } });
@@ -93,6 +112,12 @@ export class ScanPage {
     }
   }
 
+  repeatLastProduct() {
+    const code = (this.lastProduct?.barcode || this.lastDetectedCode || '').trim();
+    if (!code) return;
+    this.router.navigate(['/tabs/product'], { queryParams: { code } });
+  }
+
   toggleFlash() {
     this.flashRequested = !this.flashRequested;
     this.statusKey = this.flashRequested ? 'SCAN.STATUS_FLASH_ON' : 'SCAN.STATUS_FLASH_OFF';
@@ -102,6 +127,7 @@ export class ScanPage {
   fakeScan() {
     const code = '8423456789123';
     this.lastDetectedCode = code;
+    localStorage.setItem(this.lastScanKey, code);
     this.statusKey = 'SCAN.STATUS_DETECTED';
     this.statusParams = { code };
     this.router.navigate(['/tabs/product'], {
