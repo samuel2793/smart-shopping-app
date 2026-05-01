@@ -31,6 +31,9 @@ import {
   logOutOutline,
   moonOutline,
   notificationsOutline,
+  eyeOutline,
+  eyeOffOutline,
+  refreshOutline,
   personAddOutline,
   personCircleOutline,
   receiptOutline,
@@ -64,6 +67,9 @@ addIcons({
   'log-out-outline': logOutOutline,
   'settings-outline': settingsOutline,
   'moon-outline': moonOutline,
+  'eye-outline': eyeOutline,
+  'eye-off-outline': eyeOffOutline,
+  'refresh-outline': refreshOutline,
 });
 
 bootstrapApplication(AppComponent, {

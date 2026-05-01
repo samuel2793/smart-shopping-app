@@ -41,15 +41,27 @@
           <ion-input
             [(ngModel)]="password"
             name="password"
-            type="password"
+            [type]="showPassword ? 'text' : 'password'"
             autocomplete="current-password"
           ></ion-input>
+          <ion-button
+            slot="end"
+            fill="clear"
+            type="button"
+            (click)="togglePasswordVisibility()"
+            [attr.aria-label]="showPassword ? ('COMMON.HIDE_PASSWORD' | translate) : ('COMMON.SHOW_PASSWORD' | translate)"
+          >
+            <ion-icon slot="icon-only" [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+          </ion-button>
         </ion-item>
 
         <p *ngIf="error" class="error-text" style="margin-top: 10px">{{ error }}</p>
 
         <div class="cta-stack">
           <ion-button expand="block" type="submit">{{ 'LOGIN.SUBMIT' | translate }}</ion-button>
+          <ion-button expand="block" fill="clear" (click)="openResetPassword()">
+            {{ 'LOGIN.FORGOT_PASSWORD' | translate }}
+          </ion-button>
           <ion-button expand="block" fill="outline" routerLink="/register">
             {{ 'COMMON.CREATE_ACCOUNT' | translate }}
           </ion-button>
@@ -61,3 +73,28 @@
     </section>
   </div>
 </ion-content>
+
+<ion-alert
+  [isOpen]="resetOpen"
+  [header]="'LOGIN.RESET_TITLE' | translate"
+  [message]="'LOGIN.RESET_MESSAGE' | translate"
+  [inputs]="resetInputs"
+  [buttons]="resetButtons"
+  (didDismiss)="resetOpen = false"
+></ion-alert>
+
+<ion-alert
+  [isOpen]="resetSuccessOpen"
+  [header]="'LOGIN.RESET_SENT_TITLE' | translate"
+  [message]="resetSuccessMessage"
+  [buttons]="['OK']"
+  (didDismiss)="resetSuccessOpen = false"
+></ion-alert>
+
+<ion-alert
+  [isOpen]="resetErrorOpen"
+  [header]="'LOGIN.RESET_ERROR_TITLE' | translate"
+  [message]="resetErrorMessage"
+  [buttons]="['OK']"
+  (didDismiss)="resetErrorOpen = false"
+></ion-alert>

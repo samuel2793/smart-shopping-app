@@ -3,6 +3,7 @@ import {
   Auth,
   authState,
   createUserWithEmailAndPassword,
+  sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signOut,
   User,
@@ -79,6 +80,12 @@ export class AuthService {
   async logout() {
     await signOut(this.auth);
     this.writeGuestUid(null);
+  }
+
+  async requestPasswordReset(email: string): Promise<void> {
+    const clean = email.trim();
+    if (!clean) return;
+    await sendPasswordResetEmail(this.auth, clean);
   }
 
   get uid(): string | null {

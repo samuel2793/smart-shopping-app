@@ -41,9 +41,18 @@
           <ion-input
             [(ngModel)]="password"
             name="password"
-            type="password"
+            [type]="showPassword ? 'text' : 'password'"
             autocomplete="new-password"
           ></ion-input>
+          <ion-button
+            slot="end"
+            fill="clear"
+            type="button"
+            (click)="togglePasswordVisibility()"
+            [attr.aria-label]="showPassword ? ('COMMON.HIDE_PASSWORD' | translate) : ('COMMON.SHOW_PASSWORD' | translate)"
+          >
+            <ion-icon slot="icon-only" [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+          </ion-button>
         </ion-item>
 
         <p *ngIf="error" class="error-text" style="margin-top: 10px">{{ error }}</p>

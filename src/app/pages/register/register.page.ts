@@ -29,6 +29,7 @@ import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-
 export class RegisterPage {
   email = '';
   password = '';
+  showPassword = false;
   error = '';
 
   constructor(
@@ -38,13 +39,37 @@ export class RegisterPage {
     private translate: TranslateService,
   ) {}
 
+  private isValidEmail(value: string): boolean {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+
   async submit() {
     this.error = '';
     try {
-      await this.auth.register(this.email.trim(), this.password);
+      const email = this.email.trim();
+      const password = this.password;
+
+      if (!email) {
+        this.error = this.translate.instant('REGISTER.ERROR_EMAIL_REQUIRED');
+        return;
+      }
+      if (!this.isValidEmail(email)) {
+        this.error = this.translate.instant('REGISTER.ERROR_EMAIL_INVALID');
+        return;
+      }
+      if (!password) {
+        this.error = this.translate.instant('REGISTER.ERROR_PASSWORD_REQUIRED');
+        return;
+      }
+
+      await this.auth.register(email, password);
       this.router.navigate(['/tabs/home']);
     } catch (e: any) {
       this.error = e?.message ?? this.translate.instant('REGISTER.ERROR_DEFAULT');
     }
+  }
+
+  togglePasswordVisibility(): void {
+    this.showPassword = !this.showPassword;
   }
 }
