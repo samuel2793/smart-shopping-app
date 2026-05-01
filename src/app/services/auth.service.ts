@@ -39,7 +39,6 @@ export class AuthService {
         localStorage.setItem(this.guestKey, uid);
       }
     } catch {
-      // Ignorar fallos de almacenamiento local en entornos restringidos.
     }
   }
 

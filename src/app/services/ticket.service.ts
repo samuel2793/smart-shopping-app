@@ -61,7 +61,6 @@ export class TicketService {
         localStorage.setItem(key, JSON.stringify(ticket));
       }
     } catch {
-      // Ignorar cuando no haya acceso a localStorage.
     }
   }
 
@@ -69,7 +68,6 @@ export class TicketService {
     try {
       localStorage.setItem(key, JSON.stringify(tickets));
     } catch {
-      // Ignorar cuando no haya acceso a localStorage.
     }
   }
 

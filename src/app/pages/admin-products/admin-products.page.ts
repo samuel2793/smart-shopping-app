@@ -18,12 +18,13 @@ import {
   IonSelectOption,
   IonChip,
   IonModal,
+  IonThumbnail,
 } from '@ionic/angular/standalone';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { AdminProductService } from '../../services/admin-product.service';
-import { Product } from '../../services/product.service';
+import { Product, ProductService } from '../../services/product.service';
 import { AuthService } from '../../services/auth.service';
 import { CartService } from '../../services/cart.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -63,6 +64,7 @@ import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-
     IonSelectOption,
     IonChip,
     IonModal,
+    IonThumbnail,
     TranslateModule,
   ],
 })
@@ -71,6 +73,7 @@ export class AdminProductsPage {
   error = '';
 
   products: (Product & { id: string })[] = [];
+  private openFoodFacts: Record<string, unknown> | undefined;
 
   barcode = '';
   name = '';
@@ -91,16 +94,21 @@ export class AdminProductsPage {
   discountPercentage: number | null = null;
   discountLabel = '';
   discountEndsAt = '';
+  isCreating = false;
 
   constructor(
     private admin: AdminProductService,
     public auth: AuthService,
     public cart: CartService,
     private translate: TranslateService,
+    private productService: ProductService,
+    private route: ActivatedRoute,
+    private router: Router,
   ) {}
 
   async ionViewWillEnter() {
     await this.reload();
+    await this.handleCreatePrefillFromQuery();
   }
 
   async reload() {
@@ -188,11 +196,14 @@ export class AdminProductsPage {
   }
 
   openCreate(): void {
+    this.error = '';
     this.isCreateOpen = true;
   }
 
   closeCreate(): void {
+    if (this.isCreating) return;
     this.isCreateOpen = false;
+    this.resetCreateForm();
   }
 
   openFilters(): void {
@@ -221,6 +232,7 @@ export class AdminProductsPage {
   }
 
   async create() {
+    if (this.isCreating) return false;
     this.error = '';
     if (!this.barcode.trim() || !this.name.trim() || this.price === null) {
       this.error = this.translate.instant('ADMIN.ERROR_REQUIRED');
@@ -233,22 +245,72 @@ export class AdminProductsPage {
       price: Number(this.price),
       category: this.category.trim() || undefined,
       imageUrl: this.imageUrl.trim() || undefined,
+      openFoodFacts: this.openFoodFacts,
     };
 
     try {
+      this.isCreating = true;
       await this.admin.create(product);
-      this.barcode = '';
-      this.name = '';
-      this.price = null;
-      this.category = '';
-      this.imageUrl = '';
-      await this.reload();
+
+      const createdId = product.barcode.trim();
+      const createdProduct: Product & { id: string } = {
+        id: createdId,
+        ...product,
+        barcode: createdId,
+      };
+
+      this.products = [
+        createdProduct,
+        ...this.products.filter((existing) => existing.id !== createdId),
+      ];
+
       this.isCreateOpen = false;
+      this.resetCreateForm();
+      this.isCreating = false;
+      void this.reload();
       return true;
     } catch (e: any) {
       this.error = e?.message ?? this.translate.instant('ADMIN.ERROR_CREATE');
       return false;
+    } finally {
+      if (this.isCreateOpen) {
+        this.isCreating = false;
+      }
     }
+  }
+
+  private async handleCreatePrefillFromQuery(): Promise<void> {
+    const barcode = String(this.route.snapshot.queryParamMap.get('barcode') ?? '').trim();
+    const create = this.route.snapshot.queryParamMap.get('create') === '1';
+    if (!create) return;
+
+    this.resetCreateForm();
+    if (barcode) {
+      this.barcode = barcode;
+      try {
+        const preview = await this.productService.previewFromOpenFoodFacts(barcode);
+        if (preview) {
+          this.name = preview.name || '';
+          this.category = preview.category || '';
+          this.imageUrl = preview.imageUrl || '';
+          this.openFoodFacts = preview.openFoodFacts;
+        }
+      } catch {
+      }
+    }
+
+    await this.router.navigate([], { relativeTo: this.route, queryParams: {}, replaceUrl: true });
+    this.openCreate();
+  }
+
+  private resetCreateForm(): void {
+    this.barcode = '';
+    this.name = '';
+    this.price = null;
+    this.category = '';
+    this.imageUrl = '';
+    this.openFoodFacts = undefined;
+    this.error = '';
   }
 
   openDiscount(product: Product & { id: string }): void {

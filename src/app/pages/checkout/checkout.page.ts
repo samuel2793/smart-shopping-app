@@ -121,7 +121,7 @@ export class CheckoutPage {
     this.processing = true;
 
     try {
-      // Pago simulado.
+      // Pago simulado
       await new Promise((resolve) => setTimeout(resolve, 900));
 
       const ticket = await this.createTicket(items);

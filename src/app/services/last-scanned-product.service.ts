@@ -31,7 +31,6 @@ export class LastScannedProductService {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch {
-      // Ignorar cuando no haya acceso a localStorage.
     }
   }
 }

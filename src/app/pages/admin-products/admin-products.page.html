@@ -88,7 +88,18 @@
       </div>
 
       <ion-list lines="none" class="app-list" *ngIf="!loading && filteredProducts.length > 0">
-        <ion-item *ngFor="let p of filteredProducts; trackBy: trackById">
+        <ion-item *ngFor="let p of filteredProducts; trackBy: trackById" class="product-item">
+          <ion-thumbnail slot="start">
+            <img
+              *ngIf="p.imageUrl"
+              [src]="p.imageUrl"
+              [attr.alt]="p.name"
+              loading="lazy"
+            />
+            <div class="product-thumb-placeholder" *ngIf="!p.imageUrl">
+              <ion-icon name="pricetag-outline"></ion-icon>
+            </div>
+          </ion-thumbnail>
           <ion-label>
             <div class="item-head">
               <h2>{{ p.name }}</h2>
@@ -99,19 +110,26 @@
                 </ion-chip>
               </div>
             </div>
-            <div class="item-meta">
-              <span>{{ p.barcode }}</span>
-              <span>{{ p.category || ('COMMON.NO_CATEGORY' | translate) }}</span>
-              <span *ngIf="hasActiveDiscount(p)">-{{ getDiscountPercent(p) }}%</span>
-              <span *ngIf="hasActiveDiscount(p) && p.discount?.label">{{ p.discount?.label }}</span>
-            </div>
+            <p class="item-meta">{{ p.barcode }}</p>
           </ion-label>
           <div class="row-actions">
-            <ion-button color="success" fill="outline" (click)="openDiscount(p)">
-              {{ 'ADMIN.DISCOUNT_ACTION' | translate }}
+            <ion-button
+              class="icon-action"
+              fill="clear"
+              color="success"
+              (click)="openDiscount(p)"
+              [attr.aria-label]="'ADMIN.DISCOUNT_ACTION' | translate"
+            >
+              <ion-icon slot="icon-only" name="pricetag-outline"></ion-icon>
             </ion-button>
-            <ion-button color="danger" fill="outline" (click)="remove(p.id)">
-              {{ 'ADMIN.DELETE' | translate }}
+            <ion-button
+              class="icon-action"
+              fill="clear"
+              color="danger"
+              (click)="remove(p.id)"
+              [attr.aria-label]="'ADMIN.DELETE' | translate"
+            >
+              <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
             </ion-button>
           </div>
         </ion-item>
@@ -162,7 +180,7 @@
             <p *ngIf="error" class="error-text">{{ error }}</p>
 
             <div class="cta-row">
-              <ion-button (click)="create()">{{ 'ADMIN.CREATE' | translate }}</ion-button>
+              <ion-button [disabled]="isCreating" (click)="create()">{{ 'ADMIN.CREATE' | translate }}</ion-button>
             </div>
           </section>
         </div>

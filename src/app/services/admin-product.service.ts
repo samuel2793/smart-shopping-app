@@ -45,6 +45,10 @@ export class AdminProductService {
       data['discount'] = normalizedDiscount;
     }
 
+    if (p.openFoodFacts) {
+      data['openFoodFacts'] = p.openFoodFacts;
+    }
+
     const id = p.barcode.trim();
     const ref = doc(this.firestore, `products/${id}`);
     await setDoc(ref, { ...data, barcode: id }, { merge: false });

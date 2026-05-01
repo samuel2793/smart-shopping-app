@@ -34,6 +34,7 @@ import {
   eyeOutline,
   eyeOffOutline,
   refreshOutline,
+  pricetagOutline,
   personAddOutline,
   personCircleOutline,
   receiptOutline,
@@ -70,6 +71,7 @@ addIcons({
   'eye-outline': eyeOutline,
   'eye-off-outline': eyeOffOutline,
   'refresh-outline': refreshOutline,
+  'pricetag-outline': pricetagOutline,
 });
 
 bootstrapApplication(AppComponent, {

@@ -29,6 +29,13 @@
       <p class="section-subtitle">{{ 'PRODUCT.LOADING' | translate }}</p>
     </section>
 
+    <section class="panel feedback" *ngIf="error && !loading">
+      <p class="error-text">{{ error }}</p>
+      <ion-button expand="block" fill="outline" routerLink="/tabs/scan">
+        {{ 'PRODUCT.BACK_TO_SCAN' | translate }}
+      </ion-button>
+    </section>
+
     <section class="hero-card" *ngIf="product && !loading">
       <!-- <p class="badge-soft">{{ 'PRODUCT.DETECTED' | translate }}</p> -->
       <h1 class="hero-title">{{ product.name || ('COMMON.NO_NAME' | translate) }}</h1>
@@ -113,4 +120,12 @@
   [message]="allergenAlertMessage"
   [buttons]="['OK']"
   (didDismiss)="allergenAlertOpen = false"
+></ion-alert>
+
+<ion-alert
+  [isOpen]="notFoundAdminOpen"
+  [header]="'PRODUCT.NOT_FOUND_ADMIN_TITLE' | translate"
+  [message]="'PRODUCT.NOT_FOUND_ADMIN_MESSAGE' | translate:{ code: missingBarcode }"
+  [buttons]="notFoundAdminButtons"
+  (didDismiss)="notFoundAdminOpen = false"
 ></ion-alert>

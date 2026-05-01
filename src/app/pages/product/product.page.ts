@@ -17,6 +17,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { AllergenService } from '../../services/allergen.service';
 import { PriceBreakdown, resolveProductPrice } from '../../services/pricing.utils';
 import { LastScannedProductService } from '../../services/last-scanned-product.service';
+import { Router } from '@angular/router';
 
 import { AdminIndicatorComponent } from '../../components/admin-indicator/admin-indicator.component';
 
@@ -44,6 +45,11 @@ export class ProductPage {
   pricing: PriceBreakdown = resolveProductPrice(0, null);
   loading = false;
   notFound = false;
+  error = '';
+  isAdminUser = false;
+  notFoundAdminOpen = false;
+  missingBarcode = '';
+  notFoundAdminButtons: Array<any> = [];
   added = false;
   allergens: Array<{ label: string; icon: string }> = [];
   nutritionRows: Array<{ labelKey: string; value: string }> = [];
@@ -55,12 +61,23 @@ export class ProductPage {
   constructor(
     private route: ActivatedRoute,
     private productService: ProductService,
+    private router: Router,
     public cart: CartService,
     public auth: AuthService,
     private allergensService: AllergenService,
     private translate: TranslateService,
     private lastScanned: LastScannedProductService,
   ) {
+    this.notFoundAdminButtons = [
+      { text: this.translate.instant('COMMON.CANCEL'), role: 'cancel' },
+      {
+        text: this.translate.instant('PRODUCT.NOT_FOUND_ADMIN_ADD'),
+        handler: () => {
+          this.goToAdminCreate();
+          return true;
+        },
+      },
+    ];
     this.route.queryParams.subscribe((params) => {
       const code = String(params['code'] || '').trim();
       this.loadProduct(code);
@@ -71,6 +88,9 @@ export class ProductPage {
     this.product = null;
     this.pricing = resolveProductPrice(0, null);
     this.notFound = false;
+    this.error = '';
+    this.notFoundAdminOpen = false;
+    this.missingBarcode = '';
     this.added = false;
     this.allergens = [];
     this.nutritionRows = [];
@@ -86,7 +106,30 @@ export class ProductPage {
 
     this.loading = true;
     try {
-      const found = await this.productService.getByBarcode(code);
+      try {
+        this.isAdminUser = await this.auth.isAdmin();
+      } catch {
+        this.isAdminUser = false;
+      }
+
+      let found: Product | null = null;
+      try {
+        found = this.isAdminUser
+          ? await this.productService.getByBarcodeFromCatalog(code)
+          : await this.productService.getByBarcode(code);
+      } catch (e: any) {
+        const errCode = String(e?.code || '');
+        if (errCode.includes('permission-denied') || errCode.includes('PERMISSION_DENIED')) {
+          if (this.isAdminUser) {
+            this.error = this.translate.instant('PRODUCT.ERROR_PERMISSIONS');
+          } else {
+            this.notFound = true;
+          }
+        } else {
+          this.error = e?.message ?? this.translate.instant('PRODUCT.ERROR_DEFAULT');
+        }
+        return;
+      }
       this.product = found;
       this.pricing = resolveProductPrice(found?.price ?? 0, found?.discount ?? null);
       this.buildDerivedInfo(found);
@@ -94,9 +137,19 @@ export class ProductPage {
         this.lastScanned.set(found);
       }
       this.notFound = !found;
+      if (!found && this.isAdminUser) {
+        this.missingBarcode = code;
+        this.notFoundAdminOpen = true;
+      }
     } finally {
       this.loading = false;
     }
+  }
+
+  goToAdminCreate(): void {
+    if (!this.missingBarcode) return;
+    this.notFoundAdminOpen = false;
+    this.router.navigate(['/admin/products'], { queryParams: { barcode: this.missingBarcode, create: 1 } });
   }
 
   addToCart(): void {

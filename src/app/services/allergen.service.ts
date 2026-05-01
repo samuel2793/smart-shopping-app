@@ -229,7 +229,6 @@ export class AllergenService {
     try {
       localStorage.setItem(this.key, JSON.stringify(ids));
     } catch {
-      // ignore
     }
   }
 }

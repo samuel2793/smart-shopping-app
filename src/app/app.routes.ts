@@ -14,7 +14,6 @@ export const routes: Routes = [
       { path: 'history', loadComponent: () => import('./pages/history/history.page').then(m => m.HistoryPage) },
       { path: 'profile', loadComponent: () => import('./pages/profile/profile.page').then(m => m.ProfilePage) },
 
-      // Detalles fuera del tabbar, pero accesibles:
       { path: 'product', loadComponent: () => import('./pages/product/product.page').then(m => m.ProductPage) },
       { path: 'checkout', loadComponent: () => import('./pages/checkout/checkout.page').then(m => m.CheckoutPage) },
       { path: 'ticket', loadComponent: () => import('./pages/ticket/ticket.page').then(m => m.TicketPage) },
@@ -24,11 +23,9 @@ export const routes: Routes = [
     ],
   },
 
-  // fuera de tabs:
   { path: 'login', loadComponent: () => import('./pages/login/login.page').then(m => m.LoginPage) },
   { path: 'register', loadComponent: () => import('./pages/register/register.page').then(m => m.RegisterPage) },
 
-  // admin (si lo tienes):
   {
     path: 'admin',
     loadComponent: () => import('./pages/admin/admin.page').then(m => m.AdminPage),

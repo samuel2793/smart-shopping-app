@@ -66,6 +66,71 @@ export class ProductService {
     return imported ? this.normalizeProduct(imported) : null;
   }
 
+  async getByBarcodeFromCatalog(barcode: string): Promise<Product | null> {
+    const cleanBarcode = barcode.trim();
+    if (!cleanBarcode) return null;
+
+    const directRef = doc(this.firestore, `products/${cleanBarcode}`);
+    const directSnap = await getDoc(directRef);
+    if (directSnap.exists()) {
+      const data = directSnap.data() as Omit<Product, 'id'>;
+      return this.normalizeProduct({ id: directSnap.id, ...data });
+    }
+
+    const ref = collection(this.firestore, 'products');
+    const q = query(ref, where('barcode', '==', cleanBarcode), limit(1));
+    const snap = await getDocs(q);
+
+    if (!snap.empty) {
+      const found = snap.docs[0];
+      const data = found.data() as Omit<Product, 'id'>;
+      return this.normalizeProduct({ id: found.id, ...data });
+    }
+
+    return null;
+  }
+
+  async previewFromOpenFoodFacts(
+    barcode: string,
+  ): Promise<Pick<Product, 'barcode' | 'name' | 'category' | 'imageUrl' | 'openFoodFacts'> | null> {
+    const cleanBarcode = barcode.trim();
+    if (!cleanBarcode) return null;
+
+    const url = `https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(cleanBarcode)}.json`;
+    type OffResponse = { status?: number; product?: Record<string, unknown> };
+
+    let response: OffResponse | null = null;
+    try {
+      response = await firstValueFrom(this.http.get<OffResponse>(url));
+    } catch {
+      return null;
+    }
+
+    if (!response || response.status !== 1 || !response.product) return null;
+
+    const product = response.product;
+    const name =
+      (product['product_name_es'] as string) ||
+      (product['product_name'] as string) ||
+      (product['generic_name_es'] as string) ||
+      (product['generic_name'] as string) ||
+      '';
+    const category = this.pickCategory(product);
+    const imageUrl =
+      (product['image_url'] as string) ||
+      (product['image_front_url'] as string) ||
+      (product['image_small_url'] as string) ||
+      undefined;
+
+    return {
+      barcode: cleanBarcode,
+      name: name.trim(),
+      category,
+      imageUrl: imageUrl?.trim() || undefined,
+      openFoodFacts: this.sanitizeForFirestore(product),
+    };
+  }
+
   private async importFromOpenFoodFacts(barcode: string): Promise<Product | null> {
     const url = `https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(barcode)}.json`;
     type OffResponse = { status?: number; product?: Record<string, unknown> };

@@ -102,7 +102,6 @@ export class AdminQrPage {
       const text = await navigator.clipboard.readText();
       this.manualPayload = text;
     } catch {
-      // ignore
     }
   }
 
@@ -162,7 +161,6 @@ export class AdminQrPage {
     try {
       localStorage.setItem(this.historyKey, JSON.stringify(this.scanHistory));
     } catch {
-      // ignore
     }
   }
 
